@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 358 — Call audit; two blocks back to guarded calls (2026-11-30)
-- Asked: build a test that finds which extension blocks could move to a faster way of being called.
-- Changed: local `bench\call-audit.mjs` + `call-audit-page.js` + `block-eq.mjs AUDIT=1` (outside the repo) record what every plain and guarded call does and list candidates; section 339 (VM): Camera Sensing "turn video" and Pen Papers "create paper" made guarded (they start hats, which plain calls must not). Page test ignores `pm-palette-heights`. Docs: EXTENSION-INTEGRATION "Call audit", PROCEDURES, STATE. To reverse: revert the VM commit and `upstream.json`.
-- Verified: audit ran on 1,436 of 1,532 called blocks: 19 guarded and 22 run-ending plain blocks clean in the test (candidates, code not read), 2 rule breaks (fixed); inventory unit test passes; `block-eq auto s358` (ran every mode: inventory changed): no new differences · Not verified: candidates' code; the page test once more after ignoring `pm-palette-heights`.
+### Session 359 — Block joins overlap instead of seam strips (2026-11-30)
+- Asked: replace section 333's hidden seam strips with the cleanest, cheapest solution.
+- Changed: section 340 (Blocks, GUI): connected blocks sit 1 unit inside the block they attach to (next block up, C mouth's first block up and into the wall, mouth 2 units shorter); strip code (pmSeamBands_, pmTopW_) removed; C mouth notch/arm dip (0.8 units off) and switch/case notch (0.4 off) now line up exactly. To reverse: revert both fork commits and `upstream.json`.
+- Verified: seam test (6 display scales × 6 zooms) 0 seam pixels at joins for the standard script and a switch/case + cap + collapsed + define script (only screenshot-edge lines); s329 check (drag, snap, delete, undo, culling) all passed; palette drags snap into a C mouth and under a block; typing redraws 176 blocks as before; speed before/after within run-to-run noise · Not verified: right-to-left layout, other block-shape addon settings, extension-registered custom notches.
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
