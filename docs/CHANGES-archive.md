@@ -3,6 +3,12 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 361 — Inline survey: which reporters spend most time in the call (2026-11-30)
+- Asked: how many blocks have most of their work in the call, and how big and risky inlining them would be.
+- Changed: docs only: EXTENSION-INTEGRATION "Inline survey", PROCEDURES. Local: `call-audit-page.js` `TIME=1`, `block-eq.mjs` passes it, new `bench\inline-survey.mjs`. To reverse: revert this merge.
+- Verified: timed 661 of 714 not-inline plain/pure reporters in the test app: 373 have own work under 40 ns (287 under 20, 444 under 80); of those 41 are small/medium and low/medium risk (18 low), 320 high risk (hidden state 168, page 76, hooks/patched 78) · Not verified: the real per-project gain; call cost taken from BENCH-BASELINE, not remeasured.
+- Result after build: no build (.md only)
+
 ### Session 364 — Collapsible blocks (2026-11-30)
 - Asked: why collapsed blocks exist only through code, and (after the explanation) build them so they are practical.
 - Cause: scratch-blocks kept Blockly's setCollapsed but its vertical renderer (renderDrawRight_) skipped the whole body of a collapsed block, so it drew as a sliver under the next block; the GUI set the Blockly option collapse to false; the block menu had no entry; the VM ignored the "collapsed" change, so the state vanished on a sprite switch and was never saved.
