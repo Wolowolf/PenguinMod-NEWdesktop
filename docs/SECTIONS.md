@@ -326,3 +326,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 337 slanted block edges (hat tops, notches, hexagons, round ends) smoothed again: crisp rule limited to dropdown box rects (Blocks)
 - 338 fixed menus (no reporter slot) get a hollow 1 px outline; dropdown arrow centred on the text at every padding size (Blocks, GUI)
 - 339 Camera Sensing "turn video" and Pen Papers "create paper" back to guarded calls: they start hats (call audit) (VM)
+- 340 block joins overlap 1 unit instead of hidden seam strips; C mouth notch, arm dip and switch/case notch line up exactly (Blocks, GUI)
