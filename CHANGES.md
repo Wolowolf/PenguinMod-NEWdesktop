@@ -14,11 +14,11 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 364 — Collapsible blocks (2026-11-30)
-- Asked: collapsed blocks only work from code; make them available and practical.
-- Changed: section 345 (Blocks, VM, GUI): a collapsed block is one row with a short summary and a notch on its right edge; Collapse/Expand Block in the block menu, Collapse/Expand Blocks in the workspace menu (one undo step each); the state survives sprite switches and is saved in the project. To reverse: revert the three fork commits and `upstream.json`.
-- Verified (test app): menu click collapses, next block moves up, saved and reloaded, nested collapse/expand in both orders, undo, dragging a collapsed block out and back, script still runs, define hat gets no option; equality test 0 differences. Not verified: right-to-left languages, other UI languages (texts are English only).
-- Result after build: assumed working.
+### Session 361 — Inline survey: which reporters spend most time in the call (2026-11-30)
+- Asked: how many blocks have most of their work in the call, and how big and risky inlining them would be.
+- Changed: docs only: EXTENSION-INTEGRATION "Inline survey", PROCEDURES. Local: `call-audit-page.js` `TIME=1`, `block-eq.mjs` passes it, new `bench\inline-survey.mjs`. To reverse: revert this merge.
+- Verified: timed 661 of 714 not-inline plain/pure reporters in the test app: 373 have own work under 40 ns (287 under 20, 444 under 80); of those 41 are small/medium and low/medium risk (18 low), 320 high risk (hidden state 168, page 76, hooks/patched 78) · Not verified: the real per-project gain; call cost taken from BENCH-BASELINE, not remeasured.
+- Result after build: no build (.md only)
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
 
