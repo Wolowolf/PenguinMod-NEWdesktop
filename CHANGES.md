@@ -14,11 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 362 — Zoom no longer reflows the palette (2026-11-30)
-- Asked: find code-area parts that would profit from working in workspace units instead of screen pixels, implement them.
-- Found: almost everything already scales with the canvas; grid (few attributes per zoom, no gain), fixed-menu outline (screen pixel on purpose, section 342). One real waste: every zoom step reflowed the palette for nothing.
-- Changed: section 343 (Blocks): VerticalFlyout.reflow empty. To reverse: revert the fork commit and `upstream.json`.
-- Verified (test app): reflow is empty, 6 zoom steps work, palette keeps 215 blocks at scale 0.675, dragging "move" into the code area creates it; screenshot normal.
+### Session 363 — Stage moved into a bottom bar (2026-11-30)
+- Asked: the Stage column under the stage wastes space; put stage thumbnail + useful info bottom left and the add-sprite/add-backdrop buttons flush in the bottom right corner on one line.
+- Changed: section 344 (GUI): Stage column removed, bottom bar under the sprite list with "Stage / Backdrop n/N: name", two flush add buttons; sprite list uses the full width. To reverse: revert the fork commit and `upstream.json`.
+- Verified (test app): bar 45 px at the pane bottom, list fills the space above it, clicking the stage selects it (accent), long backdrop name cut with an ellipsis without widening the pane, add-sprite menu opens upward unclipped, the sprite selector's first file input is still the sprite one (drag-drop addon). Not verified: dropping blocks or files on the stage by real mouse.
 - Result after build: assumed working.
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)

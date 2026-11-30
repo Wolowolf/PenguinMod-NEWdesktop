@@ -330,3 +330,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 341 22 plain extension blocks (MIDI Tools, GIF Manager, Cloudlink, Tween, …) no longer end a run of plain calls (VM)
 - 342 fixed-menu outline a whole number of screen pixels (1 px at 140 %), so no side looks 2 px wide (Blocks)
 - 343 zooming the code area no longer walks every palette block for an empty reflow (Blocks)
+- 344 Stage column replaced by a bottom bar under the sprite list: stage info left, add-backdrop/add-sprite buttons flush right (GUI)
