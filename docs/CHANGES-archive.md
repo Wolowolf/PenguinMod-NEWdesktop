@@ -3,6 +3,12 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 361 — Fixed-menu outline one whole screen pixel (2026-11-30)
+- Asked: the fixed-menu outline sometimes looks 2 px wide on one side.
+- Changed: section 342 (Blocks): outline width = round(devicePixelRatio) screen pixels via CSS variable `--pm-hairline`, updated on display-scale/zoom change. To reverse: revert the fork commit and `upstream.json`.
+- Verified: test app (scale 1.4): computed width 0.714 CSS px; pixel count of each side of 4-6 outlined menus at zoom 0.93 and 0.67: old 1 CSS px gave 2 px on some sides, new gives 1 px on every visible side; the scale-change media query matches the current scale · Not verified: an actual change of display scale while running.
+- Result after build: assumed working
+
 ### Session 360 — Call audit candidates read; 22 blocks keep the plain-call run (2026-11-30)
 - Asked: read the 41 candidates from Session 358's call audit and move the safe ones.
 - Guarded, not waiting (19): every one was read in section 193 with a reason that the test inputs do not reach (costume switches by name: Pen+, 3D Math, Motion Expansion "go home"; hats: MIDI Tools pause/resume, Events Expansion "force run event"; font list event; Simple 3D reset; stopping or deleting other clones' scripts: Clones+; stack frames: Sharktilities `changeV`, Tween `tweenVal`; sometimes a promise: Sharktilities `unboundSound`); Pen is inline code. None moved.

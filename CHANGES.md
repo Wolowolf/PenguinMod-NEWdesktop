@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 360 — Call audit candidates read; 22 blocks keep the plain-call run (2026-11-30)
-- Asked: read the call audit's candidates and move the safe ones.
-- Changed: section 341 (VM): 22 plain blocks left `setup-state-blocks.json` (52 → 30); the 19 guarded candidates all stay guarded (section 193's reasons hold; the test inputs never reach them). Local: `setup-state-scan.cjs` skips `constructor` (false links between classes; Iris Text). To reverse: revert the VM commit and `upstream.json`.
-- Verified: inventory unit test passes; build OK; `SETUP_AUDIT=1 block-eq auto s360` (every mode, inventory file changed): 0 setup-audit failures in all 7 runs, new vs old 0 differences, only the known Tween `tweenVal` / SPtempVars differences; page test 0 differences (one Video Sharing timeout in interp, rerun clean) · Not verified: speed gain (rarely used blocks, not measured).
+### Session 361 — Fixed-menu outline one whole screen pixel (2026-11-30)
+- Asked: the fixed-menu outline sometimes looks 2 px wide on one side.
+- Changed: section 342 (Blocks): outline width = round(devicePixelRatio) screen pixels via CSS variable `--pm-hairline`, updated on display-scale/zoom change. To reverse: revert the fork commit and `upstream.json`.
+- Verified: test app (scale 1.4): computed width 0.714 CSS px; pixel count of each side of 4-6 outlined menus at zoom 0.93 and 0.67: old 1 CSS px gave 2 px on some sides, new gives 1 px on every visible side; the scale-change media query matches the current scale · Not verified: an actual change of display scale while running.
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
