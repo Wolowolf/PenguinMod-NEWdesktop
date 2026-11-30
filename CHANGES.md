@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 359 — Block joins overlap instead of seam strips (2026-11-30)
-- Asked: replace section 333's hidden seam strips with the cleanest, cheapest solution.
-- Changed: section 340 (Blocks, GUI): connected blocks sit 1 unit inside the block they attach to (next block up, C mouth's first block up and into the wall, mouth 2 units shorter); strip code (pmSeamBands_, pmTopW_) removed; C mouth notch/arm dip (0.8 units off) and switch/case notch (0.4 off) now line up exactly. To reverse: revert both fork commits and `upstream.json`.
-- Verified: seam test (6 display scales × 6 zooms) 0 seam pixels at joins for the standard script and a switch/case + cap + collapsed + define script (only screenshot-edge lines); s329 check (drag, snap, delete, undo, culling) all passed; palette drags snap into a C mouth and under a block; typing redraws 176 blocks as before; speed before/after within run-to-run noise · Not verified: right-to-left layout, other block-shape addon settings, extension-registered custom notches.
+### Session 360 — Call audit candidates read; 22 blocks keep the plain-call run (2026-11-30)
+- Asked: read the call audit's candidates and move the safe ones.
+- Changed: section 341 (VM): 22 plain blocks left `setup-state-blocks.json` (52 → 30); the 19 guarded candidates all stay guarded (section 193's reasons hold; the test inputs never reach them). Local: `setup-state-scan.cjs` skips `constructor` (false links between classes; Iris Text). To reverse: revert the VM commit and `upstream.json`.
+- Verified: inventory unit test passes; build OK; `SETUP_AUDIT=1 block-eq auto s360` (every mode, inventory file changed): 0 setup-audit failures in all 7 runs, new vs old 0 differences, only the known Tween `tweenVal` / SPtempVars differences; page test 0 differences (one Video Sharing timeout in interp, rerun clean) · Not verified: speed gain (rarely used blocks, not measured).
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
