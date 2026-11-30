@@ -324,3 +324,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 335 font menus (Pen print font, Iris Text) are normal dropdowns accepting reporters, not typeable text dropdowns (VM, gallery)
 - 336 field types 22 -> 13: unused checkbox/colour/iconmenu gone; number, menus, removable, saved label, +/- merged into options (Blocks, VM, GUI)
 - 337 slanted block edges (hat tops, notches, hexagons, round ends) smoothed again: crisp rule limited to dropdown box rects (Blocks)
+- 338 fixed menus (no reporter slot) get a hollow 1 px outline; dropdown arrow centred on the text at every padding size (Blocks, GUI)

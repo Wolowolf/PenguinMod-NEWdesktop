@@ -3,6 +3,12 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 357 — Fixed menus outlined, dropdown arrow centred (2026-11-30)
+- Asked: make dropdowns that take no reporter recognisable (idea 1: hollow outline), and fix the dropdown arrow being too low at 50 % / too high at 100 % padding in "Block shape and text".
+- Changed: section 338 (Blocks, GUI): non-shadow dropdown box gets a 1 px tertiary outline (non-scaling); arrow height = text y - 6; addon's 11 x padding arrow override removed. To reverse: revert both fork commits and `upstream.json`.
+- Verified: in the test app, screenshots of point towards / set rotation style / go to front layer at padding 50, 100, 200 % (zoom 1.5) and zoom 0.5: reporter menus filled, fixed menus outlined, arrow centred on the text line in all · Not verified: RTL languages, image dropdowns.
+- Result after build: assumed working
+
 ### Session 356 — Hat tops jagged: crisp rule fixed (2026-11-20)
 - Asked: hat block tops look jagged, fix it.
 - Changed: section 337 (Blocks): section 333's crispEdges rule matched every block path (they share the class blocklyBlockBackground with dropdown boxes); now only `rect.blocklyBlockBackground`. To reverse: revert the fork commit and `upstream.json`.

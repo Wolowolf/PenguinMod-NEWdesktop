@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 356 — Hat tops jagged: crisp rule fixed (2026-11-20)
-- Asked: hat block tops look jagged, fix it.
-- Changed: section 337 (Blocks): section 333's crispEdges rule matched every block path (they share the class blocklyBlockBackground with dropdown boxes); now only `rect.blocklyBlockBackground`. To reverse: revert the fork commit and `upstream.json`.
-- Verified: computed shape-rendering of all 662 block paths: 342 slanted ones auto, 103 square ones crispEdges, 217 square auto are empty hidden slot outlines; dropdown boxes crisp; hat top, notches, hexagons, round ends smooth in a 2× screenshot; seam test (6 display scales × 6 zooms) 0 except the known scrollbar-edge line · Not verified: real Windows display-scale change (emulated).
+### Session 357 — Fixed menus outlined, dropdown arrow centred (2026-11-30)
+- Asked: make dropdowns that take no reporter recognisable (idea 1: hollow outline), and fix the dropdown arrow being too low at 50 % / too high at 100 % padding in "Block shape and text".
+- Changed: section 338 (Blocks, GUI): non-shadow dropdown box gets a 1 px tertiary outline (non-scaling); arrow height = text y - 6; addon's 11 x padding arrow override removed. To reverse: revert both fork commits and `upstream.json`.
+- Verified: in the test app, screenshots of point towards / set rotation style / go to front layer at padding 50, 100, 200 % (zoom 1.5) and zoom 0.5: reporter menus filled, fixed menus outlined, arrow centred on the text line in all · Not verified: RTL languages, image dropdowns.
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
