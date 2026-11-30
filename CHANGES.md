@@ -14,11 +14,12 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 361 — Fixed-menu outline one whole screen pixel (2026-11-30)
-- Asked: the fixed-menu outline sometimes looks 2 px wide on one side.
-- Changed: section 342 (Blocks): outline width = round(devicePixelRatio) screen pixels via CSS variable `--pm-hairline`, updated on display-scale/zoom change. To reverse: revert the fork commit and `upstream.json`.
-- Verified: test app (scale 1.4): computed width 0.714 CSS px; pixel count of each side of 4-6 outlined menus at zoom 0.93 and 0.67: old 1 CSS px gave 2 px on some sides, new gives 1 px on every visible side; the scale-change media query matches the current scale · Not verified: an actual change of display scale while running.
-- Result after build: assumed working
+### Session 362 — Zoom no longer reflows the palette (2026-11-30)
+- Asked: find code-area parts that would profit from working in workspace units instead of screen pixels, implement them.
+- Found: almost everything already scales with the canvas; grid (few attributes per zoom, no gain), fixed-menu outline (screen pixel on purpose, section 342). One real waste: every zoom step reflowed the palette for nothing.
+- Changed: section 343 (Blocks): VerticalFlyout.reflow empty. To reverse: revert the fork commit and `upstream.json`.
+- Verified (test app): reflow is empty, 6 zoom steps work, palette keeps 215 blocks at scale 0.675, dragging "move" into the code area creates it; screenshot normal.
+- Result after build: assumed working.
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
 

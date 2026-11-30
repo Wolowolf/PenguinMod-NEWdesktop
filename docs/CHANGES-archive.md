@@ -3,6 +3,13 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 362 — Zoom no longer reflows the palette (2026-11-30)
+- Asked: find code-area parts that would profit from working in workspace units instead of screen pixels, implement them.
+- Found: almost everything already scales with the canvas; grid (few attributes per zoom, no gain), fixed-menu outline (screen pixel on purpose, section 342). One real waste: every zoom step reflowed the palette for nothing.
+- Changed: section 343 (Blocks): VerticalFlyout.reflow empty. To reverse: revert the fork commit and `upstream.json`.
+- Verified (test app): reflow is empty, 6 zoom steps work, palette keeps 215 blocks at scale 0.675, dragging "move" into the code area creates it; screenshot normal.
+- Result after build: assumed working.
+
 ### Session 361 — Fixed-menu outline one whole screen pixel (2026-11-30)
 - Asked: the fixed-menu outline sometimes looks 2 px wide on one side.
 - Changed: section 342 (Blocks): outline width = round(devicePixelRatio) screen pixels via CSS variable `--pm-hairline`, updated on display-scale/zoom change. To reverse: revert the fork commit and `upstream.json`.
