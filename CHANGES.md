@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 357 — Fixed menus outlined, dropdown arrow centred (2026-11-30)
-- Asked: make dropdowns that take no reporter recognisable (idea 1: hollow outline), and fix the dropdown arrow being too low at 50 % / too high at 100 % padding in "Block shape and text".
-- Changed: section 338 (Blocks, GUI): non-shadow dropdown box gets a 1 px tertiary outline (non-scaling); arrow height = text y - 6; addon's 11 x padding arrow override removed. To reverse: revert both fork commits and `upstream.json`.
-- Verified: in the test app, screenshots of point towards / set rotation style / go to front layer at padding 50, 100, 200 % (zoom 1.5) and zoom 0.5: reporter menus filled, fixed menus outlined, arrow centred on the text line in all · Not verified: RTL languages, image dropdowns.
+### Session 358 — Call audit; two blocks back to guarded calls (2026-11-30)
+- Asked: build a test that finds which extension blocks could move to a faster way of being called.
+- Changed: local `bench\call-audit.mjs` + `call-audit-page.js` + `block-eq.mjs AUDIT=1` (outside the repo) record what every plain and guarded call does and list candidates; section 339 (VM): Camera Sensing "turn video" and Pen Papers "create paper" made guarded (they start hats, which plain calls must not). Page test ignores `pm-palette-heights`. Docs: EXTENSION-INTEGRATION "Call audit", PROCEDURES, STATE. To reverse: revert the VM commit and `upstream.json`.
+- Verified: audit ran on 1,436 of 1,532 called blocks: 19 guarded and 22 run-ending plain blocks clean in the test (candidates, code not read), 2 rule breaks (fixed); inventory unit test passes; `block-eq auto s358` (ran every mode: inventory changed): no new differences · Not verified: candidates' code; the page test once more after ignoring `pm-palette-heights`.
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
