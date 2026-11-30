@@ -331,3 +331,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 342 fixed-menu outline a whole number of screen pixels (1 px at 140 %), so no side looks 2 px wide (Blocks)
 - 343 zooming the code area no longer walks every palette block for an empty reflow (Blocks)
 - 344 Stage column replaced by a bottom bar under the sprite list: stage info left, add-backdrop/add-sprite buttons flush right (GUI)
+- 345 collapsible blocks: one-row summary with a right-edge notch, block and workspace menu entries, kept across sprite switches and saved (Blocks, VM, GUI)
