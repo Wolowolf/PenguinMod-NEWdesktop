@@ -14,11 +14,11 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 364 — Window buttons in every window (2026-12-01)
-- Asked: check close/minimise/full screen buttons in every menu; fix the full-screen stage overlap, the double buttons in addon settings, the double buttons and overlap in the packager.
-- Changed: section 353, `app/preload.js`, `app/electron-main.js`: buttons hidden while the stage is full screen; addon settings and packager windows lose Windows' title bar; buttons in the addon header and in a bar of their own above the packager page. To reverse: git revert the merge.
-- Verified (test app): full-screen stage (also player-only) shows only the stage's buttons, back after leaving; addon settings and packager open without title bar (page 800x600 instead of 790x573), one set of buttons, addon header and packager bar without overlap, packager page and scroll bar below the bar; packager full screen on/off and close, addon close work; library modals unchanged; packager Preview keeps Windows' title bar only · Not verified: dragging the windows by header/bar (hidden desktop, no real mouse drag of a window), other websites opened in a window (logic only).
-- Result after build: assumed working
+### Session 368 — Resampled backdrops in the editor and packaged games (2026-12-01)
+- Asked: best rescaling algorithm per case for fitted backdrops; redo after paint edits; packaged games keep only the resampled copy, sharpness adapted to the stage up to 4K, option for smaller.
+- Changed: section 354 (Render, GUI, Packager). To reverse: revert the three fork commits and `upstream.json`.
+- Verified: algorithm comparison (Lanczos-3 beat Mitchell, Catmull-Rom, bilinear and clamped Lanczos except on very smooth images); test app: copy made at the stage's pixel size and used, redone after edits and stage-size change, pixel art sharp at once; real packager: Cover cropped, Contain and Stretch resized, pixel art/vector/own size untouched, originals removed; packaged game shows them right with no resampler. Equality test 0 differences. Not verified: touching checks use the original pixels.
+- Result after build: assumed working.
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
 
