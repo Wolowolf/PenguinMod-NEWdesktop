@@ -936,6 +936,15 @@ function isBlockedWebsite(url) {
   }
 }
 
+// A page of the app itself, which gets no title bar (the same test is in preload.js). Not "about:blank" (the stage pop-out).
+function isAppPage(url) {
+  try {
+    return new URL(url).host === "studio.penguinmod.com";
+  } catch (_) {
+    return false;
+  }
+}
+
 app.on("web-contents-created", (_event, contents) => {
   contents.on("will-navigate", (event, url) => {
     if (isBlockedWebsite(url)) event.preventDefault();
@@ -1029,6 +1038,8 @@ function createWindow(fileToOpen) {
     return {
       action: "allow",
       overrideBrowserWindowOptions: {
+        // The app's own pages (addon settings, packager) draw their window buttons (preload.js); other sites keep Windows' title bar.
+        frame: !isAppPage(url),
         webPreferences: {
           nodeIntegration: false,
           contextIsolation: true,

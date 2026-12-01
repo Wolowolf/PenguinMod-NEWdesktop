@@ -339,3 +339,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 350 per-backdrop scale modes (saved), automatic scaling filter, backdrop name, prev/next and sizes in the stage bar (VM, Render, GUI)
 - 351 24 small extension reporters (Looks+, Clones+, Runtime Options, MIDI Tools, Text, …) written inline: shared ext-plain.js and ext-pure.js (VM)
 - 352 Sprite tiles: eye in the top left corner, folder eye for all its sprites, custom folder colours (saved), drop items onto folders (GUI, VM)
+- 353 Window buttons: hidden while the stage is full screen; addon settings and packager without Windows title bar, buttons in header / own bar (app)
