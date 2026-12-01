@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 369 — Compress large images for the graphics card (2026-12-02)
-- Asked: optional packager setting compressing large photo-like bitmaps to KTX2/Basis, invisible quality only, transcoded at load to the device's best format, transcoder only in games using it.
-- Changed: section 355 (Render, VM, Packager): KTX2 with per-format verdicts (BC7, ASTC 4x4; others plain RGBA), quality gate (PSNR 45, Butteraugli 1.5, SSIMULACRA 2 80, ΔE00 2.0), parallel workers, cache. To reverse: revert the three fork commits and upstream.json.
-- Verified: test project (3 photos, gradient, glow sprite, pixel/line art, small): 2 photos + gradient compressed (BC7 and ASTC), 1 photo skipped (flat fills), glow ASTC only; video memory 42.4 → 25.4 MB; file 9.94 → 11.01 MB; load 1.45 s both; screenshots PSNR 52–54 dB; packaging 514 s, again 4 s (cache); equality test 0 differences. Not verified: ASTC devices (phones), extensions reading skin textures through frame buffers.
+### Session 370 — Backdrops scaled by whole numbers (2026-12-02)
+- Asked: remove the "contain" backdrop scaling mode; a checkbox right of the scaling button: when on, stretch and cover grow by the smallest whole number that fills the stage, greyed out for original size; the arrows become "nX"; adapt the scaling code.
+- Changed: section 356 (Render, VM, GUI, Packager): shared pmFitScale (pm-backdrop-fit.js) used by the editor and the packager's baking; costume.pmFitWhole saved; stage bar checkbox and "nX" text. To reverse: revert the four fork commits and upstream.json.
+- Verified (test app, 1920×1080 stage, 200×100 backdrop): stretch on 10×11X 2000×1100, cover on 11X 2200×1100, off arrows as before, original greyed and unclickable; real clicks cycle 3 modes and toggle without selecting the stage; save/reload keeps it; 480×360 stage gives 4X; packager baking (7 cases) cuts and bakes as expected; checkbox border 1 px on all sides at scale 1.4; equality test 0 differences (574 blocks, every mode). Not verified: other display scales (emulation blurs the picture), a real packaged game with it.
 - Result after build: assumed working.
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
