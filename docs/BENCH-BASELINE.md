@@ -441,3 +441,19 @@ Same window, projects and typing as the second round; before = Session 349 after
 Same window and projects as above, main at 1686093, 2–3 runs each. Busy = main-thread ms.
 - Pill as `<rect rx = h/2>` instead of a path with two arcs (`bench\patch-round-pill.mjs`; rect only when the path is exactly a pill, block outlines and round input outlines): same look (`s351\pill-compare.js`: 9 pill sizes × 5 scales, only edge anti-aliasing differs, worst 61/255 on single pixels). But slower on the main thread with many visible blocks (200 × 25): scroll busy 1.74–1.88 → 2.56–2.73 s, zoom busy 1.45–1.58 → 2.33–2.93 s, zoom p95 80–93 → 147–187 ms; 5 × 1,000 (few visible) unchanged. Same build with every pill forced back to a path (`s351\force-path.js`): scroll 1.60–1.70 s, zoom 1.34–1.41 s, so the rect itself costs it (Chrome's layout and paint recording of a rounded rect; its raster fast path not measured). Dropped.
 - Light fields (default number/text shadows drawn as one shape inside the parent instead of a hidden block): upper bound, inputs without any shadow (`--noshadow`): 5 × 1,000 load 9.2–10.4 → 4.9–5.2 s, DOM nodes 105k → 63k, but most of that is the shadows' model and data, which light fields keep. Shadows' own SVG work during that load (`s351\timing-setup.js`): initSvg 111 + layout 75 + path drawing 232 = ~420 ms of 8.5 s; light fields still need text and layout, so about 5 % at most. 2,400–2,500 round shadows rebuilt in the page as rect + text (`s351\light-after.js`): scroll and zoom within run-to-run noise (±10 %). Not done.
+
+## Hat checks without the compatibility layer (Session 366, sections 348, 349)
+
+Before = `--set pmNoDirectHats`, after = none, same build, 3 runs. Raw: `bench\results\2026-12-01_142932_s366hatsOld2.json`, `2026-12-01_144927_s366hatsNew2.json` (not UNRELIABLE); every hat checked each frame: `2026-12-01_130704_s366everyOld.json`, `2026-12-01_131104_s366everyNew.json` (`--set pmEveryFrameHats` both).
+
+| Project | work ms before | after | |
+| --- | --- | --- | --- |
+| 11 (5,000 clones × 5 core "when <>" checked every frame) | 47.06 ±0.66 | 41.10 ±0.73 | -12.7% (21.3 → 24.3 FPS) |
+| 122 (2,000 clones × 9 hats with odd inputs, new) | 25.54 ±1.64 | 23.21 ±0.19 | -9.1%, "no real change" (spread) |
+| 15, every hat checked (2,000 clones × 5 extension hats) | 14.66 ±0.46 | 12.91 ±0.31 | -12.0% |
+| 16, every hat checked (2,000 clones × 6 level hats) | 20.15 ±0.14 | 17.99 ±0.29 | -10.7% (49.6 → 55.6 FPS) |
+| 122, every hat checked | 34.61 ±0.49 | 31.94 ±0.73 | -7.7% |
+| 10, 12, 15, 16 (skipping on) | | | no real change |
+
+- ScratchBench (warp timer off, switch set in the page): old 70,636 / 70,390, new 70,561 / 69,818: no real change (few hats).
+- With sections 63 / 127 / 128 skipping unchanged hats, the gain shows only for hats checked every frame (mouse, keys, timer, "every [] frames", hats without `pmEdgeHat`).

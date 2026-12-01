@@ -334,3 +334,5 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 345 collapsible blocks: one-row summary with a right-edge notch, block and workspace menu entries, kept across sprite switches and saved (Blocks, VM, GUI)
 - 346 Tune Shark 3's 26 plain blocks no longer end a run of plain calls (VM)
 - 347 Sharktilities "old value" and Tween "tween value" called as plain calls (VM)
+- 348 Extension hat checks are guarded direct calls instead of the compatibility layer (VM)
+- 349 Core hat checks ("when <>", "when timer / loudness >") without the compatibility layer (VM)

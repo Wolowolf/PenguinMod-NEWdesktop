@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 365 — Fastest plain calls: Tune Shark runs, two more plain blocks (2026-12-01)
-- Asked: check the 26 run-ending plain blocks the call audit never called; make guarded blocks plain where provably identical, with stress speed tests.
-- Changed: VM sections 346 (Tune Shark 3's 26 blocks left setup-state-blocks.json, 30 -> 4) and 347 (Sharktilities "old value", Tween "tween value" plain). Local: block-eq tests Tune Shark with an imported sound, call-audit lists _pushThread apart (1b), bench projects 120/121, project 51 fixed (it froze the app). To reverse: revert the two VM commits.
-- Verified: inventory unit test; block-eq auto (new = old, only known tweenVal new-vs-interp) and Tune Shark 36 blocks identical in every mode, 0 setup-audit failures; call audit group 1 empty; project 121 work 20.6 -> 15.9 ms (UNRELIABLE: busy PC), 120 and 51 no real change · Not verified: no other guarded block can move (all start hats, stop threads, wait or switch costumes).
+### Session 366 — Hat checks and core blocks off the compatibility layer (2026-12-01)
+- Asked: items 5 and 6 of the call audit: hats and dynamic extension blocks still on the compatibility layer; whether every core block is inline; cautiously, with stress speed tests.
+- Changed: VM sections 348 (extension hat checks are guarded direct calls) and 349 (core "when <>" inline, "when timer/loudness >" direct call). Dynamic blocks: none ship, nothing changed. Core audit: 18 of 210 core blocks stay on the layer on purpose (wait, start/stop scripts, need the page). Local: bench project 122, core-compat-audit.mjs, oddhats-check.mjs, --set for the hat checks. To reverse: revert the two VM commits.
+- Verified: hat checks (edge, extension, level, odd inputs) identical new / old / interpreted; verify-compiler ok except ceq-projects (differences only in hat scripts, by design; known freeze at projects 37-39, rest rerun clean); block-eq 0 differ; core-eq unchanged. Speed: project 11 -12.7%, every-frame hats 15/16/122 -12/-11/-8%, ScratchBench no change · Not verified: nothing open.
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
