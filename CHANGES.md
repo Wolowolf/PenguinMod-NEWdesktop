@@ -14,11 +14,11 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 367 — Backdrop scale modes and controls in the stage bar (2026-12-01)
-- Asked: stage bar without "Stage"/"Backdrop", editable backdrop name, back/forth buttons, a scale-mode button (stretch, contain, cover, original) per backdrop saved in projects and packaged games, original → drawn size with arrows (one per side when they differ), best scaling filter chosen automatically, nothing re-checking constantly.
-- Changed: section 350 (VM, Render, GUI). To reverse: revert the three fork commits and `upstream.json`.
-- Verified (test app): modes scale and center correctly, follow stage size, survive save/reload; pixel art gets nearest, a large photo mipmaps; touching color follows the stretched backdrop; ◀ ▶ wrap, mode button cycles, rename works, none select the stage; equality test 0 differences (574 blocks, all modes). Not verified: a packaged game (same engine code).
-- Result after build: assumed working.
+### Session 362 — 24 small extension reporters inline; doc of the rest (2026-12-01)
+- Asked: inline every small/medium, not high risk call-heavy reporter as cautiously as possible; a doc of the rest.
+- Changed: section 351 (VM): 10 pure (ext-pure.js) + 14 plain (new ext-plain.js, compiler hook) reporters inline; 17 of the 41 survey candidates left out after reading their code (helpers, caches, module state). Docs: new `docs/INLINE-REMAINING.md` (349 blocks: why, what it would need), EXTENSION-INTEGRATION, PROCEDURES, CLAUDE.md list. Local: `bench\inline-time.mjs`. To reverse: revert the VM commit and `upstream.json`.
+- Verified: inventory unit test passes; build OK; `block-eq auto s362d s360` (all modes, page test): only the known Tween `tweenVal` and SPtempVars differences, page 0; plain blocks 2-5x faster per call in a warp loop (e.g. framerate 3.3 → 0.7 ms per 200,000) · Not verified: pure blocks' gain with changing inputs (fixed inputs fold in both modes).
+- Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
 
