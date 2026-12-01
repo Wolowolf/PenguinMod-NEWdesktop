@@ -14,11 +14,11 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 366 — Hat checks and core blocks off the compatibility layer (2026-12-01)
-- Asked: items 5 and 6 of the call audit: hats and dynamic extension blocks still on the compatibility layer; whether every core block is inline; cautiously, with stress speed tests.
-- Changed: VM sections 348 (extension hat checks are guarded direct calls) and 349 (core "when <>" inline, "when timer/loudness >" direct call). Dynamic blocks: none ship, nothing changed. Core audit: 18 of 210 core blocks stay on the layer on purpose (wait, start/stop scripts, need the page). Local: bench project 122, core-compat-audit.mjs, oddhats-check.mjs, --set for the hat checks. To reverse: revert the two VM commits.
-- Verified: hat checks (edge, extension, level, odd inputs) identical new / old / interpreted; verify-compiler ok except ceq-projects (differences only in hat scripts, by design; known freeze at projects 37-39, rest rerun clean); block-eq 0 differ; core-eq unchanged. Speed: project 11 -12.7%, every-frame hats 15/16/122 -12/-11/-8%, ScratchBench no change · Not verified: nothing open.
-- Result after build: assumed working
+### Session 367 — Backdrop scale modes and controls in the stage bar (2026-12-01)
+- Asked: stage bar without "Stage"/"Backdrop", editable backdrop name, back/forth buttons, a scale-mode button (stretch, contain, cover, original) per backdrop saved in projects and packaged games, original → drawn size with arrows (one per side when they differ), best scaling filter chosen automatically, nothing re-checking constantly.
+- Changed: section 350 (VM, Render, GUI). To reverse: revert the three fork commits and `upstream.json`.
+- Verified (test app): modes scale and center correctly, follow stage size, survive save/reload; pixel art gets nearest, a large photo mipmaps; touching color follows the stretched backdrop; ◀ ▶ wrap, mode button cycles, rename works, none select the stage; equality test 0 differences (574 blocks, all modes). Not verified: a packaged game (same engine code).
+- Result after build: assumed working.
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
 

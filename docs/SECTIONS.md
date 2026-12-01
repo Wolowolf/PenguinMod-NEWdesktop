@@ -336,3 +336,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 347 Sharktilities "old value" and Tween "tween value" called as plain calls (VM)
 - 348 Extension hat checks are guarded direct calls instead of the compatibility layer (VM)
 - 349 Core hat checks ("when <>", "when timer / loudness >") without the compatibility layer (VM)
+- 350 per-backdrop scale modes (saved), automatic scaling filter, backdrop name, prev/next and sizes in the stage bar (VM, Render, GUI)
