@@ -332,3 +332,5 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 343 zooming the code area no longer walks every palette block for an empty reflow (Blocks)
 - 344 Stage column replaced by a bottom bar under the sprite list: stage info left, add-backdrop/add-sprite buttons flush right (GUI)
 - 345 collapsible blocks: one-row summary with a right-edge notch, block and workspace menu entries, kept across sprite switches and saved (Blocks, VM, GUI)
+- 346 Tune Shark 3's 26 plain blocks no longer end a run of plain calls (VM)
+- 347 Sharktilities "old value" and Tween "tween value" called as plain calls (VM)

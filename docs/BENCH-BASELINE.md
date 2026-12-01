@@ -315,6 +315,10 @@ A game gains 0.23 ms in a 16.7 ms frame at this generous call count (66 stays at
 
 Already at the empty loop's cost with fixed text, so not changed (constant folding): 71 parseJSON with a fixed path 0.12, 72 Color Master 0.13, 73 graph 0.12. Keeping the timers with a `Map` instead (first look, `search-parse-memo.js`) made them slower: 69 4.25 → 5.73, 70 5.31 → 10.40. No game-shaped project was measured for these blocks; section 195's game gained 1.4% of a frame at a generous count, so expect a stress loop to notice this, not an ordinary game.
 
+## Tune Shark keeps the run, two more plain blocks (Session 365, sections 346, 347)
+
+`bench.mjs --only 120-,121-,51- --runs 3`, before = a build with the old block lists (VM `e04f9dc`), after = sections 346 + 347; both marked UNRELIABLE (idle CPU 27-28%). New stress projects (`make-projects.mjs`, a "run without screen refresh" custom block in a sprite and 4 clones): 120 (Tune Shark's newly run-keeping blocks between 3D Math plain calls, on an imported 2 s sound, with empty and missing names, 4,000 rounds): work 103.57 → 102.48 ms (no real change: the audio-node work dominates); 121 (`tweenVal` and `changeV` with nothing stored, as values and in comparisons, 40,000 rounds): work 20.57 → 15.93 ms (−23%, 47.5 → 61.1 FPS, the limit); 51 (guarded mix): work 9.27 → 8.13 ms (±13% spread, not a real change). Project 51 had frozen the app since section 265 (pen colour parameter given as an input, the compiler warned on every call); fixed in `make-projects.mjs`.
+
 ## Two more plain blocks (Session 208, section 193)
 
 `bench.mjs --only 53- --runs 5`, before = the build without the change (VM `be819bb`), after = with it; `compare` marks it UNRELIABLE (load differed). Project 53 (Hyper-Sense "is scrolling" × 2 and Pen Papers "create paper" with an existing name, 100,000 rounds per frame in a custom block): work 15.00 ±1.11 → 11.59 ±0.32 ms (-22.7%, "real"; both at the 60 FPS limit). A stress case: a game that asks a few times per frame gains nothing it can feel; "create paper" is normally called once.
