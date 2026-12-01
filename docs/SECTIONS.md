@@ -341,3 +341,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 352 Sprite tiles: eye in the top left corner, folder eye for all its sprites, custom folder colours (saved), drop items onto folders (GUI, VM)
 - 353 Window buttons: hidden while the stage is full screen; addon settings and packager without Windows title bar, buttons in header / own bar (app)
 - 354 fitted bitmap backdrops resampled once for their drawn size (editor) and baked at packaging, packager sharpness option (Render, GUI, Packager)
+- 355 compress large images for the graphics card: KTX2 (BC7/ASTC) where invisible, per-format, packager option (Render, VM, Packager)
