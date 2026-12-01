@@ -14,11 +14,11 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 361 — Inline survey: which reporters spend most time in the call (2026-11-30)
-- Asked: how many blocks have most of their work in the call, and how big and risky inlining them would be.
-- Changed: docs only: EXTENSION-INTEGRATION "Inline survey", PROCEDURES. Local: `call-audit-page.js` `TIME=1`, `block-eq.mjs` passes it, new `bench\inline-survey.mjs`. To reverse: revert this merge.
-- Verified: timed 661 of 714 not-inline plain/pure reporters in the test app: 373 have own work under 40 ns (287 under 20, 444 under 80); of those 41 are small/medium and low/medium risk (18 low), 320 high risk (hidden state 168, page 76, hooks/patched 78) · Not verified: the real per-project gain; call cost taken from BENCH-BASELINE, not remeasured.
-- Result after build: no build (.md only)
+### Session 365 — Fastest plain calls: Tune Shark runs, two more plain blocks (2026-12-01)
+- Asked: check the 26 run-ending plain blocks the call audit never called; make guarded blocks plain where provably identical, with stress speed tests.
+- Changed: VM sections 346 (Tune Shark 3's 26 blocks left setup-state-blocks.json, 30 -> 4) and 347 (Sharktilities "old value", Tween "tween value" plain). Local: block-eq tests Tune Shark with an imported sound, call-audit lists _pushThread apart (1b), bench projects 120/121, project 51 fixed (it froze the app). To reverse: revert the two VM commits.
+- Verified: inventory unit test; block-eq auto (new = old, only known tweenVal new-vs-interp) and Tune Shark 36 blocks identical in every mode, 0 setup-audit failures; call audit group 1 empty; project 121 work 20.6 -> 15.9 ms (UNRELIABLE: busy PC), 120 and 51 no real change · Not verified: no other guarded block can move (all start hats, stop threads, wait or switch costumes).
+- Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
 
