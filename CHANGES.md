@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 362 — 24 small extension reporters inline; doc of the rest (2026-12-01)
-- Asked: inline every small/medium, not high risk call-heavy reporter as cautiously as possible; a doc of the rest.
-- Changed: section 351 (VM): 10 pure (ext-pure.js) + 14 plain (new ext-plain.js, compiler hook) reporters inline; 17 of the 41 survey candidates left out after reading their code (helpers, caches, module state). Docs: new `docs/INLINE-REMAINING.md` (349 blocks: why, what it would need), EXTENSION-INTEGRATION, PROCEDURES, CLAUDE.md list. Local: `bench\inline-time.mjs`. To reverse: revert the VM commit and `upstream.json`.
-- Verified: inventory unit test passes; build OK; `block-eq auto s362d s360` (all modes, page test): only the known Tween `tweenVal` and SPtempVars differences, page 0; plain blocks 2-5x faster per call in a warp loop (e.g. framerate 3.3 → 0.7 ms per 200,000) · Not verified: pure blocks' gain with changing inputs (fixed inputs fold in both modes).
+### Session 363 — Sprite eye in the corner, folder eye, folder colours, drop into folders (2026-12-01)
+- Asked: eye at each sprite tile's top left so the name spans the width; a folder's eye hides/shows all its sprites (mixed: hide first); right-click a folder to set a colour with the built-in picker; slide sprites into folders instead of the folder moving away.
+- Changed: section 352 (GUI sprite tile + folders addon, VM save/load of folderColors). Also fixed: renaming a sprite in a folder through its name box took it out of the folder; a folder's name box now renames the folder. To reverse: revert both fork commits and `upstream.json`.
+- Verified (test app): eye in the corner, name box full width; folder eye mixed -> all hidden -> all shown; colour via menu + picker input shows at once, saved and loaded, reset works, new project empty; folder and sprite name boxes; real mouse drag onto a folder puts the sprite at its end, folder dragged on a sprite still reorders; focus outline 1 px on all sides at scale 1.4; `block-eq auto s363`: only the known Tween/SPtempVars differences · Not verified: the native colour dialog itself (hidden desktop), page zoom (no zoom control in the test harness), costume/sound folder drops (same code path).
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
