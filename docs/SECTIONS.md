@@ -342,3 +342,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 353 Window buttons: hidden while the stage is full screen; addon settings and packager without Windows title bar, buttons in header / own bar (app)
 - 354 fitted bitmap backdrops resampled once for their drawn size (editor) and baked at packaging, packager sharpness option (Render, GUI, Packager)
 - 355 compress large images for the graphics card: KTX2 (BC7/ASTC) where invisible, per-format, packager option (Render, VM, Packager)
+- 356 backdrop scaling: "contain" removed; whole-number checkbox (stretch/cover grow by the smallest whole factor filling the stage) (VM, Render, GUI, Packager)
