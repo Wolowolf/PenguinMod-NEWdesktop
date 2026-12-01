@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 363 — Sprite eye in the corner, folder eye, folder colours, drop into folders (2026-12-01)
-- Asked: eye at each sprite tile's top left so the name spans the width; a folder's eye hides/shows all its sprites (mixed: hide first); right-click a folder to set a colour with the built-in picker; slide sprites into folders instead of the folder moving away.
-- Changed: section 352 (GUI sprite tile + folders addon, VM save/load of folderColors). Also fixed: renaming a sprite in a folder through its name box took it out of the folder; a folder's name box now renames the folder. To reverse: revert both fork commits and `upstream.json`.
-- Verified (test app): eye in the corner, name box full width; folder eye mixed -> all hidden -> all shown; colour via menu + picker input shows at once, saved and loaded, reset works, new project empty; folder and sprite name boxes; real mouse drag onto a folder puts the sprite at its end, folder dragged on a sprite still reorders; focus outline 1 px on all sides at scale 1.4; `block-eq auto s363`: only the known Tween/SPtempVars differences · Not verified: the native colour dialog itself (hidden desktop), page zoom (no zoom control in the test harness), costume/sound folder drops (same code path).
+### Session 364 — Window buttons in every window (2026-12-01)
+- Asked: check close/minimise/full screen buttons in every menu; fix the full-screen stage overlap, the double buttons in addon settings, the double buttons and overlap in the packager.
+- Changed: section 353, `app/preload.js`, `app/electron-main.js`: buttons hidden while the stage is full screen; addon settings and packager windows lose Windows' title bar; buttons in the addon header and in a bar of their own above the packager page. To reverse: git revert the merge.
+- Verified (test app): full-screen stage (also player-only) shows only the stage's buttons, back after leaving; addon settings and packager open without title bar (page 800x600 instead of 790x573), one set of buttons, addon header and packager bar without overlap, packager page and scroll bar below the bar; packager full screen on/off and close, addon close work; library modals unchanged; packager Preview keeps Windows' title bar only · Not verified: dragging the windows by header/bar (hidden desktop, no real mouse drag of a window), other websites opened in a window (logic only).
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)

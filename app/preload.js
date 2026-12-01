@@ -37,6 +37,7 @@ contextBridge.exposeInMainWorld("PMLogin", {
 });
 
 window.addEventListener("DOMContentLoaded", async () => {
+  let checkStage = () => { };
   // The second-screen stage window (an empty page the addon fills) gets no window buttons or overlays.
   if (location.href === "about:blank") return;
   webFrame.executeJavaScript(`
@@ -92,33 +93,85 @@ window.addEventListener("DOMContentLoaded", async () => {
     fill.style.width = msg.percent >= 0 ? msg.percent + "%" : "100%";
   });
 
-  // The window has no title bar: minimise, full screen and close sit at the far right of the editor's blue menu bar,
-  // and the bar itself drags the window.
-  const barStyle = document.createElement("style");
-  barStyle.textContent =
-    '[class*="menu-bar_menu-bar_"]{-webkit-app-region:drag}' +
-    '[class*="menu-bar_menu-bar_"] :is(button,a,input,select,textarea,label,[role=button],[class*="menu-bar_menu-bar-item"]:not([class*="growable"]),[class*="menu-bar_menu-bar-menu"],[class*="button"]){-webkit-app-region:no-drag}' +
-    "#pm-window-controls{position:fixed;top:0;right:0;height:3rem;display:flex;z-index:2147483646;-webkit-app-region:no-drag}" +
-    "#pm-window-controls button{width:46px;height:100%;border:0;background:transparent;color:var(--text-on-menu-bar,#fff);font:16px sans-serif;cursor:pointer}" +
-    "#pm-window-controls button:hover{background:color-mix(in srgb,var(--text-on-menu-bar,#fff) 20%,transparent)}" +
-    "#pm-window-controls button.pm-close:hover{background:#e81123;color:#fff}";
-  document.head.appendChild(barStyle);
-  const controls = document.createElement("div");
-  controls.id = "pm-window-controls";
-  for (const [action, text, title, cls] of [["minimize", "\u2013", "Minimize", ""], ["fullscreen", "\u26F6", "Full screen", ""], ["close", "\u2715", "Exit", "pm-close"]]) {
-    const b = document.createElement("button");
-    b.textContent = text;
-    b.title = title;
-    if (cls) b.className = cls;
-    b.addEventListener("click", () => ipcRenderer.send("pm-window-control", action));
-    controls.appendChild(b);
+  // The app's pages have no title bar (electron-main.js: isAppPage): minimise, full screen and close are drawn here.
+  // Editor: at the far right of its menu bar, which drags the window; hidden while the stage is full screen (it has its own buttons).
+  // Addon settings: in its header, which drags the window. Any other page (packager): a thin bar of its own above the page.
+  if (location.host === "studio.penguinmod.com") {
+    const page = location.pathname.startsWith("/addons") ? "addons" : location.pathname.startsWith("/PenguinMod-Packager") ? "bar" : "editor";
+    const barStyle = document.createElement("style");
+    barStyle.textContent =
+      '[class*="menu-bar_menu-bar_"],[class*="settings_header_"],#pm-window-bar{-webkit-app-region:drag}' +
+      ':is([class*="menu-bar_menu-bar_"],[class*="settings_header_"]) :is(button,a,input,select,textarea,label,[role=button],[class*="menu-bar_menu-bar-item"]:not([class*="growable"]),[class*="menu-bar_menu-bar-menu"],[class*="button"],[class*="settings_section_"]){-webkit-app-region:no-drag}' +
+      "#pm-window-controls{position:fixed;top:0;right:0;height:3rem;display:flex;z-index:2147483646;-webkit-app-region:no-drag}" +
+      "#pm-window-controls.pm-in-header,#pm-window-bar>#pm-window-controls{position:absolute;height:100%}" +
+      "#pm-window-controls.pm-hidden{display:none}" +
+      "#pm-window-controls button{width:46px;height:100%;border:0;padding:0;background:transparent;color:var(--text-on-menu-bar,currentColor);font:16px sans-serif;cursor:pointer}" +
+      "#pm-window-controls button:hover{background:color-mix(in srgb,var(--text-on-menu-bar,currentColor) 20%,transparent)}" +
+      "#pm-window-controls button.pm-close:hover{background:#e81123;color:#fff}" +
+      // The page scrolls below the bar, so neither the page nor its scroll bar slides under the buttons.
+      "html.pm-has-bar{height:100%;overflow:hidden}" +
+      "html.pm-has-bar body{position:fixed;inset:32px 0 0 0;overflow:auto;margin:0;padding:8px}" +
+      "#pm-window-bar{position:fixed;top:0;left:0;right:0;height:32px;background:inherit;color:inherit;z-index:2147483646}";
+    document.head.appendChild(barStyle);
+    const controls = document.createElement("div");
+    controls.id = "pm-window-controls";
+    for (const [action, text, title, cls] of [["minimize", "\u2013", "Minimize", ""], ["fullscreen", "\u26F6", "Full screen", ""], ["close", "\u2715", "Exit", "pm-close"]]) {
+      const b = document.createElement("button");
+      b.textContent = text;
+      b.title = title;
+      if (cls) b.className = cls;
+      b.addEventListener("click", () => ipcRenderer.send("pm-window-control", action));
+      controls.appendChild(b);
+    }
+    if (page === "bar") {
+      // Child of <html>, so "inherit" gives it the page's own background and text colour (they follow its theme).
+      const bar = document.createElement("div");
+      bar.id = "pm-window-bar";
+      bar.appendChild(controls);
+      document.documentElement.classList.add("pm-has-bar");
+      document.documentElement.appendChild(bar);
+    } else {
+      document.body.appendChild(controls);
+    }
+    if (page === "addons") {
+      // The settings page draws its header after this runs.
+      const toHeader = () => {
+        const header = document.querySelector('[class*="settings_header_"]');
+        if (!header) return false;
+        controls.classList.add("pm-in-header");
+        header.appendChild(controls);
+        return true;
+      };
+      if (!toHeader()) {
+        const wait = new MutationObserver(() => { if (toHeader()) wait.disconnect(); });
+        wait.observe(document.body, { childList: true, subtree: true });
+      }
+    }
+    if (page === "editor") {
+      // Watches only the stage wrapper's class (a page-wide check would run on every change in the code area).
+      let wrapper = null;
+      const classWatch = new MutationObserver(() => {
+        controls.classList.toggle("pm-hidden", /full-screen/.test(wrapper.className));
+      });
+      const findWrapper = () => {
+        if (wrapper && wrapper.isConnected) return;
+        const found = document.querySelector('[class*="stage-wrapper_stage-wrapper_"]');
+        if (!found) return;
+        wrapper = found;
+        classWatch.disconnect();
+        classWatch.observe(wrapper, { attributes: true, attributeFilter: ["class"] });
+        controls.classList.toggle("pm-hidden", /full-screen/.test(wrapper.className));
+      };
+      checkStage = findWrapper; // run by the page observer below
+      findWrapper();
+    }
   }
-  document.body.appendChild(controls);
 
   enforceSelfTarget();
   // Only what changed: added elements, and links whose href or target changed. Scanning the whole page on
   // every change (any attribute anywhere) cost about 4 ms per code-area scroll step with 100,000 elements.
   new MutationObserver(mutations => {
+    checkStage();
     for (const m of mutations) {
       if (m.type === "attributes") {
         if (m.target.matches("a[href]")) fixLink(m.target);
