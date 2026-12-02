@@ -346,3 +346,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 357 sprite tiles: L of controls (eye, layer number + arrows, costume arrows in the name bar), costume counter, bigger picture (GUI, VM)
 - 358 image compression uses the whole PC: Basis threaded encoder in the isolated packager window, biggest images first, packager not throttled (Packager, app)
 - 357 whole-number backdrop scaling also shrinks by the largest whole divisor that still fills the stage, shown as 1/nX (Render, GUI)
+- 359 smarter image compression: retry a level only if close, level 3 between 2 and 4, warm-up from when the packager opens (Packager)
