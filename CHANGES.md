@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 373 — Whole-number backdrop scaling also shrinks (2026-12-02)
-- Asked: with the whole-number box on, a backdrop bigger than the stage is divided by a whole number when it still covers the stage; unticked stretch/cover should shrink to cover the stage as well as possible.
-- Changed: section 357 (Render, GUI): pmWholeScale in pm-backdrop-fit.js, "1/nX" text. Unticked modes unchanged (they already shrink to fit exactly). To reverse: revert the two fork commits and upstream.json.
-- Verified (test app, 1920×1080 stage, 4000×2500 backdrop): stretch off 1920×1080, cover off 1920×1200, stretch/cover on 1/2X 2000×1250; equality test 0 differences. Not verified: a packaged game.
+### Session 374 — Smarter image compression (2026-12-02)
+- Asked: packager image compression does less useless work: retry only if close, level 3 between 2 and 4, start compressing as soon as the packager opens, robust to opening/closing, edits, background window, closing the app.
+- Changed: section 359 (Packager) — level ladder 2 -> 3 -> 4, each only when close; warm-up through one shared queue, only while the packager has focus. To reverse: revert the fork commit and upstream.json.
+- Verified (test app): 24 photos at 1440x1080 607 s (level 4 ran on 5 instead of 21 images; it rescued only the phone format of 2); open/close x5 leaves nothing running; blurred window does no warm-up; option toggles, bake changes, cancelled packaging, closed packager, killed app, two packagers: all package correctly, same size; cache intact after a kill. Not verified: other PCs; identical bytes (packaged HTML differs a few bytes between any two runs).
 - Result after build: assumed working.
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
