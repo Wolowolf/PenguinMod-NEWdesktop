@@ -14,11 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 372 — Image compression uses the whole PC (2026-12-02)
-- Asked: packager image compression (section 355) uses the whole PC: Basis threaded encoder, biggest images first, no background throttling; measure a native basisu.
-- Changed: section 358 (Packager, app/electron-main.js) — threaded encoder in the cross-origin-isolated packager window (Document-Isolation-Policy), threads shared out by image count, largest first, packager window not throttled. To reverse: revert the fork commit, upstream.json and electron-main.js.
-- Verified (test app): 16 photo-like images (4x 1920x1200, 12x 960x720) 1015 s -> 889 s; 3 images 809 s -> 227 s; output byte-identical at 1-12 threads (levels 2 and 4), gate verdicts unchanged; fallback to one thread works; HTML, zip, Windows program, preview, fonts, import_from work; editor not isolated; minimised packager keeps full timer speed (200/200 vs 3/200). Not verified: native basisu (no Windows build at v2.50, no compiler installed); other PCs.
-- Found: level-4 retry costs 45-60x level 2 (610 s vs 14 s per 1920x1200) and is most of the time.
+### Session 373 — Whole-number backdrop scaling also shrinks (2026-12-02)
+- Asked: with the whole-number box on, a backdrop bigger than the stage is divided by a whole number when it still covers the stage; unticked stretch/cover should shrink to cover the stage as well as possible.
+- Changed: section 357 (Render, GUI): pmWholeScale in pm-backdrop-fit.js, "1/nX" text. Unticked modes unchanged (they already shrink to fit exactly). To reverse: revert the two fork commits and upstream.json.
+- Verified (test app, 1920×1080 stage, 4000×2500 backdrop): stretch off 1920×1080, cover off 1920×1200, stretch/cover on 1/2X 2000×1250; equality test 0 differences. Not verified: a packaged game.
 - Result after build: assumed working.
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)

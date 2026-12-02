@@ -345,3 +345,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 356 backdrop scaling: "contain" removed; whole-number checkbox (stretch/cover grow by the smallest whole factor filling the stage) (VM, Render, GUI, Packager)
 - 357 sprite tiles: L of controls (eye, layer number + arrows, costume arrows in the name bar), costume counter, bigger picture (GUI, VM)
 - 358 image compression uses the whole PC: Basis threaded encoder in the isolated packager window, biggest images first, packager not throttled (Packager, app)
+- 357 whole-number backdrop scaling also shrinks by the largest whole divisor that still fills the stage, shown as 1/nX (Render, GUI)
