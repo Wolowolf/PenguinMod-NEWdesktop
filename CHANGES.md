@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 376 — Electron 44.12.0 (2026-12-03)
-- Asked: check whether TurboWarp's Chrome/Edge 157 save-dialog bug (save always downloads a copy) hits us; then update Electron within 44.x after reading every patch's release notes.
-- Changed: `package.json` + `bun.lock` electron 44.6.0 -> 44.12.0 (Chromium 152.0.7977.130 -> .169, Node 24.23.0); npm snapshot 6; test folder's Electron. Packager Electron (packaged games) stays 44.6.0. To reverse: revert the merge commit.
-- Verified: we were on Chromium 152, so the 157 bug can't apply (Electron 45 = 156, 46 = 160: no Electron ships 157). Release notes 44.7.0-44.12.0: no breaking changes. Test app on 44.12.0: editor loads; packager window and addon settings open with their own window buttons, no Node, same preload APIs; a Windows game packaged (154.8 MB). Not verified: saving over an opened file (dialogs are auto-answered in the test app).
+### Session 377 — Speaker button on sprite tiles (2026-12-03)
+- Asked: a speaker button under the layer down arrow of each sprite tile: a click mutes / unmutes the sprite, it lights while the sprite plays a sound (also while muted).
+- Changed: section 361 (VM engine/sprite-sound.js + Music; GUI sprite tile, pm-script-activity.js). Muted sounds still play silently with normal timing; clones share the mute; not saved with the project. To reverse: revert the merge commit.
+- Verified: test app: audio level 0.31 unmuted, 0.00 muted (sound and Music drum); light on while playing, muted or not, off after the sound and after the stop sign; clones muted and light the original's tile; a duplicate starts unmuted; light readable on the dark and the blue (selected) tile. Equality test: same as before the change. Not verified: hearing it (test app is muted).
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
