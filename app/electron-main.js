@@ -677,7 +677,25 @@ function servePackagerFile(url) {
   }
   let rest = url.pathname.slice(PACKAGER_PATH.length + 1);
   if (!rest || rest.endsWith("/")) rest += "index.html";
-  return serveFolderFile(folders.packager, rest);
+  return Promise.resolve(serveFolderFile(folders.packager, rest)).then(isolatePackager);
+}
+
+// Section 358: the packager page is cross-origin isolated on its own (Document-Isolation-Policy keeps
+// window.opener, which "import_from" needs; COOP would cut it), so its image compression can use
+// SharedArrayBuffer and Basis' threaded encoder. "credentialless": other sites' files still load, without cookies.
+function isolatePackager(res) {
+  const headers = new Headers(res.headers);
+  headers.set("document-isolation-policy", "isolate-and-credentialless");
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+}
+
+function isPackagerPage(url) {
+  try {
+    const parsed = new URL(url);
+    return parsed.host === "studio.penguinmod.com" && parsed.pathname.startsWith(PACKAGER_PATH);
+  } catch (_) {
+    return false;
+  }
 }
 
 // ---- upstream servers ----------------------------------------------------------------------------
@@ -1051,8 +1069,10 @@ function createWindow(fileToOpen) {
     };
   });
 
-  win.webContents.on("did-create-window", (child, { frameName }) => {
+  win.webContents.on("did-create-window", (child, { frameName, url }) => {
     if (frameName === STAGE_FEED_NAME) openStageFeed(win, child);
+    // packaging keeps full speed while another window is in front (section 358; the window option alone is ignored here)
+    if (isPackagerPage(url)) child.webContents.setBackgroundThrottling(false);
   });
 
   win.on("closed", () => {
