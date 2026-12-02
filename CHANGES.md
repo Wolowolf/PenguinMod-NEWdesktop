@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 374 — Smarter image compression (2026-12-02)
-- Asked: packager image compression does less useless work: retry only if close, level 3 between 2 and 4, start compressing as soon as the packager opens, robust to opening/closing, edits, background window, closing the app.
-- Changed: section 359 (Packager) — level ladder 2 -> 3 -> 4, each only when close; warm-up through one shared queue, only while the packager has focus. To reverse: revert the fork commit and upstream.json.
-- Verified (test app): 24 photos at 1440x1080 607 s (level 4 ran on 5 instead of 21 images; it rescued only the phone format of 2); open/close x5 leaves nothing running; blurred window does no warm-up; option toggles, bake changes, cancelled packaging, closed packager, killed app, two packagers: all package correctly, same size; cache intact after a kill. Not verified: other PCs; identical bytes (packaged HTML differs a few bytes between any two runs).
+### Session 375 — Running, waiting and error colours on sprite tiles and script bars (2026-12-02)
+- Asked: sprite tile border green while a script runs, yellow ring just inside while one waits (both at once), red over both after an error until the scripts change or a reset; the bar left of scripts shares the colours, one state at a time; every state at least 0.2 s.
+- Changed: section 360 (VM, GUI) — engine sends per-sprite and per-script running/waiting changes; new lib/pm-script-activity.js draws rings and bars. To reverse: revert both fork commits and upstream.json.
+- Verified (test app): running / waiting / both / error / never-firing hat on 6 sprites, compiled and interpreted; script bars green, yellow, red; short script lit 207 ms, a re-run gets its own 0.2 s; clones light their sprite; error kept across sprite switches and dragging, cleared by an edit, stop, green flag; rings 2/2/2/2 px at scale 1.4, zoom 0.93 and 3 px at 1.1; 12 us per frame with 602 scripts; compiler proofs passed.
 - Result after build: assumed working.
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
