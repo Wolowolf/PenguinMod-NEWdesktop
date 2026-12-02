@@ -14,11 +14,11 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 375 — Running, waiting and error colours on sprite tiles and script bars (2026-12-02)
-- Asked: sprite tile border green while a script runs, yellow ring just inside while one waits (both at once), red over both after an error until the scripts change or a reset; the bar left of scripts shares the colours, one state at a time; every state at least 0.2 s.
-- Changed: section 360 (VM, GUI) — engine sends per-sprite and per-script running/waiting changes; new lib/pm-script-activity.js draws rings and bars. To reverse: revert both fork commits and upstream.json.
-- Verified (test app): running / waiting / both / error / never-firing hat on 6 sprites, compiled and interpreted; script bars green, yellow, red; short script lit 207 ms, a re-run gets its own 0.2 s; clones light their sprite; error kept across sprite switches and dragging, cleared by an edit, stop, green flag; rings 2/2/2/2 px at scale 1.4, zoom 0.93 and 3 px at 1.1; 12 us per frame with 602 scripts; compiler proofs passed.
-- Result after build: assumed working.
+### Session 376 — Electron 44.12.0 (2026-12-03)
+- Asked: check whether TurboWarp's Chrome/Edge 157 save-dialog bug (save always downloads a copy) hits us; then update Electron within 44.x after reading every patch's release notes.
+- Changed: `package.json` + `bun.lock` electron 44.6.0 -> 44.12.0 (Chromium 152.0.7977.130 -> .169, Node 24.23.0); npm snapshot 6; test folder's Electron. Packager Electron (packaged games) stays 44.6.0. To reverse: revert the merge commit.
+- Verified: we were on Chromium 152, so the 157 bug can't apply (Electron 45 = 156, 46 = 160: no Electron ships 157). Release notes 44.7.0-44.12.0: no breaking changes. Test app on 44.12.0: editor loads; packager window and addon settings open with their own window buttons, no Node, same preload APIs; a Windows game packaged (154.8 MB). Not verified: saving over an opened file (dialogs are auto-answered in the test app).
+- Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
 
