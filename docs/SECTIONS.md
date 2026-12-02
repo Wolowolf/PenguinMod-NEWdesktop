@@ -343,3 +343,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 354 fitted bitmap backdrops resampled once for their drawn size (editor) and baked at packaging, packager sharpness option (Render, GUI, Packager)
 - 355 compress large images for the graphics card: KTX2 (BC7/ASTC) where invisible, per-format, packager option (Render, VM, Packager)
 - 356 backdrop scaling: "contain" removed; whole-number checkbox (stretch/cover grow by the smallest whole factor filling the stage) (VM, Render, GUI, Packager)
+- 357 sprite tiles: L of controls (eye, layer number + arrows, costume arrows in the name bar), costume counter, bigger picture (GUI, VM)
