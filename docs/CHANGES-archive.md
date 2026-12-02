@@ -3,6 +3,12 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 371 — Sprite tile layer sidebar and costume arrows (2026-12-02)
+- Asked: sprite tiles: name bar as low as possible; under the eye the layer number with stemless up/down arrows (an L with the name bar); stemless left/right arrows at the name bar's ends switch costume, hovering shows the current costume's name (one costume: only the name); "current/total" see-through in the top right with several costumes; picture fills the rest.
+- Changed: section 357 (GUI, VM) — tile layout, lib/sprite-layers.js, layer moves refresh tiles. To reverse: revert both fork commits and upstream.json.
+- Verified (test app): layout and hover pictures; layer up/down clicks (also inside a folder) reorder and renumber; costume arrows wrap, one-costume sprite unchanged; script go to back / forward layers update the numbers; folder tile shows only the eye; equality test on the 18 layer blocks (ONLY filter; auto picked everything since rendered-target.js is shared): 0 differences in every mode. Not verified: other display scales, touch screens.
+- Result after build: assumed working.
+
 ### Session 370 — Backdrops scaled by whole numbers (2026-12-02)
 - Asked: remove the "contain" backdrop scaling mode; a checkbox right of the scaling button: when on, stretch and cover grow by the smallest whole number that fills the stage, greyed out for original size; the arrows become "nX"; adapt the scaling code.
 - Changed: section 356 (Render, VM, GUI, Packager): shared pmFitScale (pm-backdrop-fit.js) used by the editor and the packager's baking; costume.pmFitWhole saved; stage bar checkbox and "nX" text. To reverse: revert the four fork commits and upstream.json.
