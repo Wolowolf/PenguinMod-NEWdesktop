@@ -1,8 +1,8 @@
 {
-  "_about": "The Electron zip the offline packager makes Windows programs with (Electron's official electron-v44.6.0-win32-x64.zip with a new icon and version text in electron.exe, made by scripts/make-packager-electron.mjs). CI and the app download it from the release below and check its size and SHA-256; the packager checks the SHA-256 again.",
-  "version": "2",
-  "tag": "packager-electron-2",
-  "asset": "electron-v44.6.0-win32-x64.zip",
-  "size": 161301139,
-  "sha256": "88ea15d65c4df8360270b8ac9b497d170fcc05b5517b483aa9bf471525703b1f"
+  "_about": "The Electron zip the offline packager makes Windows programs with (Electron's official electron-v44.12.0-win32-x64.zip with a new icon and version text in electron.exe, made by scripts/make-packager-electron.mjs). CI and the app download it from the release below and check its size and SHA-256; the packager checks the SHA-256 again.",
+  "version": "3",
+  "tag": "packager-electron-3",
+  "asset": "electron-v44.12.0-win32-x64.zip",
+  "size": 161693292,
+  "sha256": "fd3a93bfa68c748eceffe89bec7abf23894723b61e6c41c043a521cc6bbf1d6b"
 }

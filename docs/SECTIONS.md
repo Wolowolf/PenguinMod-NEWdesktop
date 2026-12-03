@@ -351,3 +351,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 361 sprite tiles: speaker under the layer arrows mutes / unmutes the sprite, lights green while it plays a sound (GUI, VM)
 - 362 sprite tiles: clone count in the middle of the picture, green, yellow from 2,500, red from 8,000, hidden at 0 (GUI, VM)
 - 363 scripts run one step per frame outside turbo, shown or hidden (hidden loops no longer spin the frame) (VM)
+- 364 packaged Windows games use Electron 44.12.0 instead of 44.6.0 (release packager-electron-3) (packager)

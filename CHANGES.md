@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 379 — One script step per frame, shown or hidden (2026-12-03)
-- Asked: a sprite turned faster hidden than shown (Scratch's "run again until something visible changes" rule); make it behave like a professional engine.
-- Changed: section 363 (VM engine/sequencer.js): outside turbo mode every script runs once per frame; turbo and "run without screen refresh" unchanged. To reverse: revert the merge commit.
-- Verified: test app: shown sprite, hidden sprite and stage loops each 30 per second (before: hidden/stage ran many times per frame); turbo still ~5 million/s; hidden loop project 25.3 -> 0.62 ms engine work per frame. Equality test (all extensions, all modes, page test): identical. Not verified: projects that relied on the old speed of hidden loops (they now run slower by design).
+### Session 380 — Packaged Windows games on Electron 44.12.0 (2026-12-03)
+- Asked: update the Electron that packaged Windows games use from 44.6.0 to 44.12.0 (the app itself moved to 44.12.0 in Session 376).
+- Changed: new release packager-electron-3 (official electron-v44.12.0-win32-x64.zip, only electron.exe's icon and version text changed); app/packager-electron.json points at it; section 364 (packager large-assets.js: name, SHA-256, size); docs/STATE.md. To reverse: revert the merge commit (packager-electron-2 stays; never delete either release).
+- Verified: zip's 72 other files identical to the official one; test app downloaded the new pin and packaged a Windows game; the game started with Electron 44.12.0 / Chrome 152.0.7977.169 and ran its scripts after its green-flag start screen. Not verified: the updater installing the new pin on a real install.
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
