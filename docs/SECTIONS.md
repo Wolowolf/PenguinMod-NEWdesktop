@@ -359,3 +359,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 369 no "2 x 2" size label on the blank backdrop/costume tile (GUI)
 - 370 pixel-reading blocks, counters, days since 2000, Sprite Effects V2, Video Sharing, 3 Shovel Utils blocks removed (GUI, VM, Blocks, Render, …)
 - 371 True Fantom Math and Text moved into Operators Expansion, glitch text removed, delta time and fps in Sensing (GUI, VM, Blocks, Packager, TW gallery)
+- 372 Tune Shark V3 merged into Sound Expanded: pause, reverse, overlap, effects, analysis per sprite sound (VM, GUI, SharkPool gallery)

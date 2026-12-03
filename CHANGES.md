@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 388 — True Fantom Math and Text in Operators Expansion, delta time and fps in Sensing (2026-12-03)
-- Asked: move True Fantom Math (all blocks) and Text (split, repeat, reverse, trim, is case) into Operators Expansion, delete "case of", "to case", "glitch" and the two extensions; move Delta Time's blocks into core Sensing; check every unverified claim first.
-- Changed: section 371 (GUI, VM, Blocks, Packager, TurboWarp gallery). Kept after checking (claims were wrong): "convert to case" (15 cases vs the built-in 2) and "case of" (no built-in equivalent), both moved. To reverse: revert the 5 fork commits and this PR.
-- Verified: test app: the 16 moved blocks in Operators Expansion, the 3 extensions "Unknown extension", delta time / fps in the Sensing palette and right in compiled and interpreted scripts; inventory + engine-contacts tests pass; fuzz tests ok, equality test 0 differences in every mode; the VM regression set changed only for the 2 projects using section 370's removed blocks · Not verified: monitor labels in a packaged game.
+### Session 389 — Tune Shark V3 merged into Sound Expanded (2026-12-03)
+- Asked: merge Sound Expanded and Tune Shark 3 into one sound extension; first check that they really overlap. Checked: they did the same kinds of jobs on different sounds (Tune Shark kept its own copies played by Pizzicato), so the user chose to rebuild Tune Shark's features on the sprites' own sounds.
+- Changed: section 372 (VM, GUI, SharkPool gallery): Sound Expanded has 32 blocks (per-sound pause, overlap, reverse, "when sound starts/stops", analysis, crop/join, 13 effects per sound); Tune Shark V3 removed. To reverse: revert the 3 fork commits and this PR.
+- Verified: test app: every block run on a sprite sound (effects heard at the engine's input, pause/resume position and loop, reverse, overlap, reset, green flag reset, missing names), hats fire once per start/stop and not after the stop sign, palette shows 32 blocks, Tune Shark "Unknown extension"; inventory and engine-contacts tests; equality test for Sound Expanded's blocks · Not verified: how the effects sound by ear, a packaged game.
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
