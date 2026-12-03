@@ -360,3 +360,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 370 pixel-reading blocks, counters, days since 2000, Sprite Effects V2, Video Sharing, 3 Shovel Utils blocks removed (GUI, VM, Blocks, Render, …)
 - 371 True Fantom Math and Text moved into Operators Expansion, glitch text removed, delta time and fps in Sensing (GUI, VM, Blocks, Packager, TW gallery)
 - 372 Tune Shark V3 merged into Sound Expanded: pause, reverse, overlap, effects, analysis per sprite sound (VM, GUI, SharkPool gallery)
+- 373 one hitbox system for touching, 6 hitbox Sensing blocks, Rigid Body and LZ Collisions removed (Render, VM, Blocks, GUI, galleries)
