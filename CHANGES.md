@@ -14,11 +14,11 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 383 — Section 363's two regression-test changes checked (2026-12-03)
-- Asked: are the two VM regression tests that fail since section 363 (one tick per frame) bugs or expected?
-- Changed: docs/STATE.md (verdict recorded); vm-regress baseline.json saved again at VM fb18d17 (outside the repo). No code change. To reverse: revert this commit.
-- Verified: befunge-eratosthenes needs ~11,600 ticks: passes with the same output after 186 s (11,598 frames, 62 fps) instead of the 5 s limit, passes at once in turbo: only slower, expected. preciseProjectTimer-drift: its "when timer > (timer var)" hat reads the frame-start timer; the script sets the variable and waits 0, so each next tick is a new frame with a later timer (29 of 30 rounds fire); passes in turbo: expected, timer precision intact. Full run: only these 4 verdicts changed. · Not verified: nothing else needed.
-- Result after build: assumed working (.md only, no build)
+### Session 384 — Sprite tile bars, sidebar order, plain speaker (2026-12-03)
+- Asked: sidebar order layer controls, eye, speaker; speaker without wave, crossed when muted, as wide as the eye; three bars (green, yellow, red) above the layer controls instead of the border/ring; clone count bottom right; costume count with the clone count's plate.
+- Changed: section 367, GUI sprite-selector-item (jsx, css, 2 icons). To reverse: revert the fork commit and this PR.
+- Verified: test app build; screenshots of a selected and an unselected tile with all three bars, wait+error only, muted and unmuted speaker, clone count "12" bottom right, costume count top right. Bars measure 5.6 screen px each at scale 1.4 (drawn 5 or 6). · Not verified: folder tiles (they get the same sidebar order).
+- Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
 

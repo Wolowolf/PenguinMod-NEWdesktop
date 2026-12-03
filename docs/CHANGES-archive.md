@@ -3,6 +3,12 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 384 — Sprite tile bars, sidebar order, plain speaker (2026-12-03)
+- Asked: sidebar order layer controls, eye, speaker; speaker without wave, crossed when muted, as wide as the eye; three bars (green, yellow, red) above the layer controls instead of the border/ring; clone count bottom right; costume count with the clone count's plate.
+- Changed: section 367, GUI sprite-selector-item (jsx, css, 2 icons). To reverse: revert the fork commit and this PR.
+- Verified: test app build; screenshots of a selected and an unselected tile with all three bars, wait+error only, muted and unmuted speaker, clone count "12" bottom right, costume count top right. Bars measure 5.6 screen px each at scale 1.4 (drawn 5 or 6). · Not verified: folder tiles (they get the same sidebar order).
+- Result after build: assumed working
+
 ### Session 383 — Section 363's two regression-test changes checked (2026-12-03)
 - Asked (from the section 365 session): verdict for forkphorus-befunge-eratosthenes.sb3 and tw-preciseProjectTimer-drift-453118719.sb3, pass -> fail since VM 863b325 (section 363) in both modes.
 - befunge: a non-warp interpreter loop. Counting stepThread calls in turbo: 11,602 (compiled) / 11,610 (interpreted), done in < 1 s. Non-turbo with a 400 s limit (interpreted): passes in 186 s, 11,598 frames (one tick per frame at ~62 fps), 0 changed said lines. Before 363 the harness (no renderer, no redraw) ran all ticks in a few frames. Verdict: expected consequence of 363's design (scripts that never redraw now advance one tick per frame, as hidden loops do in Scratch whenever anything visible changes).
