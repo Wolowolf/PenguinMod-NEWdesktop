@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 389 — Tune Shark V3 merged into Sound Expanded (2026-12-03)
-- Asked: merge Sound Expanded and Tune Shark 3 into one sound extension; first check that they really overlap. Checked: they did the same kinds of jobs on different sounds (Tune Shark kept its own copies played by Pizzicato), so the user chose to rebuild Tune Shark's features on the sprites' own sounds.
-- Changed: section 372 (VM, GUI, SharkPool gallery): Sound Expanded has 32 blocks (per-sound pause, overlap, reverse, "when sound starts/stops", analysis, crop/join, 13 effects per sound); Tune Shark V3 removed. To reverse: revert the 3 fork commits and this PR.
-- Verified: test app: every block run on a sprite sound (effects heard at the engine's input, pause/resume position and loop, reverse, overlap, reset, green flag reset, missing names), hats fire once per start/stop and not after the stop sign, palette shows 32 blocks, Tune Shark "Unknown extension"; inventory and engine-contacts tests; equality test for Sound Expanded's blocks · Not verified: how the effects sound by ear, a packaged game.
+### Session 390 — One hitbox system for touching (2026-12-03)
+- Asked: keep Box2D, make one hitbox system that core "touching" uses, remove the overlapping collision extensions; the user added hitboxes per costume (editor in its own tweak) and a "distance to [sprite]'s hitbox" block.
+- Changed: section 373 (Render, VM, Blocks, GUI, SharkPool and TurboWarp galleries): sprites touch by each costume's hitbox shapes or else its outline; 6 new Sensing blocks (touching x y, touching rectangle, distance to hitbox, side touching, move out of, hitbox on/off); Rigidbodies, Lazy Collisions, HyperSense's 2 and Motion Expansion's 2 touching blocks removed; "ID of clone with variable" moved into Clones+. To reverse: revert the 6 fork commits and this PR.
+- Verified: test app, compiled and interpreted identical: 15 block answers (touching, distance, side, move out, hitbox off/on, edge), custom box saved and loaded, clones share it, Clones+ block; inventory and engine-contacts tests; equality test 1,292 blocks, new vs old/interp equal except the known Tween and SPtempVars plus video sensing (now gets live camera frames) and a Sensing Expansion key-held time counter, neither using touching; page test 534 blocks, 0 differences · Not verified: the costume editor's Hitbox mode (next tweak), camera-moved sprites with "move out of".
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
