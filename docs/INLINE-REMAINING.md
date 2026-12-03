@@ -1,6 +1,6 @@
 # Remaining inline candidates (Session 362)
 
-Which extension reporters still spend most of their time in the call (own work under 40 ns, inline survey of Session 361, `docs/EXTENSION-INTEGRATION.md` "Inline survey") and were **not** written inline in section 351, why not, and what doing them would need. 373 blocks were call-heavy; section 351 wrote 24 inline (10 pure, 14 plain); **349 remain**. Counts per reason (each block counted once, the first reason in this order): hidden state 168, page access 76, patched engine parts or hooks 70, renderer 6, left out on purpose 17, large 4, no source found 8.
+Which extension reporters still spend most of their time in the call (own work under 40 ns, inline survey of Session 361, `docs/EXTENSION-INTEGRATION.md` "Inline survey") and were **not** written inline in section 351, why not, and what doing them would need. 373 blocks were call-heavy; section 351 wrote 24 inline (10 pure, 14 plain); **340 remain** (9 more left with Sprite Effects V2 and Video Sharing, section 370). Counts per reason (each block counted once, the first reason in this order): hidden state 168, page access 73, patched engine parts or hooks 70, renderer 6, left out on purpose 12, large 3, no source found 8.
 
 General rule for all of them: a block is worth writing inline only when a project calls it in a tight loop; each saves about 15-40 ns per call. Every one needs its code read, a shared definition (one copy for the interpreter and the compiler), the equality test (`block-eq auto`) and, for page blocks, the page test.
 
@@ -46,7 +46,7 @@ General rule for all of them: a block is worth writing inline only when a projec
   - shovelColorPicker (1): getPos
   - theshovelcanvaseffects (1): geteffect
 
-## Page access (25)
+## Page access (23)
 - **Why not done:** They read the browser or the desktop (window, sensors, touch, clipboard, Steam, storage, video elements). Their answers change outside the engine, they may not exist on Android or in a packaged game, and the test app replaces them with stand-ins, so an inline copy could not be checked against the real thing.
 - **What it would need:** A shared page-access layer the engine owns (one entry per device value, like the shared clock and random of section 154) that the extensions and inline code both read, plus a way to test it on each target (Windows, Linux, Mac, Android packager). A large, separate project; the gain per call is small next to the page work most of these do.
 - **Blocks:**
@@ -63,13 +63,11 @@ General rule for all of them: a block is worth writing inline only when a projec
   - midi (3): deviceName, deviceManufacturer, deviceChannels
   - navigatorinfo (3): getPreferredReducedMotion, getPreferredContrast, isLocked
   - mobilekeyboard0419 (2): getCursorPosition, getSelectionEnd
-  - p7videosharing (2): isSharing, getAspectRatio
   - spritesheeter (2): getFrameBase64, getCurrentFrameBase64
   - videoSensing (2): videoFrame, cameraSize
   - MouseCursor (1): isLocked
   - SPrecording2 (1): averageLoudness
   - SPsoundWaves (1): convertPressedKeyToNote
-  - SPspriteEffectsV2 (1): applyVHS
   - clipboard (1): getLastPastedText
   - cst1229zip (1): getFileMeta
   - g1nxLighting (1): renderMode
@@ -106,11 +104,10 @@ General rule for all of them: a block is worth writing inline only when a projec
   - lmsclonesplus (1): touchingMainSprite
   - videoSensing (1): videoOn
 
-## Small, but left out on purpose (Session 362) (10)
-- **Why not done:** They looked small in the survey, but their code reads more than its inputs: Sprite Effects' SVG helpers (`applyTransforms`, a large SVG rewrite) and the distortion table; Resolution's edge positions (some menu options ignore one input, so inline code would drop that input's evaluation); Sound Expanded loop/attribute and Clones+ "thing of clone" (the extension's own methods `_getSoundIndex` / `getCloneFromVariable`); Clones+ "thing of main sprite" (its helper is shared with "thing of clone"); Font Manager "font detail" (menu, asset encoding); Files Expanded size (module helper `formatFileSize`); Text to Speech "is speaking" and Camera "is video on" (state kept inside the extension file); Perlin noise (a noise library with its own tables); Text "split" (a cache kept between calls).
+## Small, but left out on purpose (Session 362) (9)
+- **Why not done:** They looked small in the survey, but their code reads more than its inputs: Resolution's edge positions (some menu options ignore one input, so inline code would drop that input's evaluation); Sound Expanded loop/attribute and Clones+ "thing of clone" (the extension's own methods `_getSoundIndex` / `getCloneFromVariable`); Clones+ "thing of main sprite" (its helper is shared with "thing of clone"); Font Manager "font detail" (menu, asset encoding); Files Expanded size (module helper `formatFileSize`); Text to Speech "is speaking" and Camera "is video on" (state kept inside the extension file); Perlin noise (a noise library with its own tables); Text "split" (a cache kept between calls).
 - **What it would need:** For each: move the helper or state into the shared definitions file and have the extension use it from there (so there is one copy), then a definition like the others in `ext-plain.js` / `ext-pure.js`. Resolution's edge positions need inline code that still works out every input (a helper taking all three). Perlin noise and split: the library or cache moved into shared code with the same state for both modes.
 - **Blocks:**
-  - SPspriteEffectsV2 (5): distortionPreset, setXY, setDIR, setSCALE, setSKEW
   - dogeiscutResolution (2): stageEdgePositionX, stageEdgePositionY
   - lmsSoundExpanded (2): isLooping, attributeOfSound
   - lmsclonesplus (2): getThingOfClone, getThingOfMainSprite
@@ -121,12 +118,11 @@ General rule for all of them: a block is worth writing inline only when a projec
   - strings (1): split
   - videoSensing (1): isVideoOn
 
-## Large (3)
+## Large (2)
 - **Why not done:** Long methods (case conversions, SVG view box, graph drawing): the call is a small part once the code is copied, and a long copy is hard to keep equal.
 - **What it would need:** Not worth it. If ever: one shared helper used by both the extension and the compiler, as for the others.
 - **Blocks:**
   - strings (2): isCase, toCase
-  - SPspriteEffectsV2 (1): expandViewBox
   - nonameawagraph (1): graph
 
 ## No source found by the survey (4)
