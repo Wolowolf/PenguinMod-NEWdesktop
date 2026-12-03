@@ -3,6 +3,15 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 380 — Packaged Windows games on Electron 44.12.0 (2026-12-03)
+- Asked (from the session of Session 376): update the Electron inside packaged Windows games from 44.6.0 (packager-electron-2) to 44.12.0, the same way as packager-electron-2; release notes for 44.7.0–44.12.0 list no breaking changes.
+- Made: `node scripts/make-packager-electron.mjs --tools <scratch>\tools --work <scratch>\work --electron 44.12.0 --icon <Packager>\src\packager\images\default-icon.ico` (tools: rcedit@3 extract-zip@2 archiver@5 in a scratch folder). Official zip 158,655,138 bytes, SHA-256 33a8872e1b50a4e82ed68f7d248bd2f42f5d0eb57b4cd345bead1953d59c3191 (matches SHASUMS256.txt). Output electron-v44.12.0-win32-x64.zip: 161,693,292 bytes, SHA-256 fd3a93bfa68c748eceffe89bec7abf23894723b61e6c41c043a521cc6bbf1d6b. Both zips unpacked and compared: 73 files each, same list, only electron.exe differs.
+- Release: packager-electron-3 on Wolowolf/PenguinMod-NEWdesktop (not marked latest, same notes as packager-electron-2 with new version and hashes); GitHub's asset digest = the SHA-256 above.
+- Changed: app/packager-electron.json (version 3, tag, asset, size, sha256, _about); packager fork src/packager/large-assets.js 'electron-win64' (file name, sha256, estimatedSize) as section 364; docs/STATE.md line 8.
+- Test: run-local-test.ps1 -Debug: builds OK (2.8 min), "Downloading the packager's Electron 3 (154 MB)" from the new release, editor ready. `bench\pack-game.mjs bench\block-eq\base.sb3 electron-win64` -> Project.zip 155.2 MB in 6 s; its project.exe has ProductVersion/FileVersion 1.0.0; started on a hidden desktop with --remote-debugging-port: navigator.userAgent Electron/44.12.0, Chrome/152.0.7977.169, one canvas, project loaded (Stage, Sprite1, Sprite2). Same with ceq-s248-projects\1-touching-clones.sb3 (scripts): the game shows the packager's green-flag start screen; after clicking it the frame loop runs, project timer +0.99 s per second, 2,002 targets (clones made).
+- Extension check: no engine code changed (only the Electron/Chromium that packaged games run in); skipped.
+- Not verified: the updater installing pin version 3 on a real install (unchanged code; covered by updater-check.cjs logic), the CI build.
+
 ### Session 379 — One script step per frame, shown or hidden (2026-12-03)
 - Asked: a sprite turned faster hidden than shown (Scratch's "run again until something visible changes" rule); make it behave like a professional engine.
 - Changed: section 363 (VM engine/sequencer.js): outside turbo mode every script runs once per frame; turbo and "run without screen refresh" unchanged. To reverse: revert the merge commit.
