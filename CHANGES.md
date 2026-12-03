@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 384 — Sprite tile bars, sidebar order, plain speaker (2026-12-03)
-- Asked: sidebar order layer controls, eye, speaker; speaker without wave, crossed when muted, as wide as the eye; three bars (green, yellow, red) above the layer controls instead of the border/ring; clone count bottom right; costume count with the clone count's plate.
-- Changed: section 367, GUI sprite-selector-item (jsx, css, 2 icons). To reverse: revert the fork commit and this PR.
-- Verified: test app build; screenshots of a selected and an unselected tile with all three bars, wait+error only, muted and unmuted speaker, clone count "12" bottom right, costume count top right. Bars measure 5.6 screen px each at scale 1.4 (drawn 5 or 6). · Not verified: folder tiles (they get the same sidebar order).
+### Session 385 — Code area stuck following the mouse after a middle click (2026-12-03)
+- Asked: sometimes after a middle click (block search popup) the code area keeps sliding as if left-dragging; fix it.
+- Changed: section 368, Blocks `Gesture.handleUp` / `cancel`: the gesture always ends (finally) even if a click handler throws. To reverse: revert the fork commit and this PR.
+- Verified: forcing one error in the workspace-click handler reproduced the bug before the fix (gesture left with isEnding_, code area scrolled on free mouse moves, clicks did not stop it); after the fix the gesture ends, nothing slides, the next middle click opens the popup. 8 popup scenarios, middle and left workspace drags, block drag work. · Not verified: which error your real case throws (no error with all 97 built-in extensions, custom blocks, data, Stage); real hardware middle button.
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
