@@ -14,11 +14,11 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 380 — Packaged Windows games on Electron 44.12.0 (2026-12-03)
-- Asked: update the Electron that packaged Windows games use from 44.6.0 to 44.12.0 (the app itself moved to 44.12.0 in Session 376).
-- Changed: new release packager-electron-3 (official electron-v44.12.0-win32-x64.zip, only electron.exe's icon and version text changed); app/packager-electron.json points at it; section 364 (packager large-assets.js: name, SHA-256, size); docs/STATE.md. To reverse: revert the merge commit (packager-electron-2 stays; never delete either release).
-- Verified: zip's 72 other files identical to the official one; test app downloaded the new pin and packaged a Windows game; the game started with Electron 44.12.0 / Chrome 152.0.7977.169 and ran its scripts after its green-flag start screen. Not verified: the updater installing the new pin on a real install.
-- Result after build: assumed working
+### Session 381 — Error focus and red error comments (2026-12-03)
+- Asked: the red script bar stays like the ring; a new error centres the code area on its script (at once, or when its sprite is selected); a red comment with useful information on the block responsible.
+- Changed: section 365 (VM, GUI) — the engine says which block threw and whether a clone ran it; the editor centres on the script and puts a read-only red comment on that block (not saved). To reverse: revert both fork commits and upstream.json.
+- Verified (test app): red bar kept after a real click and a real drag; comment on the throw block, on a failing compatibility-layer block, on the bottom of a 41-block script, on the hat when the block has the user's comment, "(in a clone)" for a clone, compiled and interpreted; centring at once and after a real tile click; not in the saved project, the sprite's comments or undo; edges 1 px on every side at zoom 0.675, 0.93, 1.17 (scale 1.4); compiler proofs passed.
+- Result after build: assumed working.
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
 
