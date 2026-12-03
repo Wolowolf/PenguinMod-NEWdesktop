@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 377 — Speaker button on sprite tiles (2026-12-03)
-- Asked: a speaker button under the layer down arrow of each sprite tile: a click mutes / unmutes the sprite, it lights while the sprite plays a sound (also while muted).
-- Changed: section 361 (VM engine/sprite-sound.js + Music; GUI sprite tile, pm-script-activity.js). Muted sounds still play silently with normal timing; clones share the mute; not saved with the project. To reverse: revert the merge commit.
-- Verified: test app: audio level 0.31 unmuted, 0.00 muted (sound and Music drum); light on while playing, muted or not, off after the sound and after the stop sign; clones muted and light the original's tile; a duplicate starts unmuted; light readable on the dark and the blue (selected) tile. Equality test: same as before the change. Not verified: hearing it (test app is muted).
+### Session 378 — Clone counter on sprite tiles (2026-12-03)
+- Asked: a clone counter in the middle of each sprite tile's picture, as large as the costume number, hidden at 0, green / yellow / red with new limits (Scratch's 300 is obsolete).
+- Changed: section 362 (VM engine/runtime.js: PM_CLONE_COUNT once per frame after a clone change; GUI pm-script-activity.js + sprite tile). Limits: yellow from 2,500, red from 8,000, from the benchmark headroom (12,500 plain / 8,000 colliding clones hold 60 FPS on the dev PC). To reverse: revert the merge commit.
+- Verified: test app: 5 clones green, 2,499 green, 2,500 yellow, 8,000 red (shots), stop sign hides it. Equality test: same as before. Not verified: very slow PCs or phones (limits for them are reasoned).
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
