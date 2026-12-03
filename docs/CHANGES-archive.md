@@ -3,6 +3,13 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 386 — No size label on the blank backdrop (2026-12-03)
+- Asked: why the empty basic backdrop shows 2x2 (answer: it is a real empty 2x2 SVG, cd21514d…, same as Scratch/TurboWarp), then: hide the size label.
+- Changed: section 369 (GUI). `src/lib/empty-assets.js` exports EMPTY_COSTUME_ASSET_ID (used for emptyCostume md5 and emptySprite baseLayerMD5 instead of two copies of the string); `src/containers/costume-tab.jsx` gives `details: null` when `costume.assetId` is that id, so SpriteSelectorItem draws no details line. Applies to every costume using the blank asset (default backdrop, Paint backdrop/costume, new empty sprite), all equally empty 2x2.
+- Kept duplicate: the initialise-sprite-position addon and default-project / tw-missing-project data still spell the id (addon and data files stay self-contained).
+- Verified (test app, cdp): stage backdrop1 (assetId cd21514d…, size 2,2) -> details null, screenshot shows tile with name only; Sprite1 costume1 -> "52 x 93"; vm.updateSvg on backdrop1 with a 100x50 rect -> "101 x 51". No extension check needed (UI only).
+- Result after build: assumed working
+
 ### Session 385 — Code area stuck following the mouse after a middle click (2026-12-03)
 - Asked: sometimes after a middle click to search blocks the code area stays stuck sliding as if left-click dragging; fix it.
 - Cause found: the middle-click-popup addon opens its popup from Blockly's Gesture.doWorkspaceClick_, which runs inside Gesture.handleUp. handleUp sets isEnding_ and only calls dispose() after the click handler returns; if any handler throws, dispose is skipped: the document mousemove/mouseup listeners stay bound and workspace.currentGesture_ stays set. Each later mousemove goes through updateFromEvent_, exceeds the drag radius and starts a workspace drag with no button held; the next mousedown calls cancel(), which returns at once because isEnding_ is set, so the state is permanent until reload. Shown in the test app by wrapping the gesture prototype's doWorkspaceClick_ to throw once: after the middle click the gesture stayed (ending true, isDraggingWorkspace_ true) and free mouse moves scrolled the code area by 100,50; a following middle and left click did not end it.
