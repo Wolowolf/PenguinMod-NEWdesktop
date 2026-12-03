@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 378 — Clone counter on sprite tiles (2026-12-03)
-- Asked: a clone counter in the middle of each sprite tile's picture, as large as the costume number, hidden at 0, green / yellow / red with new limits (Scratch's 300 is obsolete).
-- Changed: section 362 (VM engine/runtime.js: PM_CLONE_COUNT once per frame after a clone change; GUI pm-script-activity.js + sprite tile). Limits: yellow from 2,500, red from 8,000, from the benchmark headroom (12,500 plain / 8,000 colliding clones hold 60 FPS on the dev PC). To reverse: revert the merge commit.
-- Verified: test app: 5 clones green, 2,499 green, 2,500 yellow, 8,000 red (shots), stop sign hides it. Equality test: same as before. Not verified: very slow PCs or phones (limits for them are reasoned).
+### Session 379 — One script step per frame, shown or hidden (2026-12-03)
+- Asked: a sprite turned faster hidden than shown (Scratch's "run again until something visible changes" rule); make it behave like a professional engine.
+- Changed: section 363 (VM engine/sequencer.js): outside turbo mode every script runs once per frame; turbo and "run without screen refresh" unchanged. To reverse: revert the merge commit.
+- Verified: test app: shown sprite, hidden sprite and stage loops each 30 per second (before: hidden/stage ran many times per frame); turbo still ~5 million/s; hidden loop project 25.3 -> 0.62 ms engine work per frame. Equality test (all extensions, all modes, page test): identical. Not verified: projects that relied on the old speed of hidden loops (they now run slower by design).
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)

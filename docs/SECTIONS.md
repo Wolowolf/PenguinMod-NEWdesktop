@@ -350,3 +350,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 360 sprite tiles: green border while running, yellow inner ring while waiting, red after an error; script bars same colours, 0.2 s minimum (GUI, VM)
 - 361 sprite tiles: speaker under the layer arrows mutes / unmutes the sprite, lights green while it plays a sound (GUI, VM)
 - 362 sprite tiles: clone count in the middle of the picture, green, yellow from 2,500, red from 8,000, hidden at 0 (GUI, VM)
+- 363 scripts run one step per frame outside turbo, shown or hidden (hidden loops no longer spin the frame) (VM)

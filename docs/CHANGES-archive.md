@@ -3,6 +3,12 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 379 — One script step per frame, shown or hidden (2026-12-03)
+- Asked: a sprite turned faster hidden than shown (Scratch's "run again until something visible changes" rule); make it behave like a professional engine.
+- Changed: section 363 (VM engine/sequencer.js): outside turbo mode every script runs once per frame; turbo and "run without screen refresh" unchanged. To reverse: revert the merge commit.
+- Verified: test app: shown sprite, hidden sprite and stage loops each 30 per second (before: hidden/stage ran many times per frame); turbo still ~5 million/s; hidden loop project 25.3 -> 0.62 ms engine work per frame. Equality test (all extensions, all modes, page test): identical. Not verified: projects that relied on the old speed of hidden loops (they now run slower by design).
+- Result after build: assumed working
+
 ### Session 378 — Clone counter on sprite tiles (2026-12-03)
 - Asked: a clone counter centred on the sprite tile's picture, at the costume number's font size, showing how many clones the sprite has now, hidden at 0, green / yellow / red with new warning limits instead of Scratch's 300.
 - Limits: docs/BENCH-BASELINE.md "Headroom": project 25 holds 60 FPS up to 12,500 plain moving clones (×1.5 = 15,000: 52 FPS), project 26 up to 8,000 bullets that each ask "touching" (×6 26 FPS), project 29/30 up to 24,000 hidden clones. Red from 8,000 = where the heavier case drops below 60 FPS even on the dev PC; yellow from 2,500 = where a PC or phone about three times slower would (reasoned, not measured).
