@@ -3,6 +3,12 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 391 — Sprite tile bars at the bottom, narrower speaker (2026-12-04)
+- Asked: put the three bars last in the sidebar; make the speaker less wide.
+- Changed: section 374, GUI sprite-selector-item (jsx, css comment, 2 icons). To reverse: revert the fork commit and this PR.
+- Verified: test app build; screenshot of two tiles: layer controls, eye, speaker, then the bars at the bottom (all three lit on one, waiting only on the other); narrower speaker, crossed when muted. · Not verified: nothing else needed.
+- Result after build: assumed working
+
 ### Session 390 — One hitbox system for touching (2026-12-03)
 - Asked: (from the collision clean-up) keep Box2D (`P7BoxPhys`), build ONE hitbox system that core "touching" also uses, and remove the overlapping parts: Rigid Body (`SPrigidBody`), LZ Collisions (`LZcollisionsSP`), HyperSense's touching blocks, Motion Expansion's touching rectangle and touching x y. The user added: check every unverified claim first; hitboxes editable per costume in the costume editor (split into its own tweak, the hitbox editor mode); a "distance to [sprite]'s hitbox" block. Unanswered questions, chosen: the automatic hitbox is the costume's convex outline; LZ's "ID of clone with variable" moves into Clones+.
 - Checked in code before designing: core touching on compressed (KTX2) costumes already worked (decoded copies), so the gain is speed; Rigid Body was standalone shapes (its distance replaced by the new distance block; its bounding box block lost); LZ's side tests and placement replaced by "side of" and "move out of"; HyperSense "touching clone with var" duplicated Clones+, "sprites touching" lost for plain sprites, "neighbors in range" kept.
