@@ -362,3 +362,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 372 Tune Shark V3 merged into Sound Expanded: pause, reverse, overlap, effects, analysis per sprite sound (VM, GUI, SharkPool gallery)
 - 373 one hitbox system for touching, 6 hitbox Sensing blocks, Rigid Body and LZ Collisions removed (Render, VM, Blocks, GUI, galleries)
 - 374 sprite tiles: activity bars last in the sidebar (under the speaker), narrower speaker icon (GUI)
+- 375 folder tiles: eye, speaker, name in the bar (no sidebar), grid growing with item count (... past 9), script hairline per cell (GUI)
