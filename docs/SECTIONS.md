@@ -353,3 +353,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 363 scripts run one step per frame outside turbo, shown or hidden (hidden loops no longer spin the frame) (VM)
 - 364 packaged Windows games use Electron 44.12.0 instead of 44.6.0 (release packager-electron-3) (packager)
 - 365 errors: code area centres on the failing script, red read-only comment with the message on the block that threw (not saved) (GUI, VM)
+- 366 speaker mute and light also for Sound Waves and Tune Shark; red for 0.2 s when a block stops the sprite's sound (GUI, VM)

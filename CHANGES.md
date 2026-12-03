@@ -14,11 +14,11 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 381 — Error focus and red error comments (2026-12-03)
-- Asked: the red script bar stays like the ring; a new error centres the code area on its script (at once, or when its sprite is selected); a red comment with useful information on the block responsible.
-- Changed: section 365 (VM, GUI) — the engine says which block threw and whether a clone ran it; the editor centres on the script and puts a read-only red comment on that block (not saved). To reverse: revert both fork commits and upstream.json.
-- Verified (test app): red bar kept after a real click and a real drag; comment on the throw block, on a failing compatibility-layer block, on the bottom of a 41-block script, on the hat when the block has the user's comment, "(in a clone)" for a clone, compiled and interpreted; centring at once and after a real tile click; not in the saved project, the sprite's comments or undo; edges 1 px on every side at zoom 0.675, 0.93, 1.17 (scale 1.4); compiler proofs passed.
-- Result after build: assumed working.
+### Session 382 — Speaker for every sprite sound, red on a forced stop (2026-12-03)
+- Asked: the tile's speaker mutes and lights for every sound of the sprite, and goes red for 0.2 s when a block forcefully stops one of its sounds.
+- Changed: section 366 (VM sprite-sound.js, Sound blocks, Sound Waves, Tune Shark V3; GUI tile). Extensions plug their output into a per-sprite channel; Tune Shark sounds belong to the sprite that last started them. Red only for stop blocks, not a natural end or the stop sign. To reverse: revert both fork commits and upstream.json.
+- Verified (test app, audio level on the engine output): Sound Waves 1.00 unmuted / 0.00 muted, lit both; Tune Shark lit, 0.00 muted; red after Sound Waves' and Tune Shark's stop blocks and "stop all sounds", not after a note ends or the stop sign; red readable on dark and blue tiles. Equality test: same as before the change (first-run timing differences gone on a rerun).
+- Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
 
