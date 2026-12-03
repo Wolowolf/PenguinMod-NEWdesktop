@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 386 — No size label on the blank backdrop (2026-12-03)
-- Asked: the empty basic backdrop showed "2 x 2"; hide that size label.
-- Changed: section 369, GUI `costume-tab.jsx` + `lib/empty-assets.js`: no size for costumes using the shared empty 2x2 SVG (also blank costumes from Paint / empty sprites). To reverse: revert the fork commit and this PR.
-- Verified: in the test app the new project's backdrop1 tile has no size label; Sprite1's costume still shows "52 x 93"; after putting a drawing on backdrop1 its tile shows "101 x 51". · Not verified: nothing else.
+### Session 387 — Blocks that make no sense in a game engine removed (2026-12-03)
+- Asked: remove pixel-reading blocks, Sprite Effects V2, Video Sharing, counters, days since 2000, Shovel Utils' sprite/costume delete and sprite import; check every unverified claim first.
+- Changed: section 370 (GUI, VM, Blocks, Render, Packager, PenguinMod and SharkPool galleries). Kept after checking (claims were wrong): Sound Waves, Geolocation, Variables Expanded list blocks, Animations, "move % of the way", pen print text. To reverse: revert the 7 fork commits and this PR.
+- Verified: test app: none of the 13 blocks in palette or engine, Sprite Effects V2 and Video Sharing "Unknown extension", kept blocks present, colour picker's extractColor kept; inventory + engine-contacts tests pass; equality test identical (1324 blocks all modes, 544 page blocks). · Not verified: nothing else.
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
