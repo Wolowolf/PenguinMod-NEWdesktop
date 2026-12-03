@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 391 — Sprite tile bars at the bottom, narrower speaker (2026-12-04)
-- Asked: put the three bars last in the sidebar; make the speaker less wide.
-- Changed: section 374, GUI sprite-selector-item (jsx, css comment, 2 icons). To reverse: revert the fork commit and this PR.
-- Verified: test app build; screenshot of two tiles: layer controls, eye, speaker, then the bars at the bottom (all three lit on one, waiting only on the other); narrower speaker, crossed when muted. · Not verified: nothing else needed.
+### Session 392 — Folder tiles: bar controls, growing grid, script hairlines (2026-12-04)
+- Asked: folders without sidebar, bar = eye, speaker (mutes all sprites in the folder), name; picture grid that grows with the item count (2, 2x2, 3x2, 3x3, "..." past 9); a hairline in the three script colours on each cell's left edge, the "..." one for the hidden sprites.
+- Changed: section 375, GUI sprite-selector-item (jsx, css), container, lib/pm-script-activity.js, folders addon. To reverse: revert the fork commit and this PR.
+- Verified: test app with folders of 1, 4, 6, 12 sprites: grids 2 / 2x2 / 3x2 / 3x3 with "...", hairlines lit per cell and on "..." for a hidden sprite; folder speaker mutes all, unmutes all, mutes all again when one was muted; folder eye; opened folder; costume folder grid (no hairlines); folder drag without errors; hairline 1 screen px at scale 1.4. · Not verified: hairline at other real zooms (emulated scales blur the screenshot itself, a plain control bar too).
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
