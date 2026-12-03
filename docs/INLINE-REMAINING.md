@@ -4,7 +4,7 @@ Which extension reporters still spend most of their time in the call (own work u
 
 General rule for all of them: a block is worth writing inline only when a project calls it in a tight loop; each saves about 15-40 ns per call. Every one needs its code read, a shared definition (one copy for the interpreter and the compiler), the equality test (`block-eq auto`) and, for page blocks, the page test.
 
-## Hidden state (37)
+## Hidden state (36)
 - **Why not done:** They answer from data the extension keeps for itself (connection state, loaded files, MIDI input, frame lists, physics bodies). Inline code would have to reach into the extension object (`this.<field>` or a variable inside the extension file) from the compiler: two copies of the extension's internals that drift apart when the extension changes, and the answer is only as cheap as that field lookup anyway.
 - **What it would need:** Per extension: the state moved into a small shared object (for example on the runtime, like `runtime.fontManager`) that both the extension and the inline code read; or a shared definition that takes the extension object as a parameter (a new kind for `ext-plain.js`: `$EXT`, the extension object, made once per script with `evaluateOnce`). Then each block a one-line definition. Most worth it: Cloudlink (26) and MIDI (16), only if projects read them in tight loops.
 - **Blocks:**
@@ -30,7 +30,6 @@ General rule for all of them: a block is worth writing inline only when a projec
   - webrtc (3): getOffer, getAnswer, getIce
   - Gamepad (2): getdeadzone, getdeadzoneButton
   - SPgrids (2): gridExists, gridData
-  - dtbyxeroname (2): dt, fps
   - mobilekeyboard0419 (2): typedTextSinceKeyboardOpened, isKeyboardOpen
   - pmSensingExpansion (2): averageLoudness, changed
   - pooiod7Dictation (2): getRecognizedSpeech, speechSoFar
@@ -115,14 +114,14 @@ General rule for all of them: a block is worth writing inline only when a projec
   - filesExpanded (1): findFileSize
   - pmTextToSpeech (1): isSpeaking
   - randomutils (1): perlinNoise
-  - strings (1): split
+  - pmOperatorsExpansion (1): split (from Text, section 371)
   - videoSensing (1): isVideoOn
 
 ## Large (2)
 - **Why not done:** Long methods (case conversions, SVG view box, graph drawing): the call is a small part once the code is copied, and a long copy is hard to keep equal.
 - **What it would need:** Not worth it. If ever: one shared helper used by both the extension and the compiler, as for the others.
 - **Blocks:**
-  - strings (2): isCase, toCase
+  - pmOperatorsExpansion (2): isCase, toCase (from Text, section 371)
   - nonameawagraph (1): graph
 
 ## No source found by the survey (4)

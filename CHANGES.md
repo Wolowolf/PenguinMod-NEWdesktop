@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 387 — Blocks that make no sense in a game engine removed (2026-12-03)
-- Asked: remove pixel-reading blocks, Sprite Effects V2, Video Sharing, counters, days since 2000, Shovel Utils' sprite/costume delete and sprite import; check every unverified claim first.
-- Changed: section 370 (GUI, VM, Blocks, Render, Packager, PenguinMod and SharkPool galleries). Kept after checking (claims were wrong): Sound Waves, Geolocation, Variables Expanded list blocks, Animations, "move % of the way", pen print text. To reverse: revert the 7 fork commits and this PR.
-- Verified: test app: none of the 13 blocks in palette or engine, Sprite Effects V2 and Video Sharing "Unknown extension", kept blocks present, colour picker's extractColor kept; inventory + engine-contacts tests pass; equality test identical (1324 blocks all modes, 544 page blocks). · Not verified: nothing else.
+### Session 388 — True Fantom Math and Text in Operators Expansion, delta time and fps in Sensing (2026-12-03)
+- Asked: move True Fantom Math (all blocks) and Text (split, repeat, reverse, trim, is case) into Operators Expansion, delete "case of", "to case", "glitch" and the two extensions; move Delta Time's blocks into core Sensing; check every unverified claim first.
+- Changed: section 371 (GUI, VM, Blocks, Packager, TurboWarp gallery). Kept after checking (claims were wrong): "convert to case" (15 cases vs the built-in 2) and "case of" (no built-in equivalent), both moved. To reverse: revert the 5 fork commits and this PR.
+- Verified: test app: the 16 moved blocks in Operators Expansion, the 3 extensions "Unknown extension", delta time / fps in the Sensing palette and right in compiled and interpreted scripts; inventory + engine-contacts tests pass; fuzz tests ok, equality test 0 differences in every mode; the VM regression set changed only for the 2 projects using section 370's removed blocks · Not verified: monitor labels in a packaged game.
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
