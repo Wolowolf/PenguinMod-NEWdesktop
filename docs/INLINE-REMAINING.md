@@ -108,7 +108,7 @@ General rule for all of them: a block is worth writing inline only when a projec
 - **What it would need:** For each: move the helper or state into the shared definitions file and have the extension use it from there (so there is one copy), then a definition like the others in `ext-plain.js` / `ext-pure.js`. Resolution's edge positions need inline code that still works out every input (a helper taking all three). Perlin noise and split: the library or cache moved into shared code with the same state for both modes.
 - **Blocks:**
   - dogeiscutResolution (2): stageEdgePositionX, stageEdgePositionY
-  - lmsSoundExpanded (2): isLooping, attributeOfSound
+  - lmsSoundExpanded (2): soundIs (was isLooping until section 372), attributeOfSound
   - lmsclonesplus (2): getThingOfClone, getThingOfMainSprite
   - SPASfontManager (1): fontDetail
   - filesExpanded (1): findFileSize
