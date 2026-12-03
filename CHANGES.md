@@ -14,11 +14,11 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 382 — Speaker for every sprite sound, red on a forced stop (2026-12-03)
-- Asked: the tile's speaker mutes and lights for every sound of the sprite, and goes red for 0.2 s when a block forcefully stops one of its sounds.
-- Changed: section 366 (VM sprite-sound.js, Sound blocks, Sound Waves, Tune Shark V3; GUI tile). Extensions plug their output into a per-sprite channel; Tune Shark sounds belong to the sprite that last started them. Red only for stop blocks, not a natural end or the stop sign. To reverse: revert both fork commits and upstream.json.
-- Verified (test app, audio level on the engine output): Sound Waves 1.00 unmuted / 0.00 muted, lit both; Tune Shark lit, 0.00 muted; red after Sound Waves' and Tune Shark's stop blocks and "stop all sounds", not after a note ends or the stop sign; red readable on dark and blue tiles. Equality test: same as before the change (first-run timing differences gone on a rerun).
-- Result after build: assumed working
+### Session 383 — Section 363's two regression-test changes checked (2026-12-03)
+- Asked: are the two VM regression tests that fail since section 363 (one tick per frame) bugs or expected?
+- Changed: docs/STATE.md (verdict recorded); vm-regress baseline.json saved again at VM fb18d17 (outside the repo). No code change. To reverse: revert this commit.
+- Verified: befunge-eratosthenes needs ~11,600 ticks: passes with the same output after 186 s (11,598 frames, 62 fps) instead of the 5 s limit, passes at once in turbo: only slower, expected. preciseProjectTimer-drift: its "when timer > (timer var)" hat reads the frame-start timer; the script sets the variable and waits 0, so each next tick is a new frame with a later timer (29 of 30 rounds fire); passes in turbo: expected, timer precision intact. Full run: only these 4 verdicts changed. · Not verified: nothing else needed.
+- Result after build: assumed working (.md only, no build)
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
 
