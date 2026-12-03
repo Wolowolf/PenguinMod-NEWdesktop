@@ -349,3 +349,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 359 smarter image compression: retry a level only if close, level 3 between 2 and 4, warm-up from when the packager opens (Packager)
 - 360 sprite tiles: green border while running, yellow inner ring while waiting, red after an error; script bars same colours, 0.2 s minimum (GUI, VM)
 - 361 sprite tiles: speaker under the layer arrows mutes / unmutes the sprite, lights green while it plays a sound (GUI, VM)
+- 362 sprite tiles: clone count in the middle of the picture, green, yellow from 2,500, red from 8,000, hidden at 0 (GUI, VM)
