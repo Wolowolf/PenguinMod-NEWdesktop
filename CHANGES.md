@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 400 — Automatic hitbox: cheapest shapes per level, thorough fit in workers (2026-12-04)
-- Asked: an automatic hitbox generator as good as possible (any algorithm, all CPU), the slider from tight to cheap, for bitmaps, vectors, small and large costumes.
-- Changed: section 383 (Render, VM, Paint, GUI): new search (cost + price x error, every level picks from all sets found), thorough fit in up to 8 workers saved in the costume, quick fit 400 cells in games without one; slider Tight .. Cheap (levels 1..20, default 8); faster touching test; own hitboxes kept when a costume changes between vector and bitmap. To reverse: revert the 4 fork commits and this PR.
-- Verified: penguin fit in ~1.5 s (10 sets, 1..5 shapes), 480x360 bitmap ~8 s; save/load keeps the fit, a new picture is refitted; undo of the slider; touching near/far; equality test 0 differences (3 noisy blocks rerun identical) · Not verified: projects with hundreds of costumes; how the fits feel in real games.
+### Session 401 — Automatic hitbox reads a sharp outline (2026-12-04)
+- Asked: why the automatic hitbox gives messy, overlapping shapes that cover transparent pixels at Tight; then fix it.
+- Changed: section 384 (Render, VM): every automatic fit reads the costume from its own fixed-resolution drawing (vector) or its pixels (bitmap), half alpha as the edge, instead of the silhouette, whose resolution followed how large the costume was last drawn (1x in the user's app: a cell fatter); saved fits get key suffix s2, so older ones are made again. To reverse: revert the 2 fork commits and this PR.
+- Verified: in the user's own app the penguin read 2608 cells and its saved fit (4 pills + 5 boxes) was reproduced from them; now 2295 cells at 1x and at 12x silhouette, quick fit identical; Tight refit 6 shapes on the outline; bitmap circle 1613 cells (~1590 expected); 4000x3000 SVG 1358 (~1357), 73 ms; equality test (touching/hitbox blocks) 0 differences · Not verified: the shapes still overlap (tidiness has no cost in the score, an open idea).
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
