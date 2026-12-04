@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 392 — Folder tiles: bar controls, growing grid, script hairlines (2026-12-04)
-- Asked: folders without sidebar, bar = eye, speaker (mutes all sprites in the folder), name; picture grid that grows with the item count (2, 2x2, 3x2, 3x3, "..." past 9); a hairline in the three script colours on each cell's left edge, the "..." one for the hidden sprites.
-- Changed: section 375, GUI sprite-selector-item (jsx, css), container, lib/pm-script-activity.js, folders addon. To reverse: revert the fork commit and this PR.
-- Verified: test app with folders of 1, 4, 6, 12 sprites: grids 2 / 2x2 / 3x2 / 3x3 with "...", hairlines lit per cell and on "..." for a hidden sprite; folder speaker mutes all, unmutes all, mutes all again when one was muted; folder eye; opened folder; costume folder grid (no hairlines); folder drag without errors; hairline 1 screen px at scale 1.4. · Not verified: hairline at other real zooms (emulated scales blur the screenshot itself, a plain control bar too).
+### Session 393 — Hitbox mode in the costume editor (2026-12-04)
+- Asked: (second hitbox tweak) a Hitbox mode in the costume editor: faded costume, hitboxes on top, add box / circle / polygon, drag corners, move, delete, reset to automatic, several shapes, vector and bitmap, any zoom, undo.
+- Changed: section 376, Paint (hitbox-shapes, hitbox-session, hitbox-mode overlay and tools, paint-editor container and component) and GUI paint-editor-wrapper. To reverse: revert the 2 fork commits and this PR.
+- Verified: test app: drag-made box, move, corner resize, undo/redo by keys and buttons, delete, circle, concave L saved as 2 convex pieces (area kept), Escape/Enter for polygons, Automatic, Done and reopen, costume switching, vector and bitmap boxes aligned, edited hitbox changes "touching" (45: true, 55: false; automatic 55: true), saved in project JSON, paint tool keys blocked, no button on the stage; lines 1 screen px on every side at scale 1.4 and paint zooms 1.29 / 1.79 / fit · Not verified: touch input, right-to-left layout, the automatic outline of a hidden sprite (none drawn).
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)

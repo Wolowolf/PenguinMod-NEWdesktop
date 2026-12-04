@@ -363,3 +363,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 373 one hitbox system for touching, 6 hitbox Sensing blocks, Rigid Body and LZ Collisions removed (Render, VM, Blocks, GUI, galleries)
 - 374 sprite tiles: activity bars last in the sidebar (under the speaker), narrower speaker icon (GUI)
 - 375 folder tiles: eye, speaker, name in the bar (no sidebar), grid growing with item count (... past 9), script hairline per cell (GUI)
+- 376 hitbox mode in the costume editor: box, circle, polygon hitboxes per costume, automatic outline, undo (Paint, GUI)
