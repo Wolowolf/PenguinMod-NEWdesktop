@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 398 — Fitted automatic hitbox, tolerance slider (2026-12-04)
-- Asked: the automatic hitbox should pick the best mix of boxes, polygons, circles and pills for any shape, depending on the tolerance; remove Rounded; replace Trace outline + Tolerance with a tolerance slider beside Automatic.
-- Changed: section 381, Render pm-hitbox-trace.js / RenderWebGL, Paint hitbox mode (slider, Rounded and Trace removed), GUI wrapper. To reverse: revert the three fork commits and this PR.
-- Verified: Node: 16 test shapes stay within the tolerance both ways (dome on box = circle + box, stick figure = circle, box, 3 pills), edge cases (empty, 1x1, ring, 1000x1000 blob in 66 ms); app: hitbox mode shows circle + box, slider saves `{type:'auto',tolerance}`, one undo step per slide, click turns shapes editable, Automatic back, touching exact, saved in the project; slider track 1 screen px at zoom 0.93/1/1.1/1.25; block-eq auto: only the known live-video and key-held differences, page test 0 · Not verified: the look of a real project's many costumes.
+### Session 399 — Settings menu: Game settings and App settings (2026-12-04)
+- Asked: split addons into always-on ones with choices ("App settings") and ones you can switch off ("Addons"); Settings in the top bar becomes a dropdown with Game settings and App settings.
+- Changed: section 382, GUI menu bar, addon settings page (?app), settings store, 16 addon manifests (appSetting, offSetting, neutral defaults). To reverse: revert the GUI fork commit and this PR.
+- Verified: app: dropdown shows Game settings / App settings, Edit menu without Gameplay Settings; App page lists the 16 without switches, Addons page 26 with switches; Auto-hide, Single or modular (modular-only hides operator_add), block colors and block shape switch on and off live from App settings; shape back to Editor default gives the same outlines; zoom 3/0.3/0.675/1.2, opacity 1, sprite button opens the library; Reset all on App page left Addons settings alone · Not verified: every option of every app setting.
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)

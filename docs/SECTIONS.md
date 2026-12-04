@@ -369,3 +369,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 379 automatic hitbox = traced outline in convex pieces, not the hull; Trace + Tolerance in hitbox mode; paint canvas not stretched (Render, Paint, GUI)
 - 380 exact circles and pills, rounded hitboxes; Pill tool, Rounded switch beside Automatic; Trace fits circles and pills (Render, Paint, GUI)
 - 381 automatic hitbox fitted from boxes, circles, pills, polygons by cost; Tolerance slider beside Automatic; Rounded and Trace removed (Render, Paint, GUI)
+- 382 Settings menu: Game settings + App settings (16 always-on addons with an "Editor default"/off choice); Addons page keeps the other 26 (GUI)
