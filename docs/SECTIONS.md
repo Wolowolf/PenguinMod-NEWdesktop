@@ -375,3 +375,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 385 faster touching for circles and pills (one-pass shapesTouch), new measured hitbox costs, "Cost" score in hitbox mode (Render, Paint, GUI)
 - 386 automatic hitbox: holes kept, no tiny shapes, two polygons tried as one, editor fit tidied (Render, VM, GUI)
 - 387 automatic hitbox tidy: points slide along their own edges or axis, out of other shapes (Render, VM)
+- 388 automatic hitbox tidy: a corner inside another shape slides together with its neighbour (Render, VM)
