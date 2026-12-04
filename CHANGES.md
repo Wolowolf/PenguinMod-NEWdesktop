@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 394 — No "2×2" on the Stage box for the blank backdrop (2026-12-04)
-- Asked: after PR 441 the blank default backdrop still showed "2×2".
-- Changed: section 377, GUI src/containers/stage-selector.jsx: PR 441 only hid it on the costume tiles; the Stage box beside the sprite list showed it too. To reverse: revert the fork commit and this PR.
-- Verified: test app: default project's Stage box size text empty; after drawing over the backdrop (asset changes) it shows 101×51; a new blank backdrop shows nothing; switching between them updates it; screenshot of the box · Not verified: nothing else plausible.
+### Session 395 — Tween value: same answer compiled and interpreted (2026-12-04)
+- Asked: fix Tween's "tween value" answering differently compiled vs interpreted (equality test since ~Session 323), and Sharktilities which stores its old value the same way.
+- Changed: section 378, VM jg_tween/index.js and sharkpool_gallery/Sharktilities.js, gallery Sharktilities.js: values kept on the thread instead of a recycled stack frame. To reverse: revert both fork commits and this PR.
+- Verified: VM inventory test 0 failures, engine-contacts test ok; block-eq auto (full, base predates section 373): jgTween_tweenVal no longer differs; remaining differences are the known live-video and key-held-counter ones from section 373; page test 0 differ · Not verified: Sharktilities "old value" by hand in the app (equality test covers it identically).
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
