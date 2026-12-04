@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 404 — Hitbox tidy slides points out of other shapes (2026-12-04)
-- Asked: the tidy should slide points along their own lines until they leave other shapes (or reach uncovered pixels) where the score stays.
-- Changed: section 387 (Render, VM): slideTidy (pill ends along the axis, polygon corners along their edges, box sides; far first), saved fits redone (key s4). To reverse: revert the 2 fork commits and this PR.
-- Verified: same cost and error, overlap: box+box 650 -> 0 cells, box+pill 699 -> 52 (its round end must stay to cover the corners), penguin level 8 48/72 -> 0 with 6 jobs; equality test: only live-video differences, page test 0 · Not verified: penguin with 10 jobs (the test app's) keeps a 4-corner beak overlapping the body: no move of it keeps the score (a 5th corner would, at +0.05 Cost).
+### Session 405 — Hitbox tidy slides two corners together (2026-12-05)
+- Asked: the penguin's beak polygon could leave the body if its top corner moved onto the body's edge and its bottom corner out, together, without changing the score.
+- Changed: section 388 (Render, VM): a corner inside another shape slides together with a neighbour, along their edges; saved fits redone (key s5). To reverse: revert the 2 fork commits and this PR.
+- Verified: the test app's penguin (10 workers) level 8 overlap 45 -> 0 cells, error slightly lower (27.6 -> 27.2e-6: covers a bit more), Cost 2.25, screenshot matches the hand-drawn after; editor fit 47 -> 51 s on one core; equality test: only the known live-video and key-held differences, page test 0
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)

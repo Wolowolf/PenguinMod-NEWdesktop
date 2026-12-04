@@ -3,6 +3,14 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 405 — Hitbox tidy slides two corners together (2026-12-05)
+- Asked: section 387 left the beak polygon of the test app's penguin (10 workers) in the body, a single slide turning the other edge off the head or chin; the user pointed out that the top corner moved onto the body's edge and the bottom corner moved out, together, keep the score, and covers more good pixels (before/after screenshots).
+- Changed: section 388 Render slideTidy pair moves (corner inside another shape + a neighbour, each along an edge, 12 x 12 distances far first); VM key s5.
+- Proof (bench hitbox-costume-fit.cjs): vector penguin level 8 with 10 jobs overlap 45 -> 0, error 27.6e-6 -> 27.2e-6, cost 3.39 the same; 8 jobs 1, 6 jobs 0; bitmap-like 10 jobs 1, 8 jobs 0, 6 jobs 0; box+box 0, box+pill 52 (unchanged: its end must cover the bar's corners). Time, one core, alternating runs: 46.6/46.7 s -> 50.9/50.5 s (+8 %; profile: tidy ~10 s of it, pair moves ~2.5 s; a first version with 24 distances measured 67 s once, under load). Test app: fit saved with key s5 as beak [7.76,33.98, 26.15,32.66, 22.73,35.51, 4.46,42.91] on the body's edge, Cost 2.25, screenshot like the user's after.
+- Equality test: block-eq auto s405 (everything): only videoSensing (live video) and pmSensingExpansion chain (key held) differences, plus the expected SPtempVars one; page test 534 blocks, 0 differ.
+- Extensions: only the editor's saved automatic shapes change (how they look); touching code unchanged.
+- Result after build: assumed working
+
 ### Session 404 — Hitbox tidy slides points out of other shapes (2026-12-04)
 - Asked: after section 386, the automatic penguin's beak polygon still reached into the body; points should slide along the line they are on until they are out of other shapes (pill end along its axis, polygon corners along an edge), or extend to meet another shape where pixels are uncovered, whenever the score stays.
 - Found: section 386's tidy used only x/y moves of half a cell: a corner moved that way tilts its edge (error changes, refused), and its point-count objective is flat over small steps.
