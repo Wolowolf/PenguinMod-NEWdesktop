@@ -364,3 +364,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 374 sprite tiles: activity bars last in the sidebar (under the speaker), narrower speaker icon (GUI)
 - 375 folder tiles: eye, speaker, name in the bar (no sidebar), grid growing with item count (... past 9), script hairline per cell (GUI)
 - 376 hitbox mode in the costume editor: box, circle, polygon hitboxes per costume, automatic outline, undo (Paint, GUI)
+- 377 Stage box: no "2×2" size for the blank backdrop (GUI)
