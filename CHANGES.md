@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 393 — Hitbox mode in the costume editor (2026-12-04)
-- Asked: (second hitbox tweak) a Hitbox mode in the costume editor: faded costume, hitboxes on top, add box / circle / polygon, drag corners, move, delete, reset to automatic, several shapes, vector and bitmap, any zoom, undo.
-- Changed: section 376, Paint (hitbox-shapes, hitbox-session, hitbox-mode overlay and tools, paint-editor container and component) and GUI paint-editor-wrapper. To reverse: revert the 2 fork commits and this PR.
-- Verified: test app: drag-made box, move, corner resize, undo/redo by keys and buttons, delete, circle, concave L saved as 2 convex pieces (area kept), Escape/Enter for polygons, Automatic, Done and reopen, costume switching, vector and bitmap boxes aligned, edited hitbox changes "touching" (45: true, 55: false; automatic 55: true), saved in project JSON, paint tool keys blocked, no button on the stage; lines 1 screen px on every side at scale 1.4 and paint zooms 1.29 / 1.79 / fit · Not verified: touch input, right-to-left layout, the automatic outline of a hidden sprite (none drawn).
+### Session 394 — No "2×2" on the Stage box for the blank backdrop (2026-12-04)
+- Asked: after PR 441 the blank default backdrop still showed "2×2".
+- Changed: section 377, GUI src/containers/stage-selector.jsx: PR 441 only hid it on the costume tiles; the Stage box beside the sprite list showed it too. To reverse: revert the fork commit and this PR.
+- Verified: test app: default project's Stage box size text empty; after drawing over the backdrop (asset changes) it shows 101×51; a new blank backdrop shows nothing; switching between them updates it; screenshot of the box · Not verified: nothing else plausible.
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
