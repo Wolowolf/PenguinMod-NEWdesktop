@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 399 — Settings menu: Game settings and App settings (2026-12-04)
-- Asked: split addons into always-on ones with choices ("App settings") and ones you can switch off ("Addons"); Settings in the top bar becomes a dropdown with Game settings and App settings.
-- Changed: section 382, GUI menu bar, addon settings page (?app), settings store, 16 addon manifests (appSetting, offSetting, neutral defaults). To reverse: revert the GUI fork commit and this PR.
-- Verified: app: dropdown shows Game settings / App settings, Edit menu without Gameplay Settings; App page lists the 16 without switches, Addons page 26 with switches; Auto-hide, Single or modular (modular-only hides operator_add), block colors and block shape switch on and off live from App settings; shape back to Editor default gives the same outlines; zoom 3/0.3/0.675/1.2, opacity 1, sprite button opens the library; Reset all on App page left Addons settings alone · Not verified: every option of every app setting.
+### Session 400 — Automatic hitbox: cheapest shapes per level, thorough fit in workers (2026-12-04)
+- Asked: an automatic hitbox generator as good as possible (any algorithm, all CPU), the slider from tight to cheap, for bitmaps, vectors, small and large costumes.
+- Changed: section 383 (Render, VM, Paint, GUI): new search (cost + price x error, every level picks from all sets found), thorough fit in up to 8 workers saved in the costume, quick fit 400 cells in games without one; slider Tight .. Cheap (levels 1..20, default 8); faster touching test; own hitboxes kept when a costume changes between vector and bitmap. To reverse: revert the 4 fork commits and this PR.
+- Verified: penguin fit in ~1.5 s (10 sets, 1..5 shapes), 480x360 bitmap ~8 s; save/load keeps the fit, a new picture is refitted; undo of the slider; touching near/far; equality test 0 differences (3 noisy blocks rerun identical) · Not verified: projects with hundreds of costumes; how the fits feel in real games.
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
