@@ -3,6 +3,15 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 404 — Hitbox tidy slides points out of other shapes (2026-12-04)
+- Asked: after section 386, the automatic penguin's beak polygon still reached into the body; points should slide along the line they are on until they are out of other shapes (pill end along its axis, polygon corners along an edge), or extend to meet another shape where pixels are uncovered, whenever the score stays.
+- Found: section 386's tidy used only x/y moves of half a cell: a corner moved that way tilts its edge (error changes, refused), and its point-count objective is flat over small steps.
+- Changed: section 387 Render `pm-hitbox-fit.js` slideTidy (far first, along own lines; then optimize with coarse steps), VM key s4.
+- Proof (bench hitbox-costume-fit.cjs, same search with TIDY=0 vs tidy): box+box 650 -> 0 overlap cells, box+bar (poly5) 4 -> 0, box+pill 699 -> 52 (the cap inside the box covers the bar's corners at the box edge), cost and error the same. Penguin vector level 8: 6 jobs 0, 8 jobs 1, 10 jobs 45; bitmap-like 6 jobs 0, 10 jobs 1, 8 jobs 47; level 1 vector 1236 -> 1209, bitmap 46 -> 37. The 45-cell case (also the test app, 12 cores -> 10 workers, key s4, Cost 2.25): a 4-corner beak whose inner corner lies in the body; sliding it along either edge turns the other edge off the head or the chin (logged: worth rises 1.2 .. 5.6), so no free move exists; only an extra corner on the body's edge would remove it.
+- Equality test: block-eq auto s404 (everything): only videoSensing differences (live video: motion, videoOn, its chain) and the expected SPtempVars one; page test 534 blocks, 0 differ.
+- Extensions: only the editor's saved automatic shapes change (how they look); touching code unchanged.
+- Result after build: assumed working
+
 ### Session 403 — Automatic hitbox: holes, no tiny shapes, tidier sets (2026-12-04)
 - Asked: how the automatic hitbox could be better (holes ignored; bitmap costumes get useless tiny shapes like a circle on the beak tip; messy overlapping/gapped sets where a hand arrangement with the same pieces looks clean; would polygons only be better); then "do every test and changes".
 - Measured first: `MATRIX=1 node bench\hitbox-pair-cost.cjs` (ns per near-miss test, row vs column): circle 39/43/52/55/70/65/80 vs circle/pill/box/poly4/6/8/12; poly4 58/64/43/51/52/58/69; poly8 68/97/53/84/80/69/93. A circle against a polygon costs about what two polygons of that size cost, circle vs circle is cheapest: mixing kinds is not penalised, so no polygons-only fit; the per-kind costs (1.58/1.74/1.28/0.072 suggested) still match.

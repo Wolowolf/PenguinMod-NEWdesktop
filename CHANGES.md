@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 403 — Automatic hitbox: holes, no tiny shapes, tidier sets (2026-12-04)
-- Asked: improve the automatic hitbox (holes ignored, tiny circle on a bitmap beak tip, messy overlapping sets; maybe polygons only), every test and change.
-- Changed: section 386 (Render, VM, GUI): holes count as outside, shapes must cover >= 0.4 % of the costume, two polygons tried as one hull, the editor's fit tidies its sets, saved fits redone (key s3). To reverse: revert the 3 fork commits and this PR.
-- Verified: pair-cost table: circle vs polygon about as fast as polygon vs polygon (no polygons-only mode needed); penguin scores better at levels 1 and 8 (vector and bitmap), no tiny beak shape; quick fit time unchanged (~17 ms); test app: fit saved with s3 key, level 8 = 2 clean polygons; edge cases fine; equality test: only the known live-video and key-held differences, page test 0 · Not verified: tidy removes only edge overlap (level 1 sets still overlap where shapes need it).
+### Session 404 — Hitbox tidy slides points out of other shapes (2026-12-04)
+- Asked: the tidy should slide points along their own lines until they leave other shapes (or reach uncovered pixels) where the score stays.
+- Changed: section 387 (Render, VM): slideTidy (pill ends along the axis, polygon corners along their edges, box sides; far first), saved fits redone (key s4). To reverse: revert the 2 fork commits and this PR.
+- Verified: same cost and error, overlap: box+box 650 -> 0 cells, box+pill 699 -> 52 (its round end must stay to cover the corners), penguin level 8 48/72 -> 0 with 6 jobs; equality test: only live-video differences, page test 0 · Not verified: penguin with 10 jobs (the test app's) keeps a 4-corner beak overlapping the body: no move of it keeps the score (a 5th corner would, at +0.05 Cost).
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
