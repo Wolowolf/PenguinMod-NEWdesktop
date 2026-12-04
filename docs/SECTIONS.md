@@ -367,3 +367,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 377 Stage box: no "2×2" size for the blank backdrop (GUI)
 - 378 Tween "tween value" and Sharktilities "old value" on the thread, not a recycled stack frame: same answer compiled and interpreted (VM, SharkPool gallery)
 - 379 automatic hitbox = traced outline in convex pieces, not the hull; Trace + Tolerance in hitbox mode; paint canvas not stretched (Render, Paint, GUI)
+- 380 exact circles and pills, rounded hitboxes; Pill tool, Rounded switch beside Automatic; Trace fits circles and pills (Render, Paint, GUI)
