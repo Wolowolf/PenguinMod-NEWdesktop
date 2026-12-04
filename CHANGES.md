@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 395 — Tween value: same answer compiled and interpreted (2026-12-04)
-- Asked: fix Tween's "tween value" answering differently compiled vs interpreted (equality test since ~Session 323), and Sharktilities which stores its old value the same way.
-- Changed: section 378, VM jg_tween/index.js and sharkpool_gallery/Sharktilities.js, gallery Sharktilities.js: values kept on the thread instead of a recycled stack frame. To reverse: revert both fork commits and this PR.
-- Verified: VM inventory test 0 failures, engine-contacts test ok; block-eq auto (full, base predates section 373): jgTween_tweenVal no longer differs; remaining differences are the known live-video and key-held-counter ones from section 373; page test 0 differ · Not verified: Sharktilities "old value" by hand in the app (equality test covers it identically).
+### Session 396 — Automatic hitbox: traced outline instead of convex hull (2026-12-04)
+- Asked: explain the odd automatic hitbox (penguin feet missing, L shape diagonal), then replace the convex hull by a traced outline with a tolerance (puppet-warp-like triangles).
+- Changed: section 379, Render pm-hitbox-trace.js / RenderWebGL / Drawable, Paint hitbox mode + paper-canvas, GUI wrapper. To reverse: revert the three fork commits and this PR.
+- Verified: penguin outline follows the feet (the "missing feet" was the paint canvas stretched 11 % in hitbox mode, fixed); L shape: square in the empty corner not touching, on the bars touching (SVG and bitmap, whirl ok); Trace 15/7/28 corners at tolerance 2/10/1, one undo back to automatic; block-eq auto: only the 3 known differences, page test 0; bench 26/46 no slowdown seen (UNRELIABLE, PC busy) · Not verified: games with many different costumes under constantly changing shape effects (trace ~0.7 ms vs hull ~0.1 ms per check).
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
