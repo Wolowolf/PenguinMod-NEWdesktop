@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 401 — Automatic hitbox reads a sharp outline (2026-12-04)
-- Asked: why the automatic hitbox gives messy, overlapping shapes that cover transparent pixels at Tight; then fix it.
-- Changed: section 384 (Render, VM): every automatic fit reads the costume from its own fixed-resolution drawing (vector) or its pixels (bitmap), half alpha as the edge, instead of the silhouette, whose resolution followed how large the costume was last drawn (1x in the user's app: a cell fatter); saved fits get key suffix s2, so older ones are made again. To reverse: revert the 2 fork commits and this PR.
-- Verified: in the user's own app the penguin read 2608 cells and its saved fit (4 pills + 5 boxes) was reproduced from them; now 2295 cells at 1x and at 12x silhouette, quick fit identical; Tight refit 6 shapes on the outline; bitmap circle 1613 cells (~1590 expected); 4000x3000 SVG 1358 (~1357), 73 ms; equality test (touching/hitbox blocks) 0 differences · Not verified: the shapes still overlap (tidiness has no cost in the score, an open idea).
+### Session 402 — Faster touching for circles and pills, hitbox cost score (2026-12-04)
+- Asked: make circles and pills as cheap to test as boxes (fast paths for every pair kind), then show each hitbox's cost (1 = simplest shape, 2 decimals) for drawn and automatic hitboxes.
+- Changed: section 385 (Render, Paint, GUI): one-pass shapesTouch for rounded pairs (same answers), new measured costs (circle 1.58, pill 1.75, polygon 1.28 + 0.075/corner, box = polygon of 4), "Cost n.nn" beside the slider in hitbox mode. To reverse: revert the 3 fork commits and this PR.
+- Verified: 2,000,000 random pairs same answer as before; touching pairs with circles/pills 2-6x faster, near misses as fast or faster; hand-made penguin hitbox shows Cost 12.13 (checked by hand), automatic Tight 6.77 (now with a circle head); equality test (touching/hitbox blocks) 0 differences · Not verified: how the fits change for other costumes.
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
