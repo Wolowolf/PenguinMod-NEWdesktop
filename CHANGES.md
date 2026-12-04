@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 397 — Exact circles, pills and rounded hitboxes (2026-12-04)
-- Asked: true circles and pills instead of 24-sided circles, used in the automatic outline too, and a rounded automatic hitbox as a toggle beside Automatic.
-- Changed: section 380, Render pm-hitbox.js / pm-hitbox-trace.js / Drawable / RenderWebGL, Paint hitbox mode (Pill tool, Rounded switch), GUI wrapper. To reverse: revert the three fork commits and this PR.
-- Verified: 31 Node checks of the maths (circle, pill, rounded L, push, distance, points on the edge); in the app: circle exact at its edge, stretched sprite falls back to a polygon, circle vs pill touching/distance/push exact, rounded automatic saved and touching both ways, Rounded and Pill in the editor with undo/redo; block-eq auto: only the known live-video and key-held differences, page test 0 · Not verified: pixel count of the new curved outlines (diagonal and curved lines, same drawing as section 376).
+### Session 398 — Fitted automatic hitbox, tolerance slider (2026-12-04)
+- Asked: the automatic hitbox should pick the best mix of boxes, polygons, circles and pills for any shape, depending on the tolerance; remove Rounded; replace Trace outline + Tolerance with a tolerance slider beside Automatic.
+- Changed: section 381, Render pm-hitbox-trace.js / RenderWebGL, Paint hitbox mode (slider, Rounded and Trace removed), GUI wrapper. To reverse: revert the three fork commits and this PR.
+- Verified: Node: 16 test shapes stay within the tolerance both ways (dome on box = circle + box, stick figure = circle, box, 3 pills), edge cases (empty, 1x1, ring, 1000x1000 blob in 66 ms); app: hitbox mode shows circle + box, slider saves `{type:'auto',tolerance}`, one undo step per slide, click turns shapes editable, Automatic back, touching exact, saved in the project; slider track 1 screen px at zoom 0.93/1/1.1/1.25; block-eq auto: only the known live-video and key-held differences, page test 0 · Not verified: the look of a real project's many costumes.
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
