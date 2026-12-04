@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 396 — Automatic hitbox: traced outline instead of convex hull (2026-12-04)
-- Asked: explain the odd automatic hitbox (penguin feet missing, L shape diagonal), then replace the convex hull by a traced outline with a tolerance (puppet-warp-like triangles).
-- Changed: section 379, Render pm-hitbox-trace.js / RenderWebGL / Drawable, Paint hitbox mode + paper-canvas, GUI wrapper. To reverse: revert the three fork commits and this PR.
-- Verified: penguin outline follows the feet (the "missing feet" was the paint canvas stretched 11 % in hitbox mode, fixed); L shape: square in the empty corner not touching, on the bars touching (SVG and bitmap, whirl ok); Trace 15/7/28 corners at tolerance 2/10/1, one undo back to automatic; block-eq auto: only the 3 known differences, page test 0; bench 26/46 no slowdown seen (UNRELIABLE, PC busy) · Not verified: games with many different costumes under constantly changing shape effects (trace ~0.7 ms vs hull ~0.1 ms per check).
+### Session 397 — Exact circles, pills and rounded hitboxes (2026-12-04)
+- Asked: true circles and pills instead of 24-sided circles, used in the automatic outline too, and a rounded automatic hitbox as a toggle beside Automatic.
+- Changed: section 380, Render pm-hitbox.js / pm-hitbox-trace.js / Drawable / RenderWebGL, Paint hitbox mode (Pill tool, Rounded switch), GUI wrapper. To reverse: revert the three fork commits and this PR.
+- Verified: 31 Node checks of the maths (circle, pill, rounded L, push, distance, points on the edge); in the app: circle exact at its edge, stretched sprite falls back to a polygon, circle vs pill touching/distance/push exact, rounded automatic saved and touching both ways, Rounded and Pill in the editor with undo/redo; block-eq auto: only the known live-video and key-held differences, page test 0 · Not verified: pixel count of the new curved outlines (diagonal and curved lines, same drawing as section 376).
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
