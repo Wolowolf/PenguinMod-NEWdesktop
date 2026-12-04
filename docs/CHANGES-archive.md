@@ -3,6 +3,12 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 395 — Tween value: same answer compiled and interpreted (2026-12-04)
+- Asked: fix Tween's "tween value" answering differently compiled vs interpreted (equality test since ~Session 323), and Sharktilities which stores its old value the same way.
+- Changed: section 378, VM jg_tween/index.js and sharkpool_gallery/Sharktilities.js, gallery Sharktilities.js: values kept on the thread instead of a recycled stack frame. To reverse: revert both fork commits and this PR.
+- Verified: VM inventory test 0 failures, engine-contacts test ok; block-eq auto (full, base predates section 373): jgTween_tweenVal no longer differs; remaining differences are the known live-video and key-held-counter ones from section 373; page test 0 differ · Not verified: Sharktilities "old value" by hand in the app (equality test covers it identically).
+- Result after build: assumed working
+
 ### Session 394 — No "2×2" on the Stage box for the blank backdrop (2026-12-04)
 - Asked: after PR 441 the blank default backdrop still showed "2×2".
 - Changed: section 377, GUI src/containers/stage-selector.jsx: PR 441 only hid it on the costume tiles; the Stage box beside the sprite list showed it too. To reverse: revert the fork commit and this PR.
