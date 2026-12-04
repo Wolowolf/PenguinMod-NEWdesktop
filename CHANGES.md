@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 402 — Faster touching for circles and pills, hitbox cost score (2026-12-04)
-- Asked: make circles and pills as cheap to test as boxes (fast paths for every pair kind), then show each hitbox's cost (1 = simplest shape, 2 decimals) for drawn and automatic hitboxes.
-- Changed: section 385 (Render, Paint, GUI): one-pass shapesTouch for rounded pairs (same answers), new measured costs (circle 1.58, pill 1.75, polygon 1.28 + 0.075/corner, box = polygon of 4), "Cost n.nn" beside the slider in hitbox mode. To reverse: revert the 3 fork commits and this PR.
-- Verified: 2,000,000 random pairs same answer as before; touching pairs with circles/pills 2-6x faster, near misses as fast or faster; hand-made penguin hitbox shows Cost 12.13 (checked by hand), automatic Tight 6.77 (now with a circle head); equality test (touching/hitbox blocks) 0 differences · Not verified: how the fits change for other costumes.
+### Session 403 — Automatic hitbox: holes, no tiny shapes, tidier sets (2026-12-04)
+- Asked: improve the automatic hitbox (holes ignored, tiny circle on a bitmap beak tip, messy overlapping sets; maybe polygons only), every test and change.
+- Changed: section 386 (Render, VM, GUI): holes count as outside, shapes must cover >= 0.4 % of the costume, two polygons tried as one hull, the editor's fit tidies its sets, saved fits redone (key s3). To reverse: revert the 3 fork commits and this PR.
+- Verified: pair-cost table: circle vs polygon about as fast as polygon vs polygon (no polygons-only mode needed); penguin scores better at levels 1 and 8 (vector and bitmap), no tiny beak shape; quick fit time unchanged (~17 ms); test app: fit saved with s3 key, level 8 = 2 clean polygons; edge cases fine; equality test: only the known live-video and key-held differences, page test 0 · Not verified: tidy removes only edge overlap (level 1 sets still overlap where shapes need it).
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
