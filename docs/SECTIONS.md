@@ -371,3 +371,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 381 automatic hitbox fitted from boxes, circles, pills, polygons by cost; Tolerance slider beside Automatic; Rounded and Trace removed (Render, Paint, GUI)
 - 382 Settings menu: Game settings + App settings (16 always-on addons with an "Editor default"/off choice); Addons page keeps the other 26 (GUI)
 - 383 automatic hitbox: cheapest shapes per level 1..20, thorough fit in workers saved in the costume; faster touching (Render, VM, Paint, GUI)
+- 384 automatic hitbox reads a sharp fixed-resolution outline (no fatter costume from a low-res silhouette); older saved fits redone (Render, VM)
