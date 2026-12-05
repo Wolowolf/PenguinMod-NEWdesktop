@@ -381,3 +381,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 391 app settings cleanup: Editor Animations removed, badges gone, simpler options and new defaults for 9 app settings (GUI)
 - 392 menus fit their items with 8 px on every side; block palette glides to the widest block in view (new app setting, max width + speed) (GUI)
 - 393 reshape tool: the click area of points and handles grows with the handle size setting (Paint, GUI)
+- 394 block drop-downs open at the box's bottom-left, no tail, fit their items with 8 px padding; search bar and paint font menu too (Blocks, GUI, Paint)

@@ -3,6 +3,13 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 411 — Block drop-downs fit, no tail (2026-12-05)
+- Asked: block drop-down menus as wide as their items with the same 8 px padding, the speech-bubble tail removed, the menu's top-left corner at the box's bottom-left corner; the same for the searchable drop-down list and the paint editor font menu (listed as candidates in Session 409).
+- Before (measured): drop-down strip 4 px, items 4px 91px 4px 28px (check mark room), min-height 24 px, menu centred under the box 20 px lower with a rotated square as tail; search bar width 100 % (widened short menus), 4 px corners; font menu items fixed 8.5rem, wrapping.
+- Blocks: one shared positioning function for every drop-down; callers now pass the box's left edge (shadow menu: the round reporter; fixed menu: the field box; value bubble: the clicked block; number field: its block). Tail element, its CSS and four constants removed (nothing else used them: grep in GUI and Blocks).
+- After (test app, scale 1.4): goto menu dx -0.004, dy -0.008 px; stop menu same; stop block near the bottom: opens above, gap 0.2 px; value bubble dx -0.008; items 8.0 px each side, 33.1 px tall; chosen item outlined (0.714 px = one screen pixel). Key list: first build cut the longest names under the 15 px scroll bar (the old 91 px padding hid it): show() now adds the scroll bar's width when the list overflows; after: longest text ends 8.2 px before the scroll bar; search bar 8 px from the left, right and top. Font menu: 3 columns as wide as the names, item text 8 px from each side, list padding 0 (screenshot).
+- Not verified: RTL languages (menus anchor on the left edge), number pad / colour / note pickers looked at (same function, reasoned), theme3 black-text and white block colours.
+
 ### Session 410 — Reshape click area grows with the handle size (2026-12-05)
 - Asked: make the clickable area grow with the reshape handle size.
 - Changed: section 393 (Paint, GUI): points and handles can be clicked up to 12 px from their center at size 20 (6 px at the default 8 and below, as before). To reverse: revert both fork commits and this PR.
