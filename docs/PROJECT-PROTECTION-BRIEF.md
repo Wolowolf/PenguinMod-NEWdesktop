@@ -1,8 +1,7 @@
 # Project-protection brief — stop packaged games carrying a reopenable project
 
-Working note (uncommitted) for a future, more capable conversation. It gathers everything decided so far
-about keeping the source project out of (or out of reach in) games exported by our packager. Nothing here
-is built yet. Separate **verified** (read in the code) from **reasoned** (not run/measured) — this note marks both.
+Working note. It gathers everything decided so far about keeping the source project out of (or out of reach in)
+games exported by our packager. Section 399 (Session 416) built Solution 1 and ran the §4 measurement: results in §8. Separate **verified** (read in the code) from **reasoned** (not run/measured) — this note marks both.
 
 ---
 
@@ -15,6 +14,11 @@ reopen the complete project — all blocks, costumes, sounds, comments — in th
 Goal: make an exported game **not hand the reopenable source project to whoever downloads it**, so creators can
 publish to itch/Steam/etc. while keeping their project private. Must work across all export targets and must not
 change how the running game behaves (parity) or its speed.
+
+**Scope note:** this is a *first-party* feature. It protects a creator's **own** project inside games **they**
+choose to export, giving them control over whether their source is handed out. It is not about accessing,
+inspecting or circumventing anyone else's software. All "what remains recoverable" notes below are honesty about
+the feature's own limits, not instructions for extracting someone else's content.
 
 **Honest ceiling (true for every approach below):** a game runs on the player's machine, so it must carry
 everything it needs to run. A determined person can therefore always extract *something*. Images and sounds are
@@ -67,8 +71,8 @@ layout. The game decrypts it in memory just before `scaffolding.loadProject`.
 
 - **Protection:** stops casual "unzip and open in editor".
 - **REVERSIBLE** (key insight): the game must decrypt to run, so the **key ships inside the build**. A determined
-  person extracts the key and recovers the **full clean project**. This is inherent to all such schemes (standard
-  DRM truth) — it only raises the bar against casual copying.
+  recipient can therefore recover the **full clean project**. This is inherent to any scheme where the game itself
+  must read the data — it only raises the bar against casual copying.
 - **Cost:** small. One packager option; no engine change; no effect on running game or parity.
 - **To check before building:**
   - Where exactly to hook decrypt for each output type (inline HTML base64 vs `project.zip` vs `assets/`) in
@@ -81,7 +85,7 @@ layout. The game decrypts it in memory just before `scaffolding.loadProject`.
 costumes/sounds; optionally rename variables/lists/custom-block (procedure) names to meaningless strings.
 
 - **Protection:** even if extracted, the project opens as a messy, hard-to-read, partially-stripped copy. Still
-  fully functional and openable — this is about making a stolen copy *ugly/useless to learn from*, not unopenable.
+  fully functional and openable — this is about making an extracted copy *hard to read or reuse*, not unopenable.
 - **Cost:** small-ish. Pure data transform on the project before embedding.
 - **To check before building (IMPORTANT correctness risks):**
   - Renaming is dangerous: some blocks/extensions look variables/lists up **by their text name** (e.g. dynamic
@@ -96,7 +100,7 @@ costumes/sounds; optionally rename variables/lists/custom-block (procedure) name
 **The user's idea.** Pre-compile (at build time) the scripts the compiler *can* handle, ship that JS, and **omit
 those scripts' blocks** from the embedded project. Scripts that can't compile keep their blocks + the interpreter.
 Result: the compiled scripts' logic is **genuinely absent** from any extracted project — irreversibly (unlike
-encryption, there's no key; recovery means decompiling JS→blocks, which is hard and lossy). This is the
+encryption, there's no key; reconstructing blocks from the JS is hard and lossy). This is the
 **strongest** option for the goal because it *removes* rather than *hides*.
 
 **How our compiler works today (VERIFIED):**
@@ -144,13 +148,13 @@ handles the rest.
 
 ## 3. How the three combine
 
-They are **complementary, not either/or**, and attack different threat models:
+They are **complementary, not either/or**, and address different copying scenarios:
 
 - **Casual copying** (unzip, open in editor): Solution 1 (encrypt) is strongest — nothing opens at all. Solution 3
-  leaves a project that *does* open, just with scripts missing (the thief may not even notice).
-- **Determined copying** (reverse-engineer): Solution 3 is strongest — compiled-out blocks are irreversibly gone;
-  encryption is defeated once the key is found.
-- **"Learning from / reusing" a stolen copy:** Solution 2 degrades whatever remains openable.
+  leaves a project that *does* open, just with scripts missing (the missing scripts may go unnoticed).
+- **Recovery by a determined recipient** (inspecting the build): Solution 3 is strongest — compiled-out blocks are
+  irreversibly gone; encryption can be undone once the key is found.
+- **Reusing an extracted copy:** Solution 2 degrades whatever remains openable.
 
 **Best stacked order (build on the trimmed project):**
 1. Solution 3 removes the blocks of cleanly-compiled scripts (irreversible).
@@ -211,6 +215,51 @@ Not yet evaluated — leads for a future conversation to research:
 - Save format `.2DC`: `docs/SECTIONS.md` section 326; `docs/STATE.md` (`package.json` `.2DC` association).
 
 ## 7. One-line status
-Decided: ship **Solution 1 + 2** as a near-term "Protect project" packager tweak; gate **Solution 3** (hybrid
-compile-out — strongest, irreversible, but coverage-limited and parity-heavy) on the **§4 measurement**. Nothing
-built yet.
+Built (section 399, Session 416): **Solution 1** ("Protect project" in the packager, on by default). **Solution 2**'s
+safe part already existed in every export (packager `minify/sb3.js`: comments except `_twconfig_`/`_gamepad_`, block
+positions, shortened block ids); renaming was left out (§8). **Solution 3**: the §4 measurement says it is feasible
+(§8); not built.
+
+## 8. Results (Session 416)
+
+### Built: section 399 "Protect project"
+- `src/packager/protect-project.js`: one self-contained keystream function (xorshift128, a new random 128-bit key per
+  export) scrambles the project at export and, written into the game, unscrambles it in memory before
+  `loadProject`. About 0.3–0.7 ms per MB. Plain JavaScript rather than WebCrypto, which is missing on plain-http pages.
+- HTML: the inline data is the scrambled bytes. Zip, single-file zip and desktop targets: one `data.bin`
+  (no `assets/` folder when protected).
+- Protected Electron games also turn off developer tools and quit when started with a debugging switch;
+  unprotected games are unchanged (bench `pack-game.mjs` unticks the option unless `--protect`).
+- Fixed on the way: a single-file zip of an .sb3 project had no `project.zip` (operator precedence in the zip step).
+- Left out: renaming custom blocks (My Blocks Plus and `scratch3_procedures.js` look procedures up by name while
+  running), renaming variables/lists (monitors show names; "of" and extensions look them up by name), removing
+  "unused" costumes/sounds (they can be chosen by a computed name).
+- Ceiling (inherent to any scheme where the game must read the data): the key ships in the game, and a browser
+  always offers developer tools, so this keeps the files from opening in the editor, not more.
+
+### §4 measurement (`PenguinMod-test/bench/protect-study.mjs`)
+Per project: compile every script, then run 150 frames with a fixed clock and seeded random: untouched twice, and
+once with every compiled script's body deleted from memory after compiling (hat block, its inputs and custom block
+prototypes kept). Compare sprites, variables, lists and thread counts.
+- 110 bench projects (104 load, 6 need removed extensions): 405 scripts; 348 compiled fully inline, 53 inline plus
+  direct extension calls, **0 with compatibility-layer calls**, 4 failed (blocks this fork deleted).
+  **5,668 of 6,500 blocks (87 %) deleted; 103 of 103 repeatable projects ran identically**; no deleted block was
+  looked up; no compatibility-layer call from a compiled thread at run time.
+- The user's own projects (6 of 16 load; the rest need removed extensions): identical; one script failed to
+  compile (deleted block `pen_changePenShadeBy`).
+- Still interpreted after deleting: monitor threads (every visible reporter monitor) and scripts the compiler rejects.
+
+### What fully dropping the interpreter would need
+1. Compile at export instead of in the player: ship each script's generated code and re-create it at load (the
+   generated code refers to variables, lists and broadcasts by id, which stay in the trimmed project).
+2. Keep hat blocks (opcode, fields, inputs): the runtime finds scripts by scanning them.
+3. Compile monitors (today every reporter monitor runs in the interpreter).
+4. Unknown or deleted blocks compile to "do nothing" instead of sending the whole script to the interpreter.
+5. No block data at run time: 7 shipped extensions read their block while running (Dictation, Controls / Events /
+   Sensing Expansion, Extra Controls, My Blocks Plus, Sharktilities; also core procedures and control): keep those
+   scripts' blocks or give them the data another way. The 18 core blocks still on the compatibility layer are fine
+   (it passes inputs, not blocks).
+6. The packager's "disable compiler" option goes away; compile options are fixed at export.
+7. Proof: `block-eq.mjs` on every extension block in a trimmed mode, plus `protect-study.mjs` on real projects.
+With these, `execute.js` and the script bodies leave the export; the block functions and the compatibility layer
+stay (ordinary JavaScript, no blocks needed).

@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 415 — Electron's right-to-left files removed (2026-12-05)
-- Asked: delete Electron's Arabic, Persian and Hebrew files (not Google's helper code or the gallery script).
-- Changed: section 398: package.json electronLanguages keeps 51 files; ar, fa, he and also Urdu (right-to-left too) are left out. When bumping Electron, compare the list with its locales folder. To reverse: revert this PR.
-- Verified: a local packaged copy (electron-builder 26.15.3, --dir) has 51 .pak files, none of the four · Not verified: starting that copy, an Arabic or Hebrew Windows (should fall back to English), the CI installer
+### Session 416 — Protect project in exported games (2026-12-05)
+- Asked: do docs/PROJECT-PROTECTION-BRIEF.md, look for other solutions, run the tests, say what dropping the interpreter needs.
+- Changed: section 399 (Packager): "Protect project" option, on by default: the project in every export is scrambled (data.bin / scrambled inline data), protected desktop games refuse debugging switches; single-file zip of .sb3 fixed. Results and the interpreter list: brief §8. To reverse: revert this PR.
+- Verified: HTML, zip, single-file zip of an .sb3 and a .pmp: no readable project in the files, the games load the same sprites/blocks/costumes and run (built-in browser); Windows game runs, quits with a debug switch, unprotected still accepts it. Study (bench\protect-study.mjs): 103/103 repeatable bench projects ran identically with 87 % of blocks deleted after compiling · Not verified: macOS, Linux, NW.js and WKWebView exports; the Windows game's loading from the inside
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
