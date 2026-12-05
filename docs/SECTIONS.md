@@ -380,3 +380,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 390 settings pages: addon rows with lines, square 20 px controls, joined reset boxes, short descriptions without notes, header drags the window (GUI, app)
 - 391 app settings cleanup: Editor Animations removed, badges gone, simpler options and new defaults for 9 app settings (GUI)
 - 392 menus fit their items with 8 px on every side; block palette glides to the widest block in view (new app setting, max width + speed) (GUI)
+- 393 reshape tool: the click area of points and handles grows with the handle size setting (Paint, GUI)

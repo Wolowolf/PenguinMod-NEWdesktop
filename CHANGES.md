@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 409 — Menus and palette fit their content (2026-12-05)
-- Asked: every menu (menu bar, right-click menus) as wide as its items with the same padding on all sides; block palette glides to the widest block in view, max width and speed in a new app setting.
-- Changed: section 392 (GUI): shared 8 px item padding, no minimum widths; new app setting "Block palette width" (max 500 px, 2X by default). To reverse: revert the GUI fork commit and this PR.
-- Verified in the test app: File/Edit/Settings/language/sprite/block menus fit their items, 8 px each side; palette 223 -> 339 px gliding in ~150 ms when scrolling to Sensing, code area fixed at 73 px, max 200 applied live, closed palette fully hidden at a new width; measure 0.1 ms per frame · Not verified: right-to-left languages, real mouse scrolling, the settings page row of the new addon
+### Session 410 — Reshape click area grows with the handle size (2026-12-05)
+- Asked: make the clickable area grow with the reshape handle size.
+- Changed: section 393 (Paint, GUI): points and handles can be clicked up to 12 px from their center at size 20 (6 px at the default 8 and below, as before). To reverse: revert both fork commits and this PR.
+- Verified in the test app: hit test at sizes 5, 8 (6 px) and 20 (12 px); a real click 10 px beside a point selects it and dragging moves it; a size changed while reshaping applies; a saved size applies after reload · Not verified: clicking bezier handles by mouse, packaged build
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
