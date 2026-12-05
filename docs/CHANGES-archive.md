@@ -3,6 +3,13 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 406 — Hitbox search shown live with a progress bar (2026-12-05)
+- Asked: for the automatic hitbox, show a loading bar instead of a temporary placeholder hitbox, or show the actual finding process on the sprite.
+- Chosen: both: the bar, and the best shapes the search has found so far (the real search, not the quick fit).
+- Changed: section 389. Render pm-hitbox-fit.js: optional report callback (fraction never goes back; weights 60 % first search + polish / 40 % rounds per level, 80 % levels / 20 % tidy, from the first measurement where the bar sat at 0 % for 4 s). Paint: session.progress, progress bar (frame Lines via --pm-hairline, fill Accent), tooltip "Finding the automatic hitbox: N %". GUI: HitboxFitter.current, merged partial solutions, weighted progress, notifications every 150 ms; empty costumes marked done.
+- Verified (test app, hidden): progress log 0 -> 93 % over 17 s in steps every ~0.2 s, then done and the bar gone; shapes shown at 3 s from the search; level slider to 18 mid-search: bar stays, costume saved at level 18 with its fit when done; bar sides 1/1/1/1 screen px at scale 1.4 (pixel dump). Equality test: block-eq auto (renderer: everything; the engine's quick fit passes no report, so blocks cannot change): new vs guarded, interp and old 0 of 534 blocks differ.
+- Not verified: fractional page zoom of the bar; no-worker fallback (quick fit kept as before); opening a second costume while the first is searched shows 0 % until the first is done (same wait as before).
+
 ### Session 405 — Hitbox tidy slides two corners together (2026-12-05)
 - Asked: section 387 left the beak polygon of the test app's penguin (10 workers) in the body, a single slide turning the other edge off the head or chin; the user pointed out that the top corner moved onto the body's edge and the bottom corner moved out, together, keep the score, and covers more good pixels (before/after screenshots).
 - Changed: section 388 Render slideTidy pair moves (corner inside another shape + a neighbour, each along an edge, 12 x 12 distances far first); VM key s5.
