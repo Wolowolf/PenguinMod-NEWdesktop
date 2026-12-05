@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 406 — Hitbox search shown live with a progress bar (2026-12-05)
-- Asked: show a loading bar instead of the temporary placeholder hitbox, or the actual search on the sprite.
-- Changed: section 389 (Render, Paint, GUI): the workers report progress and their best sets so far; hitbox mode shows those shapes and a progress bar until the finished fit replaces them; the quick fit only where no workers exist. To reverse: revert the 3 fork commits and this PR.
-- Verified: test app penguin: bar from 0 to 93 % in ~17 s, then the finished fit and no bar; shapes update during the search; slider moved mid-search keeps the bar and saves the fit at the new level; bar border 1 px on all sides at scale 1.4; equality test 0 of 534 blocks differ · Not verified: the bar at a fractional page zoom
+### Session 407 — Settings pages in the app's style (2026-12-05)
+- Asked: header empty space drags the window; color boxes as big as checkboxes with a joined reset box; addons separated by lines, no rounded inputs, inputs and choice boxes as tall as checkboxes, number boxes sized to content; short descriptions without info boxes; anything else to fit the app.
+- Changed: section 390 (GUI settings page + 42 addon manifests, app/preload.js). To reverse: revert the GUI fork commit and this PR.
+- Verified: both pages in the test app (dark and light): rows, 20 px square controls, joined reset boxes, number boxes grow with their value and keep it when emptied; header and its empty space have drag, search box no-drag (computed style); every side of number, reset, check and choice boxes 1 screen px at scale 1.4 · Not verified: actually dragging the window (hidden desktop), other display scales (the scale simulation blurs the editor's own boxes too), the reload-needed bar
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)

@@ -377,3 +377,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 387 automatic hitbox tidy: points slide along their own edges or axis, out of other shapes (Render, VM)
 - 388 automatic hitbox tidy: a corner inside another shape slides together with its neighbour (Render, VM)
 - 389 automatic hitbox: progress bar and the best shapes so far while searching, no quick-fit placeholder (Render, Paint, GUI)
+- 390 settings pages: addon rows with lines, square 20 px controls, joined reset boxes, short descriptions without notes, header drags the window (GUI, app)
