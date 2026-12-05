@@ -3,6 +3,12 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 410 — Reshape click area grows with the handle size (2026-12-05)
+- Asked: make the clickable area grow with the reshape handle size.
+- Changed: section 393 (Paint, GUI): points and handles can be clicked up to 12 px from their center at size 20 (6 px at the default 8 and below, as before). To reverse: revert both fork commits and this PR.
+- Verified in the test app: hit test at sizes 5, 8 (6 px) and 20 (12 px); a real click 10 px beside a point selects it and dragging moves it; a size changed while reshaping applies; a saved size applies after reload · Not verified: clicking bezier handles by mouse, packaged build
+- Result after build: assumed working
+
 ### Session 409 — Menus and palette fit their content (2026-12-05)
 - Asked: rework every flyout menu to fit its content width with the same padding up/down/left/right (menu bar menus, right-click menus); block palette glides to the width of the longest block in view up to a maximum, speed or instant, in a new app setting addon; list other menus that could qualify.
 - Choice: one conversation (all in the GUI checkout, one build and test).
