@@ -14,10 +14,11 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 407 — Settings pages in the app's style (2026-12-05)
-- Asked: header empty space drags the window; color boxes as big as checkboxes with a joined reset box; addons separated by lines, no rounded inputs, inputs and choice boxes as tall as checkboxes, number boxes sized to content; short descriptions without info boxes; anything else to fit the app.
-- Changed: section 390 (GUI settings page + 42 addon manifests, app/preload.js). To reverse: revert the GUI fork commit and this PR.
-- Verified: both pages in the test app (dark and light): rows, 20 px square controls, joined reset boxes, number boxes grow with their value and keep it when emptied; header and its empty space have drag, search box no-drag (computed style); every side of number, reset, check and choice boxes 1 screen px at scale 1.4 · Not verified: actually dragging the window (hidden desktop), other display scales (the scale simulation blurs the editor's own boxes too), the reload-needed bar
+### Session 408 — App settings cleanup (2026-12-05)
+- Asked: delete Editor Animations; trim options and set new defaults for block palette, single/modular, block shape, nested colors, theme colors, app font, custom styles, new sprite position, reshape handles; remove theme/beta badges; fix descriptions.
+- Changed: section 391 (GUI). Speeds were Quick 0.2 s, Default 0.3 s, Slow 0.5 s, now 1X 0.6 s, 2X 0.3 s, 3X 0.2 s, Instant (default). To reverse: revert the GUI fork commit and this PR.
+- Verified in the test app: palette hover and click modes, 1X timing, lock, single/modular filter, 50 % blocks, nested shading, live changes from the settings page, clamping, new sprite to x/y, reshape handles 8 and 20 px, settings page layout · Not verified: app font choices after the shared list, light theme look, costume reshape clicking at 20 px
+- Open: reshape click area stays about 6 px around a point however large the handle is.
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
