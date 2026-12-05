@@ -376,3 +376,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 386 automatic hitbox: holes kept, no tiny shapes, two polygons tried as one, editor fit tidied (Render, VM, GUI)
 - 387 automatic hitbox tidy: points slide along their own edges or axis, out of other shapes (Render, VM)
 - 388 automatic hitbox tidy: a corner inside another shape slides together with its neighbour (Render, VM)
+- 389 automatic hitbox: progress bar and the best shapes so far while searching, no quick-fit placeholder (Render, Paint, GUI)

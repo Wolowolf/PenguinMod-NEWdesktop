@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 405 — Hitbox tidy slides two corners together (2026-12-05)
-- Asked: the penguin's beak polygon could leave the body if its top corner moved onto the body's edge and its bottom corner out, together, without changing the score.
-- Changed: section 388 (Render, VM): a corner inside another shape slides together with a neighbour, along their edges; saved fits redone (key s5). To reverse: revert the 2 fork commits and this PR.
-- Verified: the test app's penguin (10 workers) level 8 overlap 45 -> 0 cells, error slightly lower (27.6 -> 27.2e-6: covers a bit more), Cost 2.25, screenshot matches the hand-drawn after; editor fit 47 -> 51 s on one core; equality test: only the known live-video and key-held differences, page test 0
+### Session 406 — Hitbox search shown live with a progress bar (2026-12-05)
+- Asked: show a loading bar instead of the temporary placeholder hitbox, or the actual search on the sprite.
+- Changed: section 389 (Render, Paint, GUI): the workers report progress and their best sets so far; hitbox mode shows those shapes and a progress bar until the finished fit replaces them; the quick fit only where no workers exist. To reverse: revert the 3 fork commits and this PR.
+- Verified: test app penguin: bar from 0 to 93 % in ~17 s, then the finished fit and no bar; shapes update during the search; slider moved mid-search keeps the bar and saves the fit at the new level; bar border 1 px on all sides at scale 1.4; equality test 0 of 534 blocks differ · Not verified: the bar at a fractional page zoom
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
