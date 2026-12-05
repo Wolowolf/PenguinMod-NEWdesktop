@@ -101,8 +101,8 @@ window.addEventListener("DOMContentLoaded", async () => {
     const barStyle = document.createElement("style");
     barStyle.textContent =
       '[class*="menu-bar_menu-bar_"],[class*="settings_header_"],#pm-window-bar{-webkit-app-region:drag}' +
-      ':is([class*="menu-bar_menu-bar_"],[class*="settings_header_"]) :is(button,a,input,select,textarea,label,[role=button],[class*="menu-bar_menu-bar-item"]:not([class*="growable"]),[class*="menu-bar_menu-bar-menu"],[class*="button"],[class*="settings_search-container_"],[class*="settings_dirty-inner_"]){-webkit-app-region:no-drag}' +
-      "#pm-window-controls{position:fixed;top:0;right:0;height:3rem;display:flex;z-index:2147483646;-webkit-app-region:no-drag}" +
+      ':is([class*="menu-bar_menu-bar_"],[class*="settings_header_"]) :is(button,a,input,select,textarea,label,[role=button],[class*="menu-bar_menu-bar-item"],[class*="menu-bar_menu-bar-menu"],[class*="button"],[class*="settings_search-container_"],[class*="settings_dirty-inner_"]){-webkit-app-region:no-drag}' +
+      "#pm-window-controls{position:fixed;top:0;right:0;height:1.5rem;display:flex;z-index:2147483646;-webkit-app-region:no-drag}" +
       "#pm-window-controls.pm-in-header,#pm-window-bar>#pm-window-controls{position:absolute;height:100%}" +
       "#pm-window-controls.pm-hidden{display:none}" +
       "#pm-window-controls button{width:46px;height:100%;border:0;padding:0;background:transparent;color:var(--text-on-menu-bar,currentColor);font:16px sans-serif;cursor:pointer}" +

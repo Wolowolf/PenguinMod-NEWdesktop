@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 412 — Right-to-left removed (2026-12-05)
-- Asked: remove the right-to-left languages and any code that allows right-to-left.
-- Changed: section 395 (GUI, VM, Blocks, Paint, both galleries). To reverse: revert the six fork commits and this PR.
-- Verified in the test app: language menu 41 entries, none of ar/ckb/fa/he; layout of code, File/Edit menus, costumes, libraries, settings, username window identical to before (computed styles of every element; only the 4 menu entries gone, sprite-library differences also appear between two runs of the old build); block context menus, drop-down, number field, tooltip, My Blocks window, repeat arrow, German switch work; equality test: only the known live-input differences · Kept: Blockly's public functions keep unused middle argument slots; Google Closure helpers inside Blocks; Chromium's own Arabic/Hebrew/Persian files; speech languages; text alignment in paint
+### Session 413 — Icon menu bar (2026-12-05)
+- Asked: menu bar as icons (moon, gear, puzzle, folder, camera) with names on hover, half height, no title field/divider; languages with flags in the settings menu under App settings; Edit menu removed (Restore and Download Logs into File); File without folder load/export and "Save to separate file", with "Save" before "Save as".
+- Changed: section 396 (GUI 0dcd901, app/preload.js). To reverse: revert the fork commit and this PR.
+- Verified in the test app: order, 24 px bar and window buttons, hover names, flags in colour (border 1 screen px each side at zoom 0.93/1/1.25, scale 1.4), switch to German and back, File items, Save opens the save picker, Restore and Download Logs work and close the menu, light theme ink, Record opens its options · Not verified: finishing a save in the picker (not answerable in the hidden test app), Record's waiting/recording labels
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
