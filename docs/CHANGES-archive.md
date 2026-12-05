@@ -3,6 +3,12 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 415 — Electron's right-to-left files removed (2026-12-05)
+- Asked: delete Electron's Arabic, Persian and Hebrew files (not Google's helper code or the gallery script).
+- Changed: section 398: package.json electronLanguages keeps 51 files; ar, fa, he and also Urdu (right-to-left too) are left out. When bumping Electron, compare the list with its locales folder. To reverse: revert this PR.
+- Verified: a local packaged copy (electron-builder 26.15.3, --dir) has 51 .pak files, none of the four · Not verified: starting that copy, an Arabic or Hebrew Windows (should fall back to English), the CI installer
+- Result after build: assumed working
+
 ### Session 414 — Unused tutorial files removed (2026-12-05)
 - Asked: delete the unused tutorial pictures and files of the other languages too.
 - Changed: section 397 (GUI): 1340 files in src/lib/libraries/decks (steps of all languages including English, thumbnails, translate helpers) and one test. To reverse: revert the fork commit and this PR.
