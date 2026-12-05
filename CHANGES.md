@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 414 — Unused tutorial files removed (2026-12-05)
-- Asked: delete the unused tutorial pictures and files of the other languages too.
-- Changed: section 397 (GUI): 1340 files in src/lib/libraries/decks (steps of all languages including English, thumbnails, translate helpers) and one test. To reverse: revert the fork commit and this PR.
-- Verified in the test app: build has no missing-file error; editor loads; opening and closing the tutorial window from code gives no page error · Not verified: the project's unit tests (not run). Kept: the empty tutorial list and the tutorial window / card code around it
+### Session 415 — Electron's right-to-left files removed (2026-12-05)
+- Asked: delete Electron's Arabic, Persian and Hebrew files (not Google's helper code or the gallery script).
+- Changed: section 398: package.json electronLanguages keeps 51 files; ar, fa, he and also Urdu (right-to-left too) are left out. When bumping Electron, compare the list with its locales folder. To reverse: revert this PR.
+- Verified: a local packaged copy (electron-builder 26.15.3, --dir) has 51 .pak files, none of the four · Not verified: starting that copy, an Arabic or Hebrew Windows (should fall back to English), the CI installer
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)

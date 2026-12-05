@@ -11,6 +11,7 @@
   },
   "build": {
     "appId": "com.penguinmod.desktop",
+    "electronLanguages": ["af", "am", "bg", "bn", "ca", "cs", "da", "de", "el", "en-GB", "en-US", "es-419", "es", "et", "fi", "fil", "fr", "gu", "hi", "hr", "hu", "id", "it", "ja", "kn", "ko", "lt", "lv", "ml", "mr", "ms", "nb", "nl", "pl", "pt-BR", "pt-PT", "ro", "ru", "sk", "sl", "sr", "sv", "sw", "ta", "te", "th", "tr", "uk", "vi", "zh-CN", "zh-TW"],
     "productName": "PenguinMod Desktop",
     "fileAssociations": [
       {
