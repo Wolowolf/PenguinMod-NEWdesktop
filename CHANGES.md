@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 411 — Block drop-downs fit, no tail (2026-12-05)
-- Asked: block drop-down menus fit their items with the same padding as other menus, no speech-bubble tail, top-left corner on the box's bottom-left corner; same for the searchable drop-down list and the paint font menu.
-- Changed: section 394 (Blocks, GUI, Paint). To reverse: revert the three fork commits and this PR.
-- Verified in the test app: round menu box, square fixed menu and value bubble open exactly at the box's bottom-left (0 px); near the bottom they open above (0.2 px); no tail element; items 8 px on every side; key list with search bar: bar 8 px inside, longest name 8 px from the scroll bar; font menu fits names, 8 px · Not verified: right-to-left languages (menus anchor left), number pad and colour/note pickers by eye, theme3 light block colours
+### Session 412 — Right-to-left removed (2026-12-05)
+- Asked: remove the right-to-left languages and any code that allows right-to-left.
+- Changed: section 395 (GUI, VM, Blocks, Paint, both galleries). To reverse: revert the six fork commits and this PR.
+- Verified in the test app: language menu 41 entries, none of ar/ckb/fa/he; layout of code, File/Edit menus, costumes, libraries, settings, username window identical to before (computed styles of every element; only the 4 menu entries gone, sprite-library differences also appear between two runs of the old build); block context menus, drop-down, number field, tooltip, My Blocks window, repeat arrow, German switch work; equality test: only the known live-input differences · Kept: Blockly's public functions keep unused middle argument slots; Google Closure helpers inside Blocks; Chromium's own Arabic/Hebrew/Persian files; speech languages; text alignment in paint
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
