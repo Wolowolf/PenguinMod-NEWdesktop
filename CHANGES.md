@@ -15,7 +15,7 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
 ### Session 416 — Protect project in exported games (2026-12-05)
-- Asked: do docs/PROJECT-PROTECTION-BRIEF.md, look for other solutions, run the tests, say what dropping the interpreter needs.
+- Asked: do PenguinMod-test/PROJECT-PROTECTION-BRIEF.md (local, not in the repo), look for other solutions, run the tests, say what dropping the interpreter needs.
 - Changed: section 399 (Packager): "Protect project" option, on by default: the project in every export is scrambled (data.bin / scrambled inline data), protected desktop games refuse debugging switches; single-file zip of .sb3 fixed. Results and the interpreter list: brief §8. To reverse: revert this PR.
 - Verified: HTML, zip, single-file zip of an .sb3 and a .pmp: no readable project in the files, the games load the same sprites/blocks/costumes and run (built-in browser); Windows game runs, quits with a debug switch, unprotected still accepts it. Study (bench\protect-study.mjs): 103/103 repeatable bench projects ran identically with 87 % of blocks deleted after compiling · Not verified: macOS, Linux, NW.js and WKWebView exports; the Windows game's loading from the inside
 - Result after build: assumed working
