@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 413 — Icon menu bar (2026-12-05)
-- Asked: menu bar as icons (moon, gear, puzzle, folder, camera) with names on hover, half height, no title field/divider; languages with flags in the settings menu under App settings; Edit menu removed (Restore and Download Logs into File); File without folder load/export and "Save to separate file", with "Save" before "Save as".
-- Changed: section 396 (GUI 0dcd901, app/preload.js). To reverse: revert the fork commit and this PR.
-- Verified in the test app: order, 24 px bar and window buttons, hover names, flags in colour (border 1 screen px each side at zoom 0.93/1/1.25, scale 1.4), switch to German and back, File items, Save opens the save picker, Restore and Download Logs work and close the menu, light theme ink, Record opens its options · Not verified: finishing a save in the picker (not answerable in the hidden test app), Record's waiting/recording labels
+### Session 414 — Unused tutorial files removed (2026-12-05)
+- Asked: delete the unused tutorial pictures and files of the other languages too.
+- Changed: section 397 (GUI): 1340 files in src/lib/libraries/decks (steps of all languages including English, thumbnails, translate helpers) and one test. To reverse: revert the fork commit and this PR.
+- Verified in the test app: build has no missing-file error; editor loads; opening and closing the tutorial window from code gives no page error · Not verified: the project's unit tests (not run). Kept: the empty tutorial list and the tutorial window / card code around it
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
