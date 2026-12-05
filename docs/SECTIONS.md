@@ -386,3 +386,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 396 icon menu bar at half height with names on hover, flag language picker in settings, no Edit menu or folder load/export, File "Save" (GUI, app)
 - 397 unused tutorial step files, pictures, thumbnails and their translation helpers deleted (GUI)
 - 398 Electron's right-to-left language files (ar, fa, he, ur) left out of the app (package.json electronLanguages)
+- 399 Protect project: exported games carry their project scrambled (data.bin), no project that opens in the editor (Packager)
