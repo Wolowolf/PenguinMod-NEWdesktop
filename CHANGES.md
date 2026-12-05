@@ -14,11 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 408 — App settings cleanup (2026-12-05)
-- Asked: delete Editor Animations; trim options and set new defaults for block palette, single/modular, block shape, nested colors, theme colors, app font, custom styles, new sprite position, reshape handles; remove theme/beta badges; fix descriptions.
-- Changed: section 391 (GUI). Speeds were Quick 0.2 s, Default 0.3 s, Slow 0.5 s, now 1X 0.6 s, 2X 0.3 s, 3X 0.2 s, Instant (default). To reverse: revert the GUI fork commit and this PR.
-- Verified in the test app: palette hover and click modes, 1X timing, lock, single/modular filter, 50 % blocks, nested shading, live changes from the settings page, clamping, new sprite to x/y, reshape handles 8 and 20 px, settings page layout · Not verified: app font choices after the shared list, light theme look, costume reshape clicking at 20 px
-- Open: reshape click area stays about 6 px around a point however large the handle is.
+### Session 409 — Menus and palette fit their content (2026-12-05)
+- Asked: every menu (menu bar, right-click menus) as wide as its items with the same padding on all sides; block palette glides to the widest block in view, max width and speed in a new app setting.
+- Changed: section 392 (GUI): shared 8 px item padding, no minimum widths; new app setting "Block palette width" (max 500 px, 2X by default). To reverse: revert the GUI fork commit and this PR.
+- Verified in the test app: File/Edit/Settings/language/sprite/block menus fit their items, 8 px each side; palette 223 -> 339 px gliding in ~150 ms when scrolling to Sensing, code area fixed at 73 px, max 200 applied live, closed palette fully hidden at a new width; measure 0.1 ms per frame · Not verified: right-to-left languages, real mouse scrolling, the settings page row of the new addon
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
