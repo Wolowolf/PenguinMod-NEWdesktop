@@ -389,3 +389,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 399 Protect project: exported games carry their project scrambled (data.bin), no project that opens in the editor (Packager)
 - 400 Protect project also renames custom block, argument and variable / list names to meaningless ones in the export (Packager)
 - 401 Every script compiled: unknown blocks do nothing, monitors compiled, no "disable compiler" option anywhere (VM, GUI, Packager)
+- 402 No interpreter: execute.js, the procedures block package and every interpreter-only path deleted; every script runs compiled (VM, GUI)
