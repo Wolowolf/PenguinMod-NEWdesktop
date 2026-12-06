@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 419 — No interpreter (2026-12-06)
-- Asked: conversation 2 of 3 of removing the interpreter: every click/bubble/hat/flyout path compiled, editing while running safe, debugging addons, then delete execute.js and every interpreter-only path; test tools get a new reference; full proofs and a speed check.
-- Changed: section 402 (VM, GUI) — see SECTIONS-details. To reverse: revert the two fork commits and upstream.json. Still open: "Running block border" addon (shows nothing since section 401; delete or rebuild on compiled code: user's choice).
-- Verified: test app clicks (stack, reporter bubble, hat, predicate hat, flyout, define, call, unknown block, editing while running, half-built script) all compiled, no errors; verify-compiler s419: fuzz ×3 + 3 more against the section-401 VM nothing new, vm-regress ×2 0 verdicts changed, block-eq every extension new = old except the known live-video / key-timer jobs, page test 0 differences (also vs compiler-only); speed (bench, 3 runs, before = section 401 build): no real change on projects 1, 4, 11, 15, UNRELIABLE (PC busy) · Not verified: unit tests (tap not installed), CI build.
+### Session 420 — "Running block border" addon deleted (2026-12-06)
+- Asked: delete the "Running block border" debugging addon (follow-up of section 402: it only highlighted interpreted scripts).
+- Changed: section 403 (GUI) — the addon's folder and its texts in 15 languages; it was already in no addon list, only its translations were built. To reverse: revert the fork commit and upstream.json.
+- Verified: test app built and started, editor loads, no crash; the built JavaScript no longer contains "editor-stepping" · Not verified: CI build.
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)

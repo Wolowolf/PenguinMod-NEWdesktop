@@ -3,6 +3,12 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 420 — "Running block border" addon deleted (2026-12-06)
+- Asked: delete the "Running block border" debugging addon (follow-up of section 402: it only highlighted interpreted scripts).
+- Changed: section 403 (GUI) — the addon's folder and its texts in 15 languages; it was already in no addon list, only its translations were built. To reverse: revert the fork commit and upstream.json.
+- Verified: test app built and started, editor loads, no crash; the built JavaScript no longer contains "editor-stepping" · Not verified: CI build.
+- Result after build: assumed working
+
 ### Session 419 — No interpreter (2026-12-06)
 - Asked (by the session of conversation 1): conversation 2 of 3 of removing the interpreter. Confirm clicks, bubbles, clicked hats and flyout blocks compile; editing while running safe; debugging addons; delete execute.js and every interpreter-only path (sequencer stepping, startHats' execute, My Blocks Plus currentValue's interpreted path, procedures / control / Extra Controls code for interpreted threads, pmNoCompiler, pmNoInterpreter); test tools compare against "old" or an earlier label; full equality tests, compiler proofs, speed check.
 - Changed: section 402 (VM, GUI), details in SECTIONS-details. Local tools (PenguinMod-testench, outside the repo): block-eq.mjs modes new/old (page: new/guarded/old), auto compares with the newest earlier full label (page test: newest earlier page label), all/page take an optional reference label; block-eq-page.js, core-eq.mjs (new/old), pure-eq.mjs, pure-inline-eq.mjs (no third run), typed-text-check.mjs (vs old), type-fuzz (reference = compiled with every pmNo* switch read in src/compiler, or --ref-vm <folder> = another VM; known.json reset), worker.cjs, calltypes-check.cjs / looplocals-check.cjs (reference mode = every pmNo* switch), vm-regress/run.mjs (compiled only), compile-eq.mjs, s295-page.js, protect-study.mjs. PROCEDURES.md, EXTENSION-RISKS.md, EXTENSION-INTEGRATION.md updated.
