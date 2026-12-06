@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 417 — Rename custom block and variable names in protected exports (2026-12-06)
-- Asked: add renaming of custom block and variable names to "Protect project", reworking My Blocks Plus / the "of" block so names aren't looked up by name.
-- Changed: section 400 (Packager) — with "Protect project" on, the export's custom block, argument and variable / list names become meaningless (src/packager/rename-names.js, run before scrambling). No VM change: the engine still looks up by name, but every stored copy of a name is renamed by one map, so same-named things get the same new name and every lookup (My Blocks Plus by proccode, "of" by property, argument reporters) still resolves. Kept: names players see, cloud variables, engine-reserved names; a project is left unrenamed when a block builds a variable name while running. To reverse: revert this PR.
-- Verified: 48 projects (46 bench + 2 built, incl. a global MBP block on a sprite-local and a stage variable, "of" with a fixed and a computed sprite, recursion, set/current PARAM, a monitor, a cloud var) each run identically to the untouched one in a fresh page with a fixed clock + seeded random (bench\protect-study.mjs --rename). A protected HTML export built in the real packager with no readable project. Fixed on the way: MBP's saved data was keyed by the base proccode but blocks used the full proccode — broke global blocks; now all agree. · Not verified: CI build/installer
+### Session 418 — Every script compiled, no "disable compiler" option (2026-12-06)
+- Asked: conversation 1 of 3 of removing the interpreter: unknown blocks compile to "do nothing", monitors compiled, the 7 block-reading extensions get their data another way, "disable compiler" removed everywhere, a test switch that throws when the interpreter runs.
+- Changed: section 401 (VM, GUI, Packager) — see SECTIONS-details. Deferred to conversation 3: the 7 extensions + procedures/control reading blocks at run time (they already run compiled; what they still need is compiled code for branches started while running, the hat table's job). To reverse: revert this PR.
+- Verified: NOINTERP=1 verify-compiler: fuzz ×3 nothing new, block-eq every extension + page test 0 interpreter runs, 0 differences; protect-study 105 bench + 6 user projects: 0 interpreter runs, 0 compile failures, trimmed = untouched except non-repeatable ones · Not verified: monitors of reporters that wait on a promise; speed
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
