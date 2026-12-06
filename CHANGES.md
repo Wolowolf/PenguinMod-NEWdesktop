@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 420 — "Running block border" addon deleted (2026-12-06)
-- Asked: delete the "Running block border" debugging addon (follow-up of section 402: it only highlighted interpreted scripts).
-- Changed: section 403 (GUI) — the addon's folder and its texts in 15 languages; it was already in no addon list, only its translations were built. To reverse: revert the fork commit and upstream.json.
-- Verified: test app built and started, editor loads, no crash; the built JavaScript no longer contains "editor-stepping" · Not verified: CI build.
+### Session 421 — Protected exports carry compiled code, no blocks (2026-12-06)
+- Asked: conversation 3 of removing the interpreter: with "Protect project" on, ship every script compiled and no blocks; the game links the code instead of compiling.
+- Changed: section 404 (VM, Packager) — compiled table in project.json (`pmCompiled`), hats/monitors/scans from it; projects whose extensions read blocks while running keep their blocks (follow-up). To reverse: revert both fork commits and upstream.json.
+- Verified: 105 bench projects editor vs. table-loaded engine identical (state + every frame, 150 frames, 0 blocks left); protected HTML games vs editor identical (3 projects + 199 monitors); every export type has 0 blocks; equality tests unchanged (every block, every mode) and every block run from the table equal · Not verified: a protected Windows game running (it refuses debugging; its files checked).
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
