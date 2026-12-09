@@ -395,3 +395,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 405 Protect project: every export carries no blocks; extension block reads (branches, inputs, hat message, face check) come from the table (VM, Packager)
 - 406 Protect project: every name from one shared token pool, comments stripped, compiled table order shuffled (Packager)
 - 407 Protected exports encrypted with ChaCha20, assets included (PenguinMod-Packager)
+- 408 Protect export: encode compiled-code strings (decode once at load), minify, shorten keys, decoy noise (PenguinMod-Packager)
