@@ -397,3 +397,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 407 Protected exports encrypted with ChaCha20, assets included (PenguinMod-Packager)
 - 408 Protect export: encode compiled-code strings (decode once at load), minify, shorten keys, decoy noise (PenguinMod-Packager)
 - 409 Right-click block menu: releasing the opening press no longer runs the item under the pointer (PenguinMod-Blocks)
+- 410 Modular blocks: -/+ buttons always square, last row of expandable if/switch no longer taller (PenguinMod-Blocks)

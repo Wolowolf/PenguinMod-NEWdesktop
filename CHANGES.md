@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 426 — Right-click menu no longer picks an item on release (2026-12-09)
-- Asked: right-clicking a block instantly duplicated it (the release of the opening right click hit the first menu item).
-- Changed: section 409 (Blocks, dist only) — menu items run on a right click only if the button press came after the menu opened. To reverse: revert the fork commit + upstream.json.
-- Verified: in the test app, press right on a block, move onto "Duplicate", release: 1 block before and after, menu stays open; a deliberate right click on the item still duplicates (1 → 3 blocks incl. the shadow) · Not verified: the old behaviour was not reproduced first for comparison; touch long-press
+### Session 427 — Square -/+ buttons and normal last row on modular blocks (2026-12-09)
+- Asked: the last branch of some modular C blocks was taller because of the -/+ buttons; the buttons should be squares on every modular block.
+- Changed: section 410 (Blocks, dist only) — buttons are squares (16, or 8 each when stacked), last row of expandable if/switch is 16 high like a normal cap. To reverse: revert the fork commit + upstream.json.
+- Verified: in the test app, expandable if/switch, simultaneously-run C block, math/bool/join/compare blocks drawn at zoom: squares, last row 16 high; + and - clicks grow/shrink 2→5→min without errors · Not verified: other zoom/display scales by pixel counting
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)

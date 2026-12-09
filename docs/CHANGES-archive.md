@@ -3,6 +3,14 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 427 — Square -/+ buttons and normal last row on modular blocks (2026-12-09)
+- Asked: the last branch of some modular C blocks was taller because of the -/+ buttons; the buttons should be squares on every modular block (not only C blocks).
+- Found: control_expandableIf/Switch `fixupButtons` made the hidden spacer field in the last row 32 high (last row 32 vs 16 normal); buttons were drawn at row height x 16 (rectangles) and stacked pairs as 16x8.
+- Changed: section 410 (Blocks dist/vertical.js and dist/web/vertical.js): `layoutExpandButtons_` sizes each button square (FIELD_HEIGHT; half when stacked), `renderFields_` uses height = width, spacer height 0. Extensions: only Blocks drawing changed, cannot reach compiler or extension calculations.
+- Verified: control_expandableIf/Switch, SPadvControl_simuRunModular, operator_expandableMath/Bool/joininputs/Compare drawn in the test app and viewed in shots; last row 16 high, buttons square; add/remove clicks on the if block: heights 92,120,128,156,128,92,56,56,56,56 (min respected).
+- Not verified: pixel counts at scale 1.4 / fractional zoom (button strokes unchanged).
+- Result after build: assumed working
+
 ### Session 426 — Right-click menu no longer picks an item on release (2026-12-09)
 - Asked: right-clicking a block instantly duplicated it (the release of the opening right click hit the first menu item).
 - Changed: section 409 (Blocks, dist only) — menu items run on a right click only if the button press came after the menu opened. To reverse: revert the fork commit + upstream.json.
