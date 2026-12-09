@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 430 — Side-by-side −/+, even C-block rows, layer number halves (2026-12-09)
-- Asked: −/+ buttons side by side everywhere (square, full height); every C-block row the same height; clicking the top/bottom half of the layer number moves a sprite forward/back.
-- Changed: section 413 (Blocks, GUI) — buttons always side by side (stacked code removed); rows after a C mouth with content as tall as the first row (empty bottom arm unchanged); layer arrows reach into their half of the number. To reverse: revert both fork commits + upstream.json.
-- Verified: in the test app: −/+ side by side, square, row-tall on modular maths, compare, if and check blocks; check block's 3 rows and the if's 2 rows equally tall; clicks on the top/bottom half of a tile's number and on the arrows move the layer up/down, top half of the highest layer does nothing, tile selection unchanged · Not verified: other extensions' modular blocks (same shared code)
+### Session 431 — Gamepad support addon removed (2026-12-09)
+- Asked: what the gamepad button is for, then delete the Gamepad support addon fully.
+- Changed: section 414 (GUI, VM) — addon folder, list entries, translations deleted; editor-only parts of the shared gamepad code removed (packaged games' gamepad option kept). To reverse: revert both fork commits + upstream.json.
+- Verified: editor and packager build; in the test app the stage header shows only the speed and full-screen buttons, also with the addon stored as enabled in settings; no gamepad addon code in the editor's built files; packaged-game gamepad code still in the packager · Not verified: a packaged game with a real controller (no controller in the test app)
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
