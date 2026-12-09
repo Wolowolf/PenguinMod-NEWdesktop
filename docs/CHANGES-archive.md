@@ -3,6 +3,14 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 430 — Side-by-side −/+, even C-block rows, layer number halves (2026-12-09)
+- Asked: (1) every modular −/+ pair horizontal instead of stacked, still square, full row height; (2) every row of C-blocks the same height (the check block's "otherwise" and button rows were thinner); (3) the whole layer section of a sprite tile clickable: top half of the number = forward, bottom half = back.
+- Reading taken for (2): rows after a C mouth that hold something (labels, inputs, buttons) get the first row's height; an empty bottom arm (forever, repeat, plain if) stays thin, so ordinary scripts don't grow.
+- Changed: Blocks (patched with a node script, both dist builds): layoutExpandButtons_ joinPrev_ only 0/1, stacked pair code removed from renderFields_, renderCompute_, pmRenderCompute_; computeInputHeight_ EXTRA_STATEMENT_ROW_Y only for an empty input after a statement. GUI sprite-selector-item: .layer-up/.layer-down arrow buttons 0.28125rem taller with padding toward the number, number with -0.28125rem margins drawn over them with pointer-events none (same total height as before; chevrons unchanged).
+- Verified (test app, hidden, scale 1.4): flyout and workspace: operator_expandableMath/Compare, control_expandableIf/Switch buttons 24x24 / 20x20 side by side at the row height (screenshots); check block rows and if rows equal height (screenshot at zoom 2.5). Three sprites: up button 309.25–319.74, down 319.74–330.23, number centre 319.75; clicks at y 317/312 raised layer 2→3, 322/328 lowered 3→2, top half of layer 3 did nothing, selection stayed. No new errors in app-err.log (only the existing Pins addon message).
+- Extension check: block drawing only, no calculations: can't change extension results. Colours: no new colours (hover reuses the tile button's Controls hover). No new lines (whole-pixel rule not reached).
+- Not verified: modular blocks of every extension (they share the same button code).
+
 ### Session 429 — Sharp stage: canvas in exact screen pixels (2026-12-09)
 - Asked: why is the stage really blurry most of the time, what could be done; then "Yes, start tweak" (fixes: whole-pixel size + position).
 - Cause (measured before the change, test app, scale 1.4): stage 353.996 CSS px = 495.59 screen px, canvas 495 px (renderer cut the fraction), corner at x 1043.41: Chromium snaps the box to 496 px and stretches 495 into it, blurring everything. Sharp only when the fractions happen to be whole.

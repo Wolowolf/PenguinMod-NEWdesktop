@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 429 — Sharp stage: canvas in exact screen pixels (2026-12-09)
-- Asked: why the stage is blurry most of the time, then fix it.
-- Changed: section 412 (GUI, Render) — the stage canvas gets exactly the screen pixels it is painted on (ResizeObserver device-pixel-content-box), renderer rounds sizes. To reverse: revert both fork commits + upstream.json.
-- Verified: in the test app at scale 1.4: canvas = screen pixels at zoom 1, 0.93, 1.17, box widths 354/437/random, full screen and back, 4:3 and 16:9 stages; screenshot equals the canvas pixel for pixel (0 of 143,172 differ); 60 fast width changes = 1 resize; equality test: canvas 496x373 instead of 495x372 everywhere (the fix), only CanvasEffects border + render size differs, by one frame · Not verified: second-screen addon (needs a second screen)
+### Session 430 — Side-by-side −/+, even C-block rows, layer number halves (2026-12-09)
+- Asked: −/+ buttons side by side everywhere (square, full height); every C-block row the same height; clicking the top/bottom half of the layer number moves a sprite forward/back.
+- Changed: section 413 (Blocks, GUI) — buttons always side by side (stacked code removed); rows after a C mouth with content as tall as the first row (empty bottom arm unchanged); layer arrows reach into their half of the number. To reverse: revert both fork commits + upstream.json.
+- Verified: in the test app: −/+ side by side, square, row-tall on modular maths, compare, if and check blocks; check block's 3 rows and the if's 2 rows equally tall; clicks on the top/bottom half of a tile's number and on the arrows move the layer up/down, top half of the highest layer does nothing, tile selection unchanged · Not verified: other extensions' modular blocks (same shared code)
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
