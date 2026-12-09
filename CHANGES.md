@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 421 — Protected exports carry compiled code, no blocks (2026-12-06)
-- Asked: conversation 3 of removing the interpreter: with "Protect project" on, ship every script compiled and no blocks; the game links the code instead of compiling.
-- Changed: section 404 (VM, Packager) — compiled table in project.json (`pmCompiled`), hats/monitors/scans from it; projects whose extensions read blocks while running keep their blocks (follow-up). To reverse: revert both fork commits and upstream.json.
-- Verified: 105 bench projects editor vs. table-loaded engine identical (state + every frame, 150 frames, 0 blocks left); protected HTML games vs editor identical (3 projects + 199 monitors); every export type has 0 blocks; equality tests unchanged (every block, every mode) and every block run from the table equal · Not verified: a protected Windows game running (it refuses debugging; its files checked).
+### Session 422 — Protected exports carry no blocks for any extension (2026-12-09)
+- Asked: follow-up of conversation 3 of removing the interpreter: make the extensions that read blocks while running work from the compiled table, so every protected export carries no blocks.
+- Changed: section 405 (VM, Packager) — the table keeps links (next/input ids) and the code of threads these blocks start, the "when I receive (reporter)" message and the face-block check; the keep-blocks exception is gone (only a failed compile keeps blocks). To reverse: revert both fork commits and upstream.json.
+- Verified: 3 new test projects (every reader block) give the editor's values with 0 blocks, also as real protected games; 108 bench projects 0 blocks left, 106 identical + 2 known flaky; every export type 0 blocks; equality unchanged; all 3724 block jobs run from the table (159 kept before) · Not verified: a protected Windows game running (its files checked); face detection with a face in view (camera dark; the check that turns it on verified).
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
