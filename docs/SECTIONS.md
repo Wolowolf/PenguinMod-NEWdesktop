@@ -393,3 +393,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 403 "Running block border" addon deleted (unregistered, only highlighted interpreted scripts; folder and translations) (GUI)
 - 404 Protect project exports scripts compiled and no blocks; projects whose extensions read blocks keep them (VM, Packager)
 - 405 Protect project: every export carries no blocks; extension block reads (branches, inputs, hat message, face check) come from the table (VM, Packager)
+- 406 Protect project: every name from one shared token pool, comments stripped, compiled table order shuffled (Packager)

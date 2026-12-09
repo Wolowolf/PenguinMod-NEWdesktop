@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 422 — Protected exports carry no blocks for any extension (2026-12-09)
-- Asked: follow-up of conversation 3 of removing the interpreter: make the extensions that read blocks while running work from the compiled table, so every protected export carries no blocks.
-- Changed: section 405 (VM, Packager) — the table keeps links (next/input ids) and the code of threads these blocks start, the "when I receive (reporter)" message and the face-block check; the keep-blocks exception is gone (only a failed compile keeps blocks). To reverse: revert both fork commits and upstream.json.
-- Verified: 3 new test projects (every reader block) give the editor's values with 0 blocks, also as real protected games; 108 bench projects 0 blocks left, 106 identical + 2 known flaky; every export type 0 blocks; equality unchanged; all 3724 block jobs run from the table (159 kept before) · Not verified: a protected Windows game running (its files checked); face detection with a face in view (camera dark; the check that turns it on verified).
+### Session 423 — Protect project obfuscates names, comments and table order (2026-12-09)
+- Asked: protected exports only. Rework the renamer so every name-based identifier comes from one shared pool of code-like tokens (no type logic), strip all comments, shuffle order; obfuscate the generated code too (parts 4-6, split to a follow-up).
+- Changed: section 406 (Packager) — rename-names.js draws every name from one shared globally-unique token pool and now also renames broadcasts, costumes/backdrops and sounds, each left alone when a game could surface or build the name or holds it in a slot not rewritten (equality-safe); sprite names are not renamed (inline string inputs) and sprite order is not shuffled (thread order is behaviour); all comments stripped; compiled-export.js shuffles the table's lookup-map order. Also fixed a section-400 gap (sensing_getspritewithattrib). To reverse: revert the fork commit and upstream.json.
+- Verified: editor==protected game unchanged on 52 projects (protect-study --table, 0 diffs) + 234 offline with no dangling reference; block-eq auto: nothing to run (no VM change); protect-check on HTML, zip, single-file zip and Windows all scrambled with 0 blocks, 0 comments, names shown as tokens; comment stripping removes injected block+workspace comments · Not verified: a protected game running on real Windows (its files were checked)
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
