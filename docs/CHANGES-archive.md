@@ -3,6 +3,13 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 428 — -/+ buttons use the full row height, still square (2026-12-09)
+- Asked: after section 410 (squares of fixed size), the buttons must still use all the height available.
+- Changed: section 411 (Blocks dist/vertical.js and dist/web/vertical.js): renderCompute_ calls pmRenderCompute_, then sets each button's width to its row's height (half for a stacked pair) and calls it again once if any changed; the buttons' own height is 0 so they never grow a row. Extensions: only Blocks drawing, cannot reach compiler or extension calculations.
+- Verified: button sizes read from the SVG: expandableIf 16x16 (row 16), simultaneously-run C block 24x24 (header row 24), operator blocks 10x10 stacked (block 20), expandableSwitch 16x16; earlier add/remove click test gave sizes 92,120,128,156,128,92,56 (min respected).
+- Not verified: pixel counts at display scale 1.4 / fractional zoom (button strokes unchanged).
+- Result after build: assumed working
+
 ### Session 427 — Square -/+ buttons and normal last row on modular blocks (2026-12-09)
 - Asked: the last branch of some modular C blocks was taller because of the -/+ buttons; the buttons should be squares on every modular block (not only C blocks).
 - Found: control_expandableIf/Switch `fixupButtons` made the hidden spacer field in the last row 32 high (last row 32 vs 16 normal); buttons were drawn at row height x 16 (rectangles) and stacked pairs as 16x8.

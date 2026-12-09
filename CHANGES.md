@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 427 — Square -/+ buttons and normal last row on modular blocks (2026-12-09)
-- Asked: the last branch of some modular C blocks was taller because of the -/+ buttons; the buttons should be squares on every modular block.
-- Changed: section 410 (Blocks, dist only) — buttons are squares (16, or 8 each when stacked), last row of expandable if/switch is 16 high like a normal cap. To reverse: revert the fork commit + upstream.json.
-- Verified: in the test app, expandable if/switch, simultaneously-run C block, math/bool/join/compare blocks drawn at zoom: squares, last row 16 high; + and - clicks grow/shrink 2→5→min without errors · Not verified: other zoom/display scales by pixel counting
+### Session 428 — -/+ buttons use the full row height, still square (2026-12-09)
+- Asked: the square -/+ buttons must still use all the height available.
+- Changed: section 411 (Blocks, dist only) — button side = row height (half each when stacked). To reverse: revert the fork commit + upstream.json.
+- Verified: in the test app: expandable if last row 16 high with 16x16 buttons; C-block header row 24 with 24x24 buttons; operator blocks (20 high) stacked 10x10 pairs; + / - clicks still grow and shrink the if block · Not verified: pixel counts at scale 1.4 / fractional zoom
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
