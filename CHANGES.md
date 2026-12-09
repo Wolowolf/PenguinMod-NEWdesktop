@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 428 — -/+ buttons use the full row height, still square (2026-12-09)
-- Asked: the square -/+ buttons must still use all the height available.
-- Changed: section 411 (Blocks, dist only) — button side = row height (half each when stacked). To reverse: revert the fork commit + upstream.json.
-- Verified: in the test app: expandable if last row 16 high with 16x16 buttons; C-block header row 24 with 24x24 buttons; operator blocks (20 high) stacked 10x10 pairs; + / - clicks still grow and shrink the if block · Not verified: pixel counts at scale 1.4 / fractional zoom
+### Session 429 — Sharp stage: canvas in exact screen pixels (2026-12-09)
+- Asked: why the stage is blurry most of the time, then fix it.
+- Changed: section 412 (GUI, Render) — the stage canvas gets exactly the screen pixels it is painted on (ResizeObserver device-pixel-content-box), renderer rounds sizes. To reverse: revert both fork commits + upstream.json.
+- Verified: in the test app at scale 1.4: canvas = screen pixels at zoom 1, 0.93, 1.17, box widths 354/437/random, full screen and back, 4:3 and 16:9 stages; screenshot equals the canvas pixel for pixel (0 of 143,172 differ); 60 fast width changes = 1 resize; equality test: canvas 496x373 instead of 495x372 everywhere (the fix), only CanvasEffects border + render size differs, by one frame · Not verified: second-screen addon (needs a second screen)
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)

@@ -399,3 +399,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 409 Right-click block menu: releasing the opening press no longer runs the item under the pointer (PenguinMod-Blocks)
 - 410 Modular blocks: -/+ buttons always square, last row of expandable if/switch no longer taller (PenguinMod-Blocks)
 - 411 Modular blocks: -/+ buttons square and as tall as their row (PenguinMod-Blocks)
+- 412 sharp stage: canvas drawn in exactly the screen pixels it is shown on, no fractional stretching (GUI, Render)
