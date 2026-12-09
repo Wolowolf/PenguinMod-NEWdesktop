@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 425 — Protected exports obfuscate their compiled code (2026-12-09)
-- Asked: protected exports only. Parts 4-6 of "Protect project" (after section 406): move compiled-code strings into a table decoded once at load (not per frame); minify the code and shorten table keys/hat labels; inject decoy noise (unused variables, unreferenced broadcasts, dead functions).
-- Changed: section 408 (Packager) — compiled-export.js obfuscate() rewrites the compiled table the export carries, no VM/compiler change (the engine runs it unchanged). Each script's strings move into a per-script array decoded once by an IIFE around the factory (per-frame code only indexes it); the debug self-source log is cut; code minified; block-id keys shortened, freezing the ids the game reads back; decoy vars/broadcasts/dead functions added. Local tools protect-study.mjs and protect-check.mjs updated. To reverse: revert the fork commit + upstream.json.
-- Verified: protect-study --table on 59 bench projects (every mechanism) table==untouched true, errors 0/0; protect-check on the obfuscated tables: 0 readable strings in code bodies, keys shortened; 4 package types (html, zip, single-file zip, Windows) recover nothing, 0 plain project assets (Windows build has only the Electron app icon); packed HTML game runs, renders, 0 errors; block-eq auto: engine unchanged · Not verified: a protected game on real Windows/Android/Mac (web pipeline ran; files checked)
+### Session 426 — Right-click menu no longer picks an item on release (2026-12-09)
+- Asked: right-clicking a block instantly duplicated it (the release of the opening right click hit the first menu item).
+- Changed: section 409 (Blocks, dist only) — menu items run on a right click only if the button press came after the menu opened. To reverse: revert the fork commit + upstream.json.
+- Verified: in the test app, press right on a block, move onto "Duplicate", release: 1 block before and after, menu stays open; a deliberate right click on the item still duplicates (1 → 3 blocks incl. the shadow) · Not verified: the old behaviour was not reproduced first for comparison; touch long-press
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
