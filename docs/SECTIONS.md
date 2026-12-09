@@ -392,3 +392,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 402 No interpreter: execute.js, the procedures block package and every interpreter-only path deleted; every script runs compiled (VM, GUI)
 - 403 "Running block border" addon deleted (unregistered, only highlighted interpreted scripts; folder and translations) (GUI)
 - 404 Protect project exports scripts compiled and no blocks; projects whose extensions read blocks keep them (VM, Packager)
+- 405 Protect project: every export carries no blocks; extension block reads (branches, inputs, hat message, face check) come from the table (VM, Packager)

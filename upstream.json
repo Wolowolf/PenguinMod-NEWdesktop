@@ -8,7 +8,7 @@
   "PenguinMod-Vm": {
     "repo": "https://github.com/Wolowolf/PenguinMod-Vm.git",
     "branch": "desktop",
-    "commit": "f68876f29b75c2ee800e7d687476b2e908e681ea"
+    "commit": "1553af4ff47324925b04dcedeab7e49839fb7d91"
   },
   "PenguinMod-Blocks": {
     "repo": "https://github.com/Wolowolf/PenguinMod-Blocks.git",
@@ -43,7 +43,7 @@
   "PenguinMod-Packager": {
     "repo": "https://github.com/Wolowolf/PenguinMod-Packager.git",
     "branch": "desktop",
-    "commit": "48b80ab7ac6d05b717a20e7b323711bd737fcddc"
+    "commit": "4a681144ff6180d67e9e6a7b7964f81dee27e60a"
   },
   "game-icons": {
     "repo": "https://github.com/Wolowolf/game-icons.git",
