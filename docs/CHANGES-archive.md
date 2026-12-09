@@ -3,6 +3,12 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 426 — Right-click menu no longer picks an item on release (2026-12-09)
+- Asked: right-clicking a block instantly duplicated it (the release of the opening right click hit the first menu item).
+- Changed: section 409 (Blocks, dist only) — menu items run on a right click only if the button press came after the menu opened. To reverse: revert the fork commit + upstream.json.
+- Verified: in the test app, press right on a block, move onto "Duplicate", release: 1 block before and after, menu stays open; a deliberate right click on the item still duplicates (1 → 3 blocks incl. the shadow) · Not verified: the old behaviour was not reproduced first for comparison; touch long-press
+- Result after build: assumed working
+
 ### Session 425 — Protected exports obfuscate their compiled code (2026-12-09)
 - Asked: protected exports only. Parts 4-6 of "Protect project" obfuscation (parts 1-3 were section 406): (4) move string literals in the generated compiled code into an encoded lookup table decoded once at load, not per frame; (5) minify the generated code and shorten the table keys / hat labels; (6) inject decoy noise (unused variables, unreferenced broadcasts, dead compiled functions). Engine-level concern, so prove editor == protected game unchanged.
 - Design: kept entirely in the packager (src/packager/compiled-export.js), with NO VM / compiler / Render change — the engine runs the obfuscated compiled table unchanged. The protected export already compiles the project into a table (sections 404/405: `pmCompiled` = {sources:[factory source], targets:{codes,hats,links,...}, monitors}) and carries no blocks. applyCompiledTable now calls obfuscate() before writing the table.
