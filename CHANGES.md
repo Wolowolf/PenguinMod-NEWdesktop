@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 431 — Gamepad support addon removed (2026-12-09)
-- Asked: what the gamepad button is for, then delete the Gamepad support addon fully.
-- Changed: section 414 (GUI, VM) — addon folder, list entries, translations deleted; editor-only parts of the shared gamepad code removed (packaged games' gamepad option kept). To reverse: revert both fork commits + upstream.json.
-- Verified: editor and packager build; in the test app the stage header shows only the speed and full-screen buttons, also with the addon stored as enabled in settings; no gamepad addon code in the editor's built files; packaged-game gamepad code still in the packager · Not verified: a packaged game with a real controller (no controller in the test app)
+### Session 432 — −/+ in the top row of if/else and check (2026-12-10)
+- Asked: why some C-blocks have −/+ on the last row and others on the first; move them to the top on if/else and check, and drop the padding beside −/+ when nothing is before or after them.
+- Changed: section 415 (Blocks 936ea91): if/else and check show −/+ in the first row (extra bottom row gone), shared header-buttons code; rows starting or ending with −/+ have no edge padding (statement blocks, square reporters); bug fix: undoing + on if/else lost the else branch's blocks. To reverse: revert the fork commit + upstream.json.
+- Verified: test app: buttons in the header of if (1, 2, 3 branches), check and "simultaneously run and wait", + flush with the block's right edge (0 px); +, −, undo, redo, project reload keep inputs and the blocks inside the branches, editor and VM agree · Not verified: modular square reporters with −/+ at their start (none placed)
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
