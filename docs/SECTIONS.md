@@ -404,3 +404,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 414 Gamepad support addon removed from the editor (button, settings window, texts); packaged games keep their gamepad option (GUI, VM)
 - 415 −/+ of modular if/else and check in the first row (no extra last row); no padding beside −/+ at a row's edge; if keeps its contents on undo (Blocks)
 - 416 "continue loop" outside a loop shows its own error instead of the "escape loop" one (VM)
+- 417 no extension icon at the start of extension blocks; Big Decimal label emoji and Keys+ ［ ］ / # removed (VM, Blocks, GUI, Packager)

@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 433 — "continue loop" error message (2026-12-10)
-- Asked: do "stop checking" and "escape loop" do the same (no: one leaves the check, the other the loop); test the side note that "continue loop" outside a loop shows the "escape loop" error (confirmed), then fix it.
-- Changed: section 416 (VM 6687dbf): jsgen.js "continue loop" outside a loop throws its own message. To reverse: revert the fork commit + upstream.json.
-- Verified: test app: "continue loop" alone → "continue loop" message; "escape loop" alone → "escape loop" message; repeat 5 { change x by 10, continue loop, change x by 1000 } → x = 50, no error; compiler proofs passed · Not verified: nothing else
+### Session 434 — symbols in blocks; extension icons removed (2026-12-10)
+- Asked: list every symbol used in blocks and sort them (useful/replaceable, keep for clarity, useless); then remove the "useless" group except the icons that repeat the text.
+- Changed: section 417 (VM d1d23ca, Blocks 520b0ba, GUI a5c4928, Packager 7bb86e1): no extension icon + separator at the start of extension blocks (30 extensions; category buttons keep their icon), Big Decimal label emoji and Keys+ ［ ］ and "#" removed. To reverse: revert the fork commits + upstream.json.
+- Verified: test app: 8 extensions loaded, 0 blocks with an icon or separator; Pen stack blocks 28 px like Motion's; 3D Math modular blocks draw; equality test: 533 of 534 page blocks identical, Canvas Effects differs between modes in the same build and in other blocks on a rerun (timing, not this change) · Not verified: nothing else
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
