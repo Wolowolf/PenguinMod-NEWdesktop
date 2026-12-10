@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 443 — Tilemaps loads Tiled maps (2026-12-10)
-- Asked (Tilemaps batch): load maps made in Tiled (JSON map format), finite and infinite, flips, several tilesets, a solid property; bad input fails quietly; large maps fast.
-- Changed: section 426 (VM 622dbed, GUI 700e765): "load Tiled map … layer … tileset … into … at column … row" (CSV, base64, zlib, gzip; not zstd) and "… of Tiled map" (layer names, tileset names, width, height, tile width, tile height). The layer replaces the map's tiles; Tiled flips become turns; a "solid" tile property sets solid tiles. To reverse: revert the 2 fork commits + upstream.json.
-- Verified: test app: all 8 flip combinations drawn as Tiled draws them (32 of 32 tile corners read back), zlib map loaded by a compiled green-flag script (tiles, position, solid, saved), 13 bad inputs change nothing; Node: finite, infinite (negative chunks), 2 tilesets, CSV/base64/zlib/gzip, 1000 x 1000 map in 12 ms; equality test new vs old: 0 differ · Not verified: a map exported by Tiled itself (hand-written JSON only)
+### Session 444 — Real camera, no fencing (2026-12-10)
+- Asked (roadmap "Real camera and no fencing"): one camera in the renderer's projection, blocks for it, sprites fixed to the screen, pen follows, world coordinates everywhere, fencing removed, old camera extensions merged; planning notes to be checked.
+- Changed: section 427 (VM 6fe8ec4, Render 4b72af8, GUI 3107b23, Packager 1df5e04): camera x/y/zoom/direction as one view matrix; Camera extension rewritten (18 blocks); fixed-to-screen sprites and backdrop; fencing code removed everywhere. To reverse: revert the 4 fork commits + upstream.json.
+- Verified: test app: 16 camera checks (picking, world/screen mouse, edge near/far, bounce, turned camera, culling at 5000,-3000, fixed sprites, bad values, reset), bubbles follow the camera, dragging with moved and turned camera to the computed point, pen lines of world and fixed sprites at the right world spot, smooth movement with a moved camera; equality test: 1349 of 1350 identical (videoSensing_videoOn: live video, known) · Not verified: real touch fingers, packaged game dragging
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)

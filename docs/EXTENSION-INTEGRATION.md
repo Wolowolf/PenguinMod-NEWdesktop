@@ -356,10 +356,10 @@ Columns 1–6 are the steps (✓ done · ○ to do · — not needed), 7 the "Pl
 | Tween (`jgTween`) | built-in | `jgTween` | 8 (1) | ✓ | ✓ | — | ✓ | — | — | P scr,spr,thr,var · R — · W — · T any1 | threads, hidden state |
 | Tailgating (`jgTailgating`) | built-in | `jgTailgating` | 5 (0) | ✓ | ✓ | — | — | — | — | P spr,own-spr · R st · W — · T — | frame loop, clones |
 | Proto (`jwProto`) | built-in | `jwProto` | 8 (5) | ✓ | ✓ | — | ✓ | — | ✓ | P — · R — · W — · T any2 | compiler |
-| Camera (`pmCamera`) | built-in | `pmCamera` | 22 (0) | ✓ | ✓ | — | — | — | — | P cam,in,spr,sprs · R cs · W — · T any4 | overridden, stage size |
+| Camera (`pmCamera`) | built-in | `pmCamera` | 18 (0) | ✓ | ✓ | — | — | — | — | P cam,in,spr,sprs · R cs · W — · T any4 | overridden, stage size |
 | Printing (`sharkpoolPrinting`) | built-in | `sharkpoolPrinting` | 19 (0) | ✓ | ✓ | — | — | — | — | P own · R st · W facts1,img1,el4 · T — | drawing |
 | Tilemaps (`pmTilemap`, sections 419, 424, 425, 426) | built-in | `pmTilemap` | 44 (0) | ✓ | ✓ | — | — | — | — | P ren,own · R st · W — · T any5 | drawing, camera, collision |
-| Rays (`pmRays`, section 420) | built-in | `pmRays` | 4 (0) | ✓ | ✓ | — | — | — | — | P — · R st · W — · T any1 | collision (rays through `RenderWebGL.pmRaycast`, cast through the caster's camera since section 424) |
+| Rays (`pmRays`, section 420) | built-in | `pmRays` | 4 (0) | ✓ | ✓ | — | — | — | — | P — · R st · W — · T any1 | collision (rays through `RenderWebGL.pmRaycast`, fixed casters cast through the camera since section 427) |
 | Pathfinding (`pmPathfinding`, section 421) | built-in | `pmPathfinding` | 12 (0) | ✓ | ✓ | — | — | — | — | P own · R st · W — · T any3 | none (reads Tilemaps' maps: `layer.usedArea`, `layer.tileAt`, `layer.isSolid` since section 425) |
 | Iris Text (`Gen1x/iris-text`) | PenguinMod | `g1nxIrisText` | 105 (9) | ✓ | ✓ | ✓ | ✓ | ✓ | — | P ren,scr,spr,sprs,thr,own-spr · R st,cs,io6 ✓154,156 · W nav1,img1,el18 ✓159 · T — | most exposed, frame loop, drawing, compiler |
 | Boxed Physics (`pooiod/Box2D`) | PenguinMod | `P7BoxPhys` | 44 (4) | ✓ | ✓ | ✓ | ✓ | — | — | P thr,own · R st,rnd lib ✓156 · W img1,el1 · T any7 | sensing, hidden state |

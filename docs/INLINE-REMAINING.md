@@ -126,10 +126,10 @@ General rule for all of them: a block is worth writing inline only when a projec
 
 ## No source found by the survey (4)
 - **Why not done:** Their method is made in a way the survey's source reader does not follow (Proto's label and placeholder reporters are made at load; Camera and Music are built-in blocks of the VM; Controls Expansion's broadcast argument).
-- **What it would need:** Read each by hand. Proto's 4 are empty reporters (no work at all): they could become a constant, if the compiler knew that; Camera "y position" / "current camera" and Music "tempo" are built-in blocks that could get core inline code like the Motion blocks (section 292).
+- **What it would need:** Read each by hand. Proto's 4 are empty reporters (no work at all): they could become a constant, if the compiler knew that; Camera "y position" and Music "tempo" are built-in blocks that could get core inline code like the Motion blocks (section 292).
 - **Blocks:**
   - jwProto (4): labelReporter, labelBoolean, placeholderReporter, placeholderBoolean
-  - pmCamera (2): yPosition, getCurrentCamera
+  - pmCamera (1): yPosition (section 427 rewrote the camera; its 6 reporters are untested for inline)
   - music (1): getTempo
   - pmControlsExpansion (1): asNewBroadcastArgBlock
 
