@@ -28,6 +28,21 @@ Since section 263 (extension merges) projects 17, 18, 22, 67, 117 and 119 use th
 | 48 | swarm-sparse | 1,000 small clones on a wide lattice, all moving together, never touching: the case a grid helps most (`gridSparse`; stays apart up to about ×4, reasoned) |
 | 49 | swarm-packed | 1,000 large clones stacked in a 16 × 16 area, nearly all real candidates: the case a grid cannot help (`gridPacked`) |
 | 50 | swarm-churn | about 2,000 clones asking about their own sprite, 20 made per frame and the oldest deleted, so the list keeps changing (added while building the grid) |
+| 123 | hitbox-moveout-swarm | 2,000 bouncing clones, each "move out of" its own sprite's hitboxes after moving (section 422) |
+| 124 | hitbox-distance-sparse | 1,000 small clones on a wide lattice, each "distance to" its own sprite's nearest hitbox (section 422) |
+
+## Hitbox box filters (Session 439, section 422)
+
+Before/after, same options, `--runs 3`, marked UNRELIABLE (PC load 23 % before the after-runs), but every gain is far above the spread. Work ms where both at 60 FPS.
+
+| project | before → after ms | change |
+|---|---|---|
+| 123 moveout swarm | 706.6 → 190.6 | -73 % (1.4 → 5.2 FPS) |
+| 124 distance sparse | 59.4 → 35.3 | -41 % |
+| 47 swarm (work) | 5.86 → 4.30 | -27 % |
+| 49 swarm packed | 26.0 → 16.0 | -38 % (38.5 → 60 FPS) |
+| 50 swarm churn (work) | 6.30 → 4.75 | -25 % |
+| 46, 48 (work) | 2.88 → 2.70, 1.76 → 1.57 | no real change |
 
 ## Words used in the tables (Session 170's own table: raw file above)
 
