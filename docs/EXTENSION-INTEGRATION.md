@@ -434,5 +434,5 @@ Columns 1–6 are the steps (✓ done · ○ to do · — not needed), 7 the "Pl
 | My-Blocks-Plus (`My-Blocks-Plus`) | SharkPool | `SPmbpCST` | 4 (0) | ✓ | ✓ | ✓ | — | ✓ | — | P scr,thr · R es ✓154 · W el23 ✓159 · T any1 | compiler, threads, clones, editor |
 | Turbo-Skins (`Turbo-Skins`) | SharkPool | `SPturboSkins` | 13 (0) | ✓ | ✓ | ✓ | — | ✓ | — | P ren,own · R st · W img1 · T any1 | most exposed, frame loop, drawing, sensing |
 | Scenes (`Scenes`) | SharkPool | `SPscenes` | 8 (0) | ✓ | ✓ | ✓ | — | ✓ | — | P blk,prj,ren,sprs,stg,thr,var,own · R st,es · W el10 ✓159 · T any1 | most exposed, overridden, frame loop, drawing, stage size, threads, data, clones |
-| Pen-Papers (`Pen-Papers`) | SharkPool | `SPpenPapers` | 11 (0) | ✓ | ✓ | ✓ | — | — | — | P blk,ren,own · R st,io1 · W el1 · T any1 | drawing, sensing, hidden state |
+| Pen-Papers (`Pen-Papers`) | SharkPool | `SPpenPapers` | 9 (0) | ✓ | ✓ | ✓ | — | — | — | P blk,ren,own · R st,io1 · W el1 · T any1 | drawing, sensing, hidden state |
 | MIDI-Tools (`MIDI-Tools`) | SharkPool | `ObscurasMIDITools` | 36 (2) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | P thr,own · R st ✓154,156 · W el4 ✓159 · T any7 | threads |

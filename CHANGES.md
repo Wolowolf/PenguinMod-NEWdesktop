@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 446 — Block wording pictures (2026-12-10)
-- Asked: pictures in symbols mode of "Block wording": microphone (volume heard), speaker (sound and volume), eye (show/hide/shown?), bin (delete), dice (random, also menu items), hourglass (wait, also "and wait"); flat single-tone, block ink.
-- Changed: section 429 (GUI e579590): dictionary.js ICONS + icon concepts, userscript.js picture labels, menu field pictures, opened-menu pictures; docs/BLOCK-WORDING.md. Bug fixed: control_expandableSwitch failed to load in the palette (endless redraw from the section 428 dropdown re-check). To reverse: revert the fork commit + upstream.json.
-- Verified: test app (English): all 22 test blocks show pictures in symbols mode at zoom 0.93/1/1.5, opened menus "go to" and "when … >" show dice/microphone, words mode unchanged, German no pictures, block text (search/collapse) keeps words, switch block loads · Not verified: live mode switch (reload used), themes other than dark, extension blocks with own text colour
+### Session 447 — Clicks and dragging by hitbox (2026-12-11)
+- Asked: clicks, dragging and "when this sprite clicked" by the hitbox system; decide box or no touching for pictures without a costume; rework or delete Pen Papers' touching blocks; remove the pixel loop if unused.
+- Changed: section 430 (Render 228c434, VM 72a503e): pick by hitbox (topmost), sprite pictures that are not costumes touch by their box, pen layers/papers, bubbles, camera layer, extension layers touch nothing; camera motion/face blocks by hitbox; Pen Papers touching blocks deleted. Pixel loop kept for tile maps only. To reverse: revert both fork commits + upstream.json.
+- Verified: test app: pick/"_pickTarget"/click hats hit the sprite inside its hitbox, stage at a transparent corner; ghost 100, hidden, hitbox off not picked; real drag moves the sprite only inside the hitbox; camera moved + zoom 200 still picks; pen skin worn by a sprite = box, pen layer drawable touches/picks nothing; video motion with fake frames; Pen Papers lists 9 blocks; block-eq auto: 1,348 blocks same in every mode; page test 532 same, 2 Canvas Effects blocks differ between modes (canvas size noise) · Not verified: real camera (motion, face), Lily Video and Iris text on sprites, touch screens
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
