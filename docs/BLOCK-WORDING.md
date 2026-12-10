@@ -28,6 +28,14 @@ Every block, built-in or extension, new or imported, follows these rules so that
 | unsigned shift | `>>>` | unsigned shift | >>> |
 | and | `&` between words (labels, menus, palette headings, category names) | and | & |
 | or else / if empty | `\|\|` / `??` menu items | or else / if empty | \|\| / ?? |
+| volume heard (section 429) | `volume heard` (label; menu item with value `LOUDNESS`) | volume heard | microphone picture |
+| sound / volume | `sound`, `sounds`, `volume` (labels) | as written | speaker picture |
+| show / hide | `show` / `hide` at the start of looks show/hide (also of another sprite) and show/hide variable/list; `shown?` anywhere | as written | eye / crossed eye picture (`shown?` → eye ?) |
+| delete | `delete` (labels) | delete | bin picture |
+| random | `pick random` / `random` (labels); menu items starting with `random` whose value is `_random_` | as written | dice picture |
+| wait | `wait` (labels, also `and wait`) | wait | hourglass picture |
+
+Pictures (section 429): `ICONS` in `dictionary.js`, 16 x 16 grid, plain filled straight-edged paths (holes by even-odd), no lines, curves, gradients or emoji. On a block a picture is a nested `<svg>` with the class of the text it replaces, so it takes that text's ink in every theme; in an opened menu it is drawn in the item's text colour (`currentColor`). The block keeps the word as its text (search, collapsed blocks, words mode). A concept gets a picture with `icon: {name, label, option, value}` (see the comment at the top of `dictionary.js`). A new picture must stay single-tone, square-cornered and clear on its own: propose it before adding it.
 
 To add a third "custom" mode later: `choiceFor(concept)` in `userscript.js` is the single place that decides word or symbol per concept; a custom mode only has to return a per-concept choice (or a user text/picture) there.
 
@@ -43,4 +51,4 @@ To add a third "custom" mode later: `choiceFor(concept)` in `userscript.js` is t
 - **Sound level:** `volume` is the level a sprite plays at; what the microphone hears is `volume heard` (not `loudness`).
 - **Opacity:** always `ghost`, with ghost behaviour: 0 = fully shown, 100 = invisible, reporters return ghost. Never `opacity` or `transparency` in a block text or menu. (Not ghost: colour channels such as alpha in a colour, blend modes, the looks effect `opaque`.)
 - **Kept separate on purpose:** rotation and direction are different things; `distance` stays a word.
-- **Words not replaced (yet):** `get …` prefixes, random/range, myself vs this sprite, mouse-pointer vs mouse, width/height, `(x,y)` point templates. Pictorial icons (sound, microphone, eye, bin, dice…) need single-tone SVG icons in the block's ink, not emoji: a planned follow-up.
+- **Words not replaced (yet):** `get …` prefixes, random/range, myself vs this sprite, mouse-pointer vs mouse, width/height, `(x,y)` point templates. Pictures for further words only after they are proposed and judged clear (see "Pictures" above).
