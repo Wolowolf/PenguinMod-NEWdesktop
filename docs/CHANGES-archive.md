@@ -3,6 +3,12 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 434 — symbols in blocks; extension icons removed (2026-12-10)
+- Asked: list every symbol used in blocks and sort them (useful/replaceable, keep for clarity, useless); then remove the "useless" group except the icons that repeat the text.
+- Changed: section 417 (VM d1d23ca, Blocks 520b0ba, GUI a5c4928, Packager 7bb86e1): no extension icon + separator at the start of extension blocks (30 extensions; category buttons keep their icon), Big Decimal label emoji and Keys+ ［ ］ and "#" removed. To reverse: revert the fork commits + upstream.json.
+- Verified: test app: 8 extensions loaded, 0 blocks with an icon or separator; Pen stack blocks 28 px like Motion's; 3D Math modular blocks draw; equality test: 533 of 534 page blocks identical, Canvas Effects differs between modes in the same build and in other blocks on a rerun (timing, not this change) · Not verified: nothing else
+- Result after build: assumed working
+
 ### Session 433 — "continue loop" error message (2026-12-10)
 - Asked: do "stop checking" and "escape loop" do the same (no: one leaves the check, the other the loop); test the side note that "continue loop" outside a loop shows the "escape loop" error (confirmed), then fix it.
 - Changed: section 416 (VM 6687dbf): jsgen.js "continue loop" outside a loop throws its own message. To reverse: revert the fork commit + upstream.json.
