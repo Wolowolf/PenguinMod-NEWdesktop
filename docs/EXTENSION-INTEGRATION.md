@@ -360,6 +360,7 @@ Columns 1–6 are the steps (✓ done · ○ to do · — not needed), 7 the "Pl
 | Printing (`sharkpoolPrinting`) | built-in | `sharkpoolPrinting` | 19 (0) | ✓ | ✓ | — | — | — | — | P own · R st · W facts1,img1,el4 · T — | drawing |
 | Tilemaps (`pmTilemap`, section 419) | built-in | `pmTilemap` | 34 (0) | ✓ | ✓ | — | — | — | — | P ren,own · R st · W — · T any4 | drawing, camera, collision |
 | Rays (`pmRays`, section 420) | built-in | `pmRays` | 4 (0) | ✓ | ✓ | — | — | — | — | P — · R st · W — · T any1 | collision (rays through `RenderWebGL.pmRaycast`) |
+| Pathfinding (`pmPathfinding`, section 421) | built-in | `pmPathfinding` | 12 (0) | ✓ | ✓ | — | — | — | — | P own · R st · W — · T any3 | none (reads Tilemaps' maps: `layer.usedArea`, `layer.tileAt`) |
 | Iris Text (`Gen1x/iris-text`) | PenguinMod | `g1nxIrisText` | 105 (9) | ✓ | ✓ | ✓ | ✓ | ✓ | — | P ren,scr,spr,sprs,thr,own-spr · R st,cs,io6 ✓154,156 · W nav1,img1,el18 ✓159 · T — | most exposed, frame loop, drawing, compiler |
 | Boxed Physics (`pooiod/Box2D`) | PenguinMod | `P7BoxPhys` | 44 (4) | ✓ | ✓ | ✓ | ✓ | — | — | P thr,own · R st,rnd lib ✓156 · W img1,el1 · T any7 | sensing, hidden state |
 | Lighting (`Gen1x/lighting`) | PenguinMod | `g1nxLighting` | 40 (0) | ✓ | ✓ | ✓ | — | — | — | P prj,own · R st,es,io2 · W facts3,cnv7,el41 ✓159 · T any2 | frame loop, drawing, stage size, page |

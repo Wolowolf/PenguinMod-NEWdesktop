@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 437 — Rays extension (2026-12-10)
-- Asked: roadmap idea "Native ray casts": ray reporters exact against hitboxes, candidates from the touching grid, hidden sprites ignored, stopping at tile map tiles; correctness test and speed against bench project 27.
-- Changed: section 420 (VM d4e1aef, Render 0e369b0, GUI 69d68a4): new built-in extension Rays (4 blocks); RenderWebGL.pmRaycast, TouchingGrid.queryRay, rays in pm-hitbox.js and pm-tilemap.js. Fix: turned circles/pills away from the stage's middle touched as 24-sided polygons. To reverse: revert the three fork commits + upstream.json.
-- Verified: test app: 600 random rays vs a 0.05 step march over 90 turned/scaled clones (boxes, circles, pills, polygons): 0 wrong; grid = no grid on all; 400 tile map rays: 0 wrong; project 27 rebuilt with rays: same depths (one exact 45° corner differs), work 0.93 → 0.25 ms; 5,000 rays over 1,000 clones 312 → 6 ms with the grid; equality test: see archive · Not verified: real phone
+### Session 438 — Pathfinding extension (2026-12-10)
+- Asked: roadmap idea "Native pathfinding": grid W x H, blocked cells and costs, A* (binary heap, typed arrays) in 4 or 8 directions, path length and points, grid from the tile map; check mazes and 256 x 256 time.
+- Changed: section 421 (VM 73a87ab, GUI b26e51b): new built-in extension Pathfinding (12 blocks). Planning notes corrected: tile maps have no "solid" tiles (a block names which tile numbers block) and no size (the grid takes the used area and keeps the map's column/row numbers); the path is kept per sprite. To reverse: revert the two fork commits + upstream.json.
+- Verified: Node: 2,000 searches on 400 random grids (walls, costs, 4/8 directions) vs a plain Dijkstra: 0 wrong (cost, valid steps, no corner cutting); edge cases right. Test app: compiled script 30x30 two-wall maze = Node result; tile map grid path right; 256 x 256 serpentine maze (32,896 points) 1.8 ms; equality test pmPathfinding new = old · Not verified: real phone
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
