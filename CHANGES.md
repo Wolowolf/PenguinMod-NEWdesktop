@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 441 — Tilemaps animated tiles and parallax (2026-12-10)
-- Asked (from the Tilemaps batch): animated tiles done on the graphics card, and parallax per map applying to drawing, touching, point <-> cell blocks, Rays and Pathfinding.
-- Changed: section 424 (VM 475a649, Render 2aea493, GUI 266c579): 3 new blocks (animate tile, stop animating tile, set camera scroll speed) + "scroll speed" property; frame table texture, only changed frames sent; tile numbers reported = the placed ones; rays now go through the camera; "number of tiles in tileset" fixed for bitmap tilesets. To reverse: revert the 3 fork commits + upstream.json.
-- Verified: test app: frames drawn 5-6-7-5 at the right times, paused clock stops, touching follows the frame (hole in frame 3 not touched), parallax 50 % with moved, zoomed and turned camera: pixels, touching, cells and rays agree; compiled script; save + reload keeps scroll and animations; equality test: new vs old 0 blocks differ (page: only the known Canvas Effects flake) · Not verified: a real phone GPU
+### Session 442 — Tilemaps solid tiles and move out of the map (2026-12-10)
+- Asked (from the Tilemaps batch): solid tiles and "move out of the map", Pathfinding and Rays on solid tiles instead of the tile list, the 200 x 200 map vs clones benchmark.
+- Changed: section 425 (VM 3e0fd90, Render 6a0ebc9): 5 Tilemaps blocks (move out of / side of tilemap, make tile / all tiles solid or not, tile solid?); touching the map, rays, move out and Pathfinding see only solid tiles (all solid by default); Pathfinding's "blocking tiles" input removed; Sensing's move out of / side of now right under a zoomed or turned camera (bug). Bench projects 126/127. To reverse: revert the 2 fork commits + upstream.json.
+- Verified: test app: push out of floor/wall/inner corner exact (seams don't catch), non-solid tile not touched/pushed/hit by rays but "touching tile" still true, Pathfinding blocks only solid, camera zoom 2 + turn 30 exact, save + reload keeps solid tiles; bench: tilemap 60 FPS (limit, 0.06 ms work) vs 40,000 clones 27.7 FPS; equality test: new vs old only known noise · Not verified: a real phone GPU
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
