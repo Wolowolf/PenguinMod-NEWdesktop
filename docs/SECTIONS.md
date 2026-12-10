@@ -402,3 +402,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 412 sharp stage: canvas drawn in exactly the screen pixels it is shown on, no fractional stretching (GUI, Render)
 - 413 -/+ buttons always side by side; C-block rows after a mouth as tall as the first; layer arrows cover their half of the number (Blocks, GUI)
 - 414 Gamepad support addon removed from the editor (button, settings window, texts); packaged games keep their gamepad option (GUI, VM)
+- 415 −/+ of modular if/else and check in the first row (no extra last row); no padding beside −/+ at a row's edge; if keeps its contents on undo (Blocks)
