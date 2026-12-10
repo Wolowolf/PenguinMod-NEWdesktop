@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 442 — Tilemaps solid tiles and move out of the map (2026-12-10)
-- Asked (from the Tilemaps batch): solid tiles and "move out of the map", Pathfinding and Rays on solid tiles instead of the tile list, the 200 x 200 map vs clones benchmark.
-- Changed: section 425 (VM 3e0fd90, Render 6a0ebc9): 5 Tilemaps blocks (move out of / side of tilemap, make tile / all tiles solid or not, tile solid?); touching the map, rays, move out and Pathfinding see only solid tiles (all solid by default); Pathfinding's "blocking tiles" input removed; Sensing's move out of / side of now right under a zoomed or turned camera (bug). Bench projects 126/127. To reverse: revert the 2 fork commits + upstream.json.
-- Verified: test app: push out of floor/wall/inner corner exact (seams don't catch), non-solid tile not touched/pushed/hit by rays but "touching tile" still true, Pathfinding blocks only solid, camera zoom 2 + turn 30 exact, save + reload keeps solid tiles; bench: tilemap 60 FPS (limit, 0.06 ms work) vs 40,000 clones 27.7 FPS; equality test: new vs old only known noise · Not verified: a real phone GPU
+### Session 443 — Tilemaps loads Tiled maps (2026-12-10)
+- Asked (Tilemaps batch): load maps made in Tiled (JSON map format), finite and infinite, flips, several tilesets, a solid property; bad input fails quietly; large maps fast.
+- Changed: section 426 (VM 622dbed, GUI 700e765): "load Tiled map … layer … tileset … into … at column … row" (CSV, base64, zlib, gzip; not zstd) and "… of Tiled map" (layer names, tileset names, width, height, tile width, tile height). The layer replaces the map's tiles; Tiled flips become turns; a "solid" tile property sets solid tiles. To reverse: revert the 2 fork commits + upstream.json.
+- Verified: test app: all 8 flip combinations drawn as Tiled draws them (32 of 32 tile corners read back), zlib map loaded by a compiled green-flag script (tiles, position, solid, saved), 13 bad inputs change nothing; Node: finite, infinite (negative chunks), 2 tilesets, CSV/base64/zlib/gzip, 1000 x 1000 map in 12 ms; equality test new vs old: 0 differ · Not verified: a map exported by Tiled itself (hand-written JSON only)
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)

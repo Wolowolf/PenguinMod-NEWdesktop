@@ -413,3 +413,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 423 Monitors updated directly: changed values go to each monitor's own update function, not a full monitor-state update through Redux (VM, GUI, Packager)
 - 424 Tilemaps: animated tiles (frame table on the graphics card), camera scroll speed (parallax); rays through the camera (VM, Render, GUI)
 - 425 Tilemaps solid tiles, move out of / side of tilemap; Pathfinding and Rays use solid tiles; camera-correct move out of (VM, Render)
+- 426 Tilemaps: load Tiled maps (JSON: finite/infinite, CSV/base64/zlib/gzip, flips, solid property), Tiled map info reporter (VM, GUI)
