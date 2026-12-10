@@ -417,3 +417,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 427 Real camera: one camera in the renderer's projection, sprites/backdrop fixed to the screen, world mouse, fencing removed (VM, Render, GUI, Packager)
 - 428 Block wording app setting: words or symbols (°, s, #, arrows, ∞, √, ≡); one wording in all blocks; opacity/transparency become ghost (GUI, VM, Blocks)
 - 429 Block wording pictures: microphone, speaker, eye, bin, dice, hourglass in symbols mode (GUI)
+- 430 clicks, dragging, "when this sprite clicked" by hitbox; non-costume pictures on sprites touch by box; Pen Papers touching blocks removed (Render, VM)
