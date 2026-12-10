@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 445 — Block wording: words or symbols, ghost everywhere (2026-12-10)
-- Asked: an app setting to show symbols or words in blocks; one wording for the same thing everywhere (also symbol to symbol, * → ×); opacity/transparency become ghost; loudness → "volume heard"; conventions written down for new extensions; later a custom mode.
-- Changed: section 428 (GUI 5cc36ce, VM 86ecd8a, Blocks 9bdec16): "Block wording" setting (default symbols), dictionary per concept; texts unified in core and ~40 extensions; ghost with inverted values in 5 extensions, renamed in 6; docs/BLOCK-WORDING.md. To reverse: revert the 3 fork commits + upstream.json.
-- Verified: test app: 31 blocks in both modes, live switch, switch while on Costumes, category names and headings, category click after renaming, German unaffected, collapsed block, ghost values (Lighting 30→30, Pen+ 25→25, Files 20→20, Iris markup 25 ghost → 75 opacity); glyphs render; equality test: 1350 blocks identical in all 3 modes, page 532 of 534 (Canvas Effects border: DOM order, seen before) · Not verified: Variables Expanded monitor ghost on a real monitor, Lighting settings window by hand
+### Session 446 — Block wording pictures (2026-12-10)
+- Asked: pictures in symbols mode of "Block wording": microphone (volume heard), speaker (sound and volume), eye (show/hide/shown?), bin (delete), dice (random, also menu items), hourglass (wait, also "and wait"); flat single-tone, block ink.
+- Changed: section 429 (GUI e579590): dictionary.js ICONS + icon concepts, userscript.js picture labels, menu field pictures, opened-menu pictures; docs/BLOCK-WORDING.md. Bug fixed: control_expandableSwitch failed to load in the palette (endless redraw from the section 428 dropdown re-check). To reverse: revert the fork commit + upstream.json.
+- Verified: test app (English): all 22 test blocks show pictures in symbols mode at zoom 0.93/1/1.5, opened menus "go to" and "when … >" show dice/microphone, words mode unchanged, German no pictures, block text (search/collapse) keeps words, switch block loads · Not verified: live mode switch (reload used), themes other than dark, extension blocks with own text colour
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
