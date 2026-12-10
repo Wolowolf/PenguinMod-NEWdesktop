@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 438 — Pathfinding extension (2026-12-10)
-- Asked: roadmap idea "Native pathfinding": grid W x H, blocked cells and costs, A* (binary heap, typed arrays) in 4 or 8 directions, path length and points, grid from the tile map; check mazes and 256 x 256 time.
-- Changed: section 421 (VM 73a87ab, GUI b26e51b): new built-in extension Pathfinding (12 blocks). Planning notes corrected: tile maps have no "solid" tiles (a block names which tile numbers block) and no size (the grid takes the used area and keeps the map's column/row numbers); the path is kept per sprite. To reverse: revert the two fork commits + upstream.json.
-- Verified: Node: 2,000 searches on 400 random grids (walls, costs, 4/8 directions) vs a plain Dijkstra: 0 wrong (cost, valid steps, no corner cutting); edge cases right. Test app: compiled script 30x30 two-wall maze = Node result; tile map grid path right; 256 x 256 serpentine maze (32,896 points) 1.8 ms; equality test pmPathfinding new = old · Not verified: real phone
+### Session 439 — Hitbox box filters for the touching grid and hitbox blocks (2026-12-10)
+- Asked: is the touching grid (section 190) still useful with hitboxes, can it be improved; then do points 1-3: box filters for push/distance, no pixel preparation for hitbox candidates, grid walk stopping at the first overlap.
+- Changed: section 422 (Render a2f3a4d): see SECTIONS-details. Switch `pmNoHitboxBoxes` = earlier path. To reverse: revert the fork commit + upstream.json.
+- Verified: new `hitbox-box-eq.mjs`: 1.25 M touching, 56 k distance, 58 k push answers vs the earlier path (6 projects + 1,500-step mutation test: move, hide, size, effects, hitbox off, layers, clones, private, offscreen): 0 differ. block-eq auto: 0 blocks differ (worker 1,345; page: only the known theshovelcanvaseffects flake). Bench (UNRELIABLE load, gains far above spread): 123 move-out swarm -73 %, 124 distance -41 %, 49 packed -38 %, 47 -27 %, 50 -25 %, 46/48 no real change · Not verified: real phone
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
