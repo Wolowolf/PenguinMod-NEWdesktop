@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 440 — Monitors updated directly (2026-12-10)
-- Asked: roadmap idea "Monitors updated directly"; check the planning notes first.
-- Changed: section 423 (VM d64e09f, GUI 1836298, Packager f1f4ac4): changed monitor values go to each monitor's own update function instead of a full MONITORS_UPDATE through Redux; packaged games' monitors too. Switch `pmNoMonitorDirect` = earlier path. To reverse: revert the 3 fork commits + upstream.json.
-- Verified: project 125 (50 monitors all changing), same build: main thread busy 45 % -> 24 %, JavaScript 27.5 % -> 8.7 %, uncapped 114 -> 633 steps/s; monitors-direct-check ALL OK (14 checks); packaged HTML game: 50 monitors match, 0 full updates while running; block-eq auto: 0 blocks differ (worker 3,880 jobs; page: only the known theshovelcanvaseffects flake) · Not verified: real phone, a visible window by eye
+### Session 441 — Tilemaps animated tiles and parallax (2026-12-10)
+- Asked (from the Tilemaps batch): animated tiles done on the graphics card, and parallax per map applying to drawing, touching, point <-> cell blocks, Rays and Pathfinding.
+- Changed: section 424 (VM 475a649, Render 2aea493, GUI 266c579): 3 new blocks (animate tile, stop animating tile, set camera scroll speed) + "scroll speed" property; frame table texture, only changed frames sent; tile numbers reported = the placed ones; rays now go through the camera; "number of tiles in tileset" fixed for bitmap tilesets. To reverse: revert the 3 fork commits + upstream.json.
+- Verified: test app: frames drawn 5-6-7-5 at the right times, paused clock stops, touching follows the frame (hole in frame 3 not touched), parallax 50 % with moved, zoomed and turned camera: pixels, touching, cells and rays agree; compiled script; save + reload keeps scroll and animations; equality test: new vs old 0 blocks differ (page: only the known Canvas Effects flake) · Not verified: a real phone GPU
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
