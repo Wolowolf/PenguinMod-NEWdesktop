@@ -415,3 +415,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 425 Tilemaps solid tiles, move out of / side of tilemap; Pathfinding and Rays use solid tiles; camera-correct move out of (VM, Render)
 - 426 Tilemaps: load Tiled maps (JSON: finite/infinite, CSV/base64/zlib/gzip, flips, solid property), Tiled map info reporter (VM, GUI)
 - 427 Real camera: one camera in the renderer's projection, sprites/backdrop fixed to the screen, world mouse, fencing removed (VM, Render, GUI, Packager)
+- 428 Block wording app setting: words or symbols (°, s, #, arrows, ∞, √, ≡); one wording in all blocks; opacity/transparency become ghost (GUI, VM, Blocks)
