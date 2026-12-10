@@ -407,3 +407,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 417 no extension icon at the start of extension blocks; Big Decimal label emoji and Keys+ ［ ］ / # removed (VM, Blocks, GUI, Packager)
 - 418 warp timer saved with the project: off stays off when the project is opened again (VM)
 - 419 Tilemaps extension: tile maps from a costume drawn by the graphics card, one draw per 32x32 chunk on screen (VM, Render, GUI)
+- 420 Rays extension: rays stop at sprite hitboxes or tile map tiles, via the touching grid; turned circles stay circles (VM, Render, GUI)

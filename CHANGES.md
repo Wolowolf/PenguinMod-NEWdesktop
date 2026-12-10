@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 436 — Tilemaps extension (2026-12-10)
-- Asked: "a fully fledged extension to have native tilemap drawn in chunks (one draw per chunk, tiles looked up on the graphics card)".
-- Changed: section 419 (VM 1eb96c4, Render b4f6554, GUI 30ae957): new built-in extension Tilemaps (34 blocks); the renderer draws each map with one draw per 32x32 chunk on screen, tiles looked up in the shader from a costume's skin; maps touch by pixels, follow the camera, saved with the project. To reverse: revert the three fork commits + upstream.json.
-- Verified: test app: GPU pixels = CPU lookup (80 points, all 8 turns), no seams at fractional sizes/positions (1,165 px), touching map/tile and cache, ghost/brightness, layers, camera, compiled script, save + reload, renamed/deleted costume, SVG tileset; 4M-tile map: 16 chunks on screen 0.3 ms per draw, 4,096 chunks 6.7 ms; inventory test; equality test: new vs old 0 differ · Not verified: a real mobile GPU
+### Session 437 — Rays extension (2026-12-10)
+- Asked: roadmap idea "Native ray casts": ray reporters exact against hitboxes, candidates from the touching grid, hidden sprites ignored, stopping at tile map tiles; correctness test and speed against bench project 27.
+- Changed: section 420 (VM d4e1aef, Render 0e369b0, GUI 69d68a4): new built-in extension Rays (4 blocks); RenderWebGL.pmRaycast, TouchingGrid.queryRay, rays in pm-hitbox.js and pm-tilemap.js. Fix: turned circles/pills away from the stage's middle touched as 24-sided polygons. To reverse: revert the three fork commits + upstream.json.
+- Verified: test app: 600 random rays vs a 0.05 step march over 90 turned/scaled clones (boxes, circles, pills, polygons): 0 wrong; grid = no grid on all; 400 tile map rays: 0 wrong; project 27 rebuilt with rays: same depths (one exact 45° corner differs), work 0.93 → 0.25 ms; 5,000 rays over 1,000 clones 312 → 6 ms with the grid; equality test: see archive · Not verified: real phone
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
