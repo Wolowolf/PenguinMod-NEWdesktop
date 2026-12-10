@@ -411,3 +411,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 421 Pathfinding extension: A* on a grid made by size or from a tile map, 4 or 8 directions, cell costs, path kept per sprite (VM, GUI)
 - 422 Hitbox box filters: move out of / side of / distance skip far hitboxes; touching boxes from hitbox shapes, grid walk stops at the first overlap (Render)
 - 423 Monitors updated directly: changed values go to each monitor's own update function, not a full monitor-state update through Redux (VM, GUI, Packager)
+- 424 Tilemaps: animated tiles (frame table on the graphics card), camera scroll speed (parallax); rays through the camera (VM, Render, GUI)
