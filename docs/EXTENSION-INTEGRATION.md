@@ -330,7 +330,7 @@ What a core block does is written **once**, as JavaScript source text, in VM `sr
 - **Done (31 extensions, 78 calls; page contacts 848 → 768 uses, 76 → 70 extensions, 117 → 105 kinds):** no page contacts left: Sound Waves, ShovelUtils, Keys+ V2, Device Motion, Looks+, Local Storage; some left: Prism, Events Expansion, Resolution, Beat Sync, Iris Text, Lighting, MIDI, Dictation, Video Sharing, Hyper Sense V2, MIDI Tools, My Blocks+, Scenes, Sharktilities, Sprite Effects V2, Tune Shark V3, Window Controls, Wake Lock, Video, Simple 3D, Clipboard, CloudLink, Sensing+, Pen+, Pointerlock. Kinds now gone from the list: `alert`, `confirm`, `window.confirm`, `prompt`, `localStorage` and its `getItem` / `setItem` / `removeItem`, `addEventListener`, `window.addEventListener`, `window.removeEventListener`, `document.addEventListener`.
 - **Left, in this order (one or a few groups per conversation):** (1) page facts and actions (`window.*` sizes and `open`, `screen.*`, `document.*` state, `location`, `history`), (2) device access (`navigator.*`), (3) the stage canvas, (4) images, (5) page elements and the overlay, (6) audio, camera, microphone and connections. Bundled libraries inside extensions stay as they are.
 
-## Extensions (99 since section 263: 13 built-in, 24 PenguinMod, 32 TurboWarp, 30 SharkPool)
+## Extensions (99 since section 263: 13 built-in, 24 PenguinMod, 32 TurboWarp, 30 SharkPool; section 419 added the built-in Tilemaps)
 Columns 1–6 are the steps (✓ done · ○ to do · — not needed), 7 the "Planned optimisations" rule (key below). "Blocks (pure)": number of blocks and of pure blocks in the inventory.
 
 **Column 7 key (Session 166).** Drafted by a script from the VM's `block-inventory.json`, `engine-contacts.json` and the leak checker's entry point uses, then corrected where the data was unclear by reading the code (bundled libraries, timers, servers). Four parts, one per planned optimisation of `EXTENSION-RISKS.md`; in each, `—` = nothing needed, `✓<n>` = done in section n, anything else = still needed.
@@ -358,6 +358,7 @@ Columns 1–6 are the steps (✓ done · ○ to do · — not needed), 7 the "Pl
 | Proto (`jwProto`) | built-in | `jwProto` | 8 (5) | ✓ | ✓ | — | ✓ | — | ✓ | P — · R — · W — · T any2 | compiler |
 | Camera (`pmCamera`) | built-in | `pmCamera` | 22 (0) | ✓ | ✓ | — | — | — | — | P cam,in,spr,sprs · R cs · W — · T any4 | overridden, stage size |
 | Printing (`sharkpoolPrinting`) | built-in | `sharkpoolPrinting` | 19 (0) | ✓ | ✓ | — | — | — | — | P own · R st · W facts1,img1,el4 · T — | drawing |
+| Tilemaps (`pmTilemap`, section 419) | built-in | `pmTilemap` | 34 (0) | ✓ | ✓ | — | — | — | — | P ren,own · R st · W — · T any4 | drawing, camera, collision |
 | Iris Text (`Gen1x/iris-text`) | PenguinMod | `g1nxIrisText` | 105 (9) | ✓ | ✓ | ✓ | ✓ | ✓ | — | P ren,scr,spr,sprs,thr,own-spr · R st,cs,io6 ✓154,156 · W nav1,img1,el18 ✓159 · T — | most exposed, frame loop, drawing, compiler |
 | Boxed Physics (`pooiod/Box2D`) | PenguinMod | `P7BoxPhys` | 44 (4) | ✓ | ✓ | ✓ | ✓ | — | — | P thr,own · R st,rnd lib ✓156 · W img1,el1 · T any7 | sensing, hidden state |
 | Lighting (`Gen1x/lighting`) | PenguinMod | `g1nxLighting` | 40 (0) | ✓ | ✓ | ✓ | — | — | — | P prj,own · R st,es,io2 · W facts3,cnv7,el41 ✓159 · T any2 | frame loop, drawing, stage size, page |
