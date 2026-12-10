@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 435 — warp timer kept with the project (2026-12-10)
-- Asked: the warp timer turned itself back on when a project saved with it off was opened; it should remember the choice.
-- Changed: section 418 (VM 62ce01c): the project settings comment stores `compilerOptions.warpTimer` when off; opening a project applies it (no stored value = on); packaged games keep the packager's setting. To reverse: revert the fork commit + upstream.json.
-- Verified: test app: saved with warp timer off → comment has `"compilerOptions":{"warpTimer":false}`, reopened → off (engine and settings menu); saved on → nothing stored, reopened → on; project without settings opened after "off" → on; packaged mode keeps its value; equality test: only known noise (videoSensing videoOn, Canvas Effects setBorder between modes) · Not verified: nothing else
+### Session 436 — Tilemaps extension (2026-12-10)
+- Asked: "a fully fledged extension to have native tilemap drawn in chunks (one draw per chunk, tiles looked up on the graphics card)".
+- Changed: section 419 (VM 1eb96c4, Render b4f6554, GUI 30ae957): new built-in extension Tilemaps (34 blocks); the renderer draws each map with one draw per 32x32 chunk on screen, tiles looked up in the shader from a costume's skin; maps touch by pixels, follow the camera, saved with the project. To reverse: revert the three fork commits + upstream.json.
+- Verified: test app: GPU pixels = CPU lookup (80 points, all 8 turns), no seams at fractional sizes/positions (1,165 px), touching map/tile and cache, ghost/brightness, layers, camera, compiled script, save + reload, renamed/deleted costume, SVG tileset; 4M-tile map: 16 chunks on screen 0.3 ms per draw, 4,096 chunks 6.7 ms; inventory test; equality test: new vs old 0 differ · Not verified: a real mobile GPU
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
