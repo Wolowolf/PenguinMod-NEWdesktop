@@ -3,6 +3,12 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 433 — "continue loop" error message (2026-12-10)
+- Asked: do "stop checking" and "escape loop" do the same (no: one leaves the check, the other the loop); test the side note that "continue loop" outside a loop shows the "escape loop" error (confirmed), then fix it.
+- Changed: section 416 (VM 6687dbf): jsgen.js "continue loop" outside a loop throws its own message. To reverse: revert the fork commit + upstream.json.
+- Verified: test app: "continue loop" alone → "continue loop" message; "escape loop" alone → "escape loop" message; repeat 5 { change x by 10, continue loop, change x by 1000 } → x = 50, no error; compiler proofs passed · Not verified: nothing else
+- Result after build: assumed working
+
 ### Session 432 — −/+ in the top row of if/else and check (2026-12-10)
 - Asked: why some modular C-blocks have −/+ on the last row and others on the first, whether that makes sense; then: move them to the top on the ones that have them at the bottom and remove the padding when nothing is before or after the buttons ("simultaneously run and wait" had space right of +).
 - Found: control_expandableIf (PenguinMod's own) and control_expandableSwitch (section 279, copied from it) moved their buttons' "" input to the end of inputList, right-aligned, with a hidden 0.5-wide "hidden" label; blocks from the shared maker (section 285 branchesBlock, operator modular blocks) have them in the first row. Every row got paddingStart / paddingEnd SEP_SPACE_X (8) from createRowForInput_.

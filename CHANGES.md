@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 432 — −/+ in the top row of if/else and check (2026-12-10)
-- Asked: why some C-blocks have −/+ on the last row and others on the first; move them to the top on if/else and check, and drop the padding beside −/+ when nothing is before or after them.
-- Changed: section 415 (Blocks 936ea91): if/else and check show −/+ in the first row (extra bottom row gone), shared header-buttons code; rows starting or ending with −/+ have no edge padding (statement blocks, square reporters); bug fix: undoing + on if/else lost the else branch's blocks. To reverse: revert the fork commit + upstream.json.
-- Verified: test app: buttons in the header of if (1, 2, 3 branches), check and "simultaneously run and wait", + flush with the block's right edge (0 px); +, −, undo, redo, project reload keep inputs and the blocks inside the branches, editor and VM agree · Not verified: modular square reporters with −/+ at their start (none placed)
+### Session 433 — "continue loop" error message (2026-12-10)
+- Asked: do "stop checking" and "escape loop" do the same (no: one leaves the check, the other the loop); test the side note that "continue loop" outside a loop shows the "escape loop" error (confirmed), then fix it.
+- Changed: section 416 (VM 6687dbf): jsgen.js "continue loop" outside a loop throws its own message. To reverse: revert the fork commit + upstream.json.
+- Verified: test app: "continue loop" alone → "continue loop" message; "escape loop" alone → "escape loop" message; repeat 5 { change x by 10, continue loop, change x by 1000 } → x = 50, no error; compiler proofs passed · Not verified: nothing else
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
