@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 434 — symbols in blocks; extension icons removed (2026-12-10)
-- Asked: list every symbol used in blocks and sort them (useful/replaceable, keep for clarity, useless); then remove the "useless" group except the icons that repeat the text.
-- Changed: section 417 (VM d1d23ca, Blocks 520b0ba, GUI a5c4928, Packager 7bb86e1): no extension icon + separator at the start of extension blocks (30 extensions; category buttons keep their icon), Big Decimal label emoji and Keys+ ［ ］ and "#" removed. To reverse: revert the fork commits + upstream.json.
-- Verified: test app: 8 extensions loaded, 0 blocks with an icon or separator; Pen stack blocks 28 px like Motion's; 3D Math modular blocks draw; equality test: 533 of 534 page blocks identical, Canvas Effects differs between modes in the same build and in other blocks on a rerun (timing, not this change) · Not verified: nothing else
+### Session 435 — warp timer kept with the project (2026-12-10)
+- Asked: the warp timer turned itself back on when a project saved with it off was opened; it should remember the choice.
+- Changed: section 418 (VM 62ce01c): the project settings comment stores `compilerOptions.warpTimer` when off; opening a project applies it (no stored value = on); packaged games keep the packager's setting. To reverse: revert the fork commit + upstream.json.
+- Verified: test app: saved with warp timer off → comment has `"compilerOptions":{"warpTimer":false}`, reopened → off (engine and settings menu); saved on → nothing stored, reopened → on; project without settings opened after "off" → on; packaged mode keeps its value; equality test: only known noise (videoSensing videoOn, Canvas Effects setBorder between modes) · Not verified: nothing else
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
