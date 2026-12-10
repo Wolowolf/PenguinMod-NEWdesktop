@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 444 — Real camera, no fencing (2026-12-10)
-- Asked (roadmap "Real camera and no fencing"): one camera in the renderer's projection, blocks for it, sprites fixed to the screen, pen follows, world coordinates everywhere, fencing removed, old camera extensions merged; planning notes to be checked.
-- Changed: section 427 (VM 6fe8ec4, Render 4b72af8, GUI 3107b23, Packager 1df5e04): camera x/y/zoom/direction as one view matrix; Camera extension rewritten (18 blocks); fixed-to-screen sprites and backdrop; fencing code removed everywhere. To reverse: revert the 4 fork commits + upstream.json.
-- Verified: test app: 16 camera checks (picking, world/screen mouse, edge near/far, bounce, turned camera, culling at 5000,-3000, fixed sprites, bad values, reset), bubbles follow the camera, dragging with moved and turned camera to the computed point, pen lines of world and fixed sprites at the right world spot, smooth movement with a moved camera; equality test: 1349 of 1350 identical (videoSensing_videoOn: live video, known) · Not verified: real touch fingers, packaged game dragging
+### Session 445 — Block wording: words or symbols, ghost everywhere (2026-12-10)
+- Asked: an app setting to show symbols or words in blocks; one wording for the same thing everywhere (also symbol to symbol, * → ×); opacity/transparency become ghost; loudness → "volume heard"; conventions written down for new extensions; later a custom mode.
+- Changed: section 428 (GUI 5cc36ce, VM 86ecd8a, Blocks 9bdec16): "Block wording" setting (default symbols), dictionary per concept; texts unified in core and ~40 extensions; ghost with inverted values in 5 extensions, renamed in 6; docs/BLOCK-WORDING.md. To reverse: revert the 3 fork commits + upstream.json.
+- Verified: test app: 31 blocks in both modes, live switch, switch while on Costumes, category names and headings, category click after renaming, German unaffected, collapsed block, ghost values (Lighting 30→30, Pen+ 25→25, Files 20→20, Iris markup 25 ghost → 75 opacity); glyphs render; equality test: 1350 blocks identical in all 3 modes, page 532 of 534 (Canvas Effects border: DOM order, seen before) · Not verified: Variables Expanded monitor ghost on a real monitor, Lighting settings window by hand
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
