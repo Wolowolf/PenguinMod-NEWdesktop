@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 439 — Hitbox box filters for the touching grid and hitbox blocks (2026-12-10)
-- Asked: is the touching grid (section 190) still useful with hitboxes, can it be improved; then do points 1-3: box filters for push/distance, no pixel preparation for hitbox candidates, grid walk stopping at the first overlap.
-- Changed: section 422 (Render a2f3a4d): see SECTIONS-details. Switch `pmNoHitboxBoxes` = earlier path. To reverse: revert the fork commit + upstream.json.
-- Verified: new `hitbox-box-eq.mjs`: 1.25 M touching, 56 k distance, 58 k push answers vs the earlier path (6 projects + 1,500-step mutation test: move, hide, size, effects, hitbox off, layers, clones, private, offscreen): 0 differ. block-eq auto: 0 blocks differ (worker 1,345; page: only the known theshovelcanvaseffects flake). Bench (UNRELIABLE load, gains far above spread): 123 move-out swarm -73 %, 124 distance -41 %, 49 packed -38 %, 47 -27 %, 50 -25 %, 46/48 no real change · Not verified: real phone
+### Session 440 — Monitors updated directly (2026-12-10)
+- Asked: roadmap idea "Monitors updated directly"; check the planning notes first.
+- Changed: section 423 (VM d64e09f, GUI 1836298, Packager f1f4ac4): changed monitor values go to each monitor's own update function instead of a full MONITORS_UPDATE through Redux; packaged games' monitors too. Switch `pmNoMonitorDirect` = earlier path. To reverse: revert the 3 fork commits + upstream.json.
+- Verified: project 125 (50 monitors all changing), same build: main thread busy 45 % -> 24 %, JavaScript 27.5 % -> 8.7 %, uncapped 114 -> 633 steps/s; monitors-direct-check ALL OK (14 checks); packaged HTML game: 50 monitors match, 0 full updates while running; block-eq auto: 0 blocks differ (worker 3,880 jobs; page: only the known theshovelcanvaseffects flake) · Not verified: real phone, a visible window by eye
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)

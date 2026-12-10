@@ -31,6 +31,19 @@ Since section 263 (extension merges) projects 17, 18, 22, 67, 117 and 119 use th
 | 123 | hitbox-moveout-swarm | 2,000 bouncing clones, each "move out of" its own sprite's hitboxes after moving (section 422) |
 | 124 | hitbox-distance-sparse | 1,000 small clones on a wide lattice, each "distance to" its own sprite's nearest hitbox (section 422) |
 
+## Monitors updated directly (Session 440, section 423)
+
+`bench\monitors-direct.mjs <label> [--set pmNoMonitorDirect]`, project 125 (50 visible monitors, all changing every frame: 40 normal, 4 large, 3 slider, 3 lists of 200 items), 3 rounds each, both paths in the same build (switch), editor page reloaded every round. Busy = main-thread task time / wall time over 6 s at the project's 30 FPS (React, style, layout, paint); uncapped = engine steps per second with no frame limit.
+
+| | earlier path → direct | change |
+|---|---|---|
+| main thread busy | 45.1 % → 24.1 % | -47 % |
+| of it JavaScript | 27.5 % → 8.7 % | -68 % |
+| engine FPS (capped) | 30.3 → 30.3 | already at the project's 30 FPS |
+| uncapped steps/s | 114 → 633 | 5.5 × |
+
+Spread between rounds: busy 40-57 % before, 24-28 % after. A first try against the old build (Session 440) drew no page frames before (hidden window throttled), so only the same-build numbers count.
+
 ## Hitbox box filters (Session 439, section 422)
 
 Before/after, same options, `--runs 3`, marked UNRELIABLE (PC load 23 % before the after-runs), but every gain is far above the spread. Work ms where both at 60 FPS.
