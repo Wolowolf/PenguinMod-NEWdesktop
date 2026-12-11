@@ -13,7 +13,7 @@
   "PenguinMod-Blocks": {
     "repo": "https://github.com/Wolowolf/PenguinMod-Blocks.git",
     "branch": "desktop",
-    "commit": "6cf61ddaf5f28894fc7a01cb501764ab502f659c"
+    "commit": "c530136109b0a71e9491216d8b9c8dd4f337f20d"
   },
   "PenguinMod-Render": {
     "repo": "https://github.com/Wolowolf/PenguinMod-Render.git",
