@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 459 — Block pictures centred (2026-12-11)
-- Asked: symbols on blocks sit at or near the bottom instead of centred with the text; fix it.
-- Changed: section 442 (GUI a0e8ee1, block-wording/userscript.js): pictures in labels centred on the row centre, pictures in menus on the menu box (both were 2 units low: centred on the text's y, which dominant-baseline middle puts 2 units below centre). To reverse: revert the fork commit + upstream.json.
-- Verified: test app at zoom 2: dice, hourglass, eye, eye crossed, speaker, microphone (labels) and the dice in "go to [random position]" now measure 0.00 units from the body / menu box centre (before: 2 units low, screenshot), same as the flag and turn images; also in a taller row and after changing the menu value · Not verified: nothing else
+### Session 460 — Straight, flat symbols everywhere (2026-12-11)
+- Asked: redesign every symbol that breaks the drawing rules (examples: repeat and turn arrows on blocks, round sprite eye, editor tab icons), including extension and addon symbols and UI.
+- Changed: section 443 (GUI, Blocks, VM, Packager forks): 123 icon files redrawn as flat straight one-colour shapes by `bench\redraw-icons.mjs` (sprite eye = the show/hide block eye), turn sign, lock, zoom lens, wi-fi sign drawn as shapes, emoji gone, round corners removed from record button, meter, link sign; 11 duplicate pictures merged. To reverse: revert the four fork commits + upstream.json.
+- Verified: test app screenshots of code area (blocks at zoom 2.2), tabs, sprite tile, sound editor + effects menu, costume tab addons, extension library, asset browser lock, direction popover, packager reset icon; zoom-button lens 2 px on every side at scale 1.4; equality test More Control new = old (7 blocks) · Not verified: icon studio turn buttons, recording window, custom block maker window (shapes only seen on a contact sheet)
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
