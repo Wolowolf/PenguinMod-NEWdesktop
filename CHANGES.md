@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 450 — Joined tile shapes (2026-12-11)
-- Asked: join neighbouring solid tiles into one hitbox (e.g. an L of 3 tiles), shaped tiles only where a side lies flat against another (a half-square triangle on a square).
-- Changed: section 433 (Render 4a94a0f, VM 6c2e228): per chunk, plain squares as boxes, shaped tiles joined with neighbours sharing a whole side while the result has no inward corner (an L becomes 2 boxes); touching and "move out of" use them, rebuilt only for a changed chunk. To reverse: revert both fork commits + upstream.json.
-- Verified: test app: row of 10 = 1 box, L = 2, 3×3 = 1, square+triangle = 1 slope, triangle with hypotenuse against a square = 2; solid off/on and removed shapes rebuild; touching answers equal to per-tile in 6,000 random cases, 1.5-2.5× faster; moved-out sprites still inside 73 → 19 of 877 (worst 0.94 → 0.23); chunk rebuild 0.08-0.17 ms (floor, full), 2 ms random noise; block-eq auto: 1,348 blocks same in every mode, page 532 same (Canvas Effects canvas-size noise only) · Not verified: animated tiles with shapes, very large maps
+### Session 451 — Shorter blocks with icons or reporters (2026-12-11)
+- Asked: make blocks with taller inputs shorter: (a) picture fields at block-row height, (b) less space around a dropped-in reporter (taken as 1 unit instead of 2).
+- Changed: section 434 (GUI a70c1d4): Block shape and text addon scales picture fields to at most 20 tall at default padding and halves the space around value inputs. To reverse: revert the fork commit + upstream.json.
+- Verified: test app, block bodies at default padding: turn ↻ 20 (was 24), say (x position) 22 (was 24), move ((x position) + 2) 24 (was 28), erase all 20; screenshot looks right · Not verified: extension blocks with a coloured icon at the start (pen showed none here)
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
