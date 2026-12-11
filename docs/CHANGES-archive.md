@@ -3,6 +3,12 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 451 — Shorter blocks with icons or reporters (2026-12-11)
+- Asked: make blocks with taller inputs shorter: (a) picture fields at block-row height, (b) less space around a dropped-in reporter (taken as 1 unit instead of 2).
+- Changed: section 434 (GUI a70c1d4): Block shape and text addon scales picture fields to at most 20 tall at default padding and halves the space around value inputs. To reverse: revert the fork commit + upstream.json.
+- Verified: test app, block bodies at default padding: turn ↻ 20 (was 24), say (x position) 22 (was 24), move ((x position) + 2) 24 (was 28), erase all 20; screenshot looks right · Not verified: extension blocks with a coloured icon at the start (pen showed none here)
+- Result after build: assumed working
+
 ### Session 450 — Joined tile shapes (2026-12-11)
 - Asked: join placed solid tiles into one hitbox (an L of 3 tiles as one shape instead of 3 squares); shaped tiles only where one side lies flat against another (a half-square triangle against a square). Answer given first: a hitbox piece must have no inward corner (the touching test works on convex shapes), so an L becomes 2 boxes; two shapes join when they share one whole side and the joined shape stays convex.
 - Checked first: since section 431 nothing touches by pixels (tile maps touch by tile shapes); the remaining pixel reads are the outline hull and hitbox fitting.
