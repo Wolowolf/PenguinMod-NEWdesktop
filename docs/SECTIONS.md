@@ -423,3 +423,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 432 unused colour readers left from section 370 removed; drawables that touch nothing skipped as touching candidates (Render)
 - 433 tile maps: solid tiles joined into boxes and convex pieces per chunk for touching and "move out of" (Render, VM)
 - 434 picture fields no taller than a block row, half the space around inputs: icon blocks 20 instead of 24 tall, with a reporter 22 instead of 24 (GUI)
+- 435 alternating nested colours: number/text fields keep their colours, only block-coloured menus follow; default darker 20% (GUI)

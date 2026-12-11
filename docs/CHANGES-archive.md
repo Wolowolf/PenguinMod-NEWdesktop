@@ -3,6 +3,14 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 452 — Alternating nested colours only on the block (2026-12-11)
+- Asked: the "Alternating nested block colors" app setting darkened almost everything on the block (number fields grey, ink faded); only the block colour should change. Later: default should be darker by 20%.
+- Cause: in the zebra-striping addon's striping pass, every shadow inside a striped block was striped, and all three colour getters of a striped block return shaded colours, so the white math_number/text shadows (#FFFFFF) became grey with "darker".
+- Changed (section 435, GUI): a shadow is striped only when its own colour_ equals its parent's colour_, colourSecondary_ or colourTertiary_ (dropdown menu shadows use the parent's secondary colour). Manifest defaults: shade "darker" (was "lighter"), intensity 20 (was 10).
+- Verified in the test app (fresh settings, so defaults): operator_add > operator_multiply > operator_mathop and sensing_of > sensing_of > object menu. Striped multiply #59C059 -> #3b9e3b; its math_number shadows stay #FFFFFF, text rgb(87,94,117); mathop (third level) back to #59C059; striped sensing_of #5CB1D6 -> #3e90b4 and its menu shadow #47A8D1 -> #2c89b1. Screenshot looks right.
+- Edge cases thought through: blocks added before the addon finished loading are striped on their next render (seen: first probe right after load showed no stripes, a second one did; project loads are re-rendered by the addon's emitWorkspaceUpdate); shade "none" still gives percent 0. Not verified: the extension block from the user's screenshot.
+- Extension check: UI-only addon change, cannot reach extension block calculations. No new colours.
+
 ### Session 451 — Shorter blocks with icons or reporters (2026-12-11)
 - Asked: make blocks with taller inputs shorter: (a) picture fields at block-row height, (b) less space around a dropped-in reporter (taken as 1 unit instead of 2).
 - Changed: section 434 (GUI a70c1d4): Block shape and text addon scales picture fields to at most 20 tall at default padding and halves the space around value inputs. To reverse: revert the fork commit + upstream.json.

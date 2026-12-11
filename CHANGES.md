@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 451 — Shorter blocks with icons or reporters (2026-12-11)
-- Asked: make blocks with taller inputs shorter: (a) picture fields at block-row height, (b) less space around a dropped-in reporter (taken as 1 unit instead of 2).
-- Changed: section 434 (GUI a70c1d4): Block shape and text addon scales picture fields to at most 20 tall at default padding and halves the space around value inputs. To reverse: revert the fork commit + upstream.json.
-- Verified: test app, block bodies at default padding: turn ↻ 20 (was 24), say (x position) 22 (was 24), move ((x position) + 2) 24 (was 28), erase all 20; screenshot looks right · Not verified: extension blocks with a coloured icon at the start (pen showed none here)
+### Session 452 — Alternating nested colours only on the block (2026-12-11)
+- Asked: the "Alternating nested block colors" setting darkened number fields and faded their text; only the block colour should change. Default should be darker by 20%.
+- Changed: section 435 (GUI b689fee): zebra-striping shades a shadow only when it uses its block's colours (dropdown menus); defaults darker, 20%. To reverse: revert the fork commit + upstream.json.
+- Verified: test app, (3 × (abs of 16)) + 5 and nested "of" blocks: striped block #3b9e3b (20% darker), its number fields stay #FFFFFF with normal text, dropdown menu shadow darkened with the block; screenshot looks right · Not verified: the block from the screenshot (extension block)
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
