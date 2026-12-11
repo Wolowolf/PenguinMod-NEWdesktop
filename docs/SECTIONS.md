@@ -427,3 +427,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 436 no space above and below value inputs: blocks with an inserted reporter stay 20 tall, also with nested reporters (GUI)
 - 437 fix for 432: C mouth's bottom dent starts at the wall, no sliver cut out of the wall in empty mouths (Blocks, GUI)
 - 438 fix for 432: text of rows under a C mouth (else, otherwise) starts after the mouth's dent, in line with the blocks inside (Blocks)
+- 439 fix for 432: C mouth's top bump ends at the wall, no step cut out of its tip (Blocks, GUI)
