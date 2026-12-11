@@ -430,3 +430,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 439 fix for 432: C mouth's top bump ends at the wall, no step cut out of its tip (Blocks, GUI)
 - 440 collapsed blocks: no input slots drawn over the summary; "(reporter)" and "?" in the summary; comments come back on expand (Blocks)
 - 441 text, inputs and pictures next to a notch start as early as its shape allows (cut 4.75, saw 7, V 10.75 instead of 10/10/16) (Blocks, GUI)
+- 442 block wording pictures (dice, hourglass, eye, speaker, microphone, bin) centred on their row instead of 2 units low (GUI)
