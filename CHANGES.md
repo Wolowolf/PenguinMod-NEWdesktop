@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 449 — Colour code cleanup (2026-12-11)
-- Asked: remove the colour-reading code left after colour touching was removed (section 370).
-- Changed: section 432 (Render d1c1fc6): unused colour samplers, colour effect transform, colour conversions and nearest-pixel tests removed; touching candidates skip drawables that touch nothing (no pen-layer pixel reads). Kept: pixel reads for the outline hull (bounds, Box2D, tile maps) and hitbox fitting, stage eyedropper. To reverse: revert the fork commit + upstream.json.
-- Verified: test app: touching against the whole draw list with a pen line drawn does not read the pen layer's pixels; outline with whirl effect, tile map outline, bounds, stage colour picker (extractColor) work; block-eq auto: 1,344 blocks same; 4 differ only in the test's start broadcast or camera state; page 533 same · Not verified: nothing else
+### Session 450 — Joined tile shapes (2026-12-11)
+- Asked: join neighbouring solid tiles into one hitbox (e.g. an L of 3 tiles), shaped tiles only where a side lies flat against another (a half-square triangle on a square).
+- Changed: section 433 (Render 4a94a0f, VM 6c2e228): per chunk, plain squares as boxes, shaped tiles joined with neighbours sharing a whole side while the result has no inward corner (an L becomes 2 boxes); touching and "move out of" use them, rebuilt only for a changed chunk. To reverse: revert both fork commits + upstream.json.
+- Verified: test app: row of 10 = 1 box, L = 2, 3×3 = 1, square+triangle = 1 slope, triangle with hypotenuse against a square = 2; solid off/on and removed shapes rebuild; touching answers equal to per-tile in 6,000 random cases, 1.5-2.5× faster; moved-out sprites still inside 73 → 19 of 877 (worst 0.94 → 0.23); chunk rebuild 0.08-0.17 ms (floor, full), 2 ms random noise; block-eq auto: 1,348 blocks same in every mode, page 532 same (Canvas Effects canvas-size noise only) · Not verified: animated tiles with shapes, very large maps
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
