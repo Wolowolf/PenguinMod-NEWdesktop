@@ -3,6 +3,12 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 458 — Text as close to the notch as it can be (2026-12-11)
+- Asked: start text and inputs as early as each notch shape allows.
+- Changed: section 441 (Blocks 5c909b0, GUI a42d531): each item in a row next to a notch starts where the notch above it is no deeper than the item's top gap (1 unit clearance); text starts at 4.75 (cut), 7 (saw), 10.75 (V) instead of 10/10/16; inputs and pictures by their own height. To reverse: revert both fork commits + upstream.json.
+- Verified: test app, all three shapes: measured first item positions in 12 block kinds (stack, C, switch, case, reporter inside, picture), widths 2-6 units smaller; 3× close-ups: no text or input touches a notch, else/otherwise after the mouth dent · Not verified: nothing else
+- Result after build: assumed working
+
 ### Session 457 — Collapsed blocks fixed and clearer (2026-12-11)
 - Asked: collapsing and sometimes expanding blocks broke them graphically (screenshots: "check" block with an empty condition and a modular "0 + 0" in its first case; collapsed, a white bar covered most of the summary); test edge cases (modular blocks, symbols and words mode, collapsing a block that holds a collapsed block, anything else) and make collapsed blocks as clear and easy to understand as possible.
 - Cause: Blockly's Input.setVisible hides an input's fields and connected blocks, but not its outline path (the slot drawn by renderInputShape_: the dark shape of an empty input, or the white square behind a round reporter in a square input). Collapsed rows are drawn only from visible inputs, so these paths stayed where they were and covered the summary. The same happened inside an expanded block holding a collapsed reporter (white bar over "join …"), which is the "expanding breaks" case.

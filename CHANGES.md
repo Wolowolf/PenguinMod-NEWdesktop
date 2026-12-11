@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 457 — Collapsed blocks fixed and clearer (2026-12-11)
-- Asked: collapsing (and sometimes expanding) blocks broke their drawing (white bar over a collapsed "check" holding a modular + block); test edge cases and make collapsed blocks as clear as possible.
-- Changed: section 440 (Blocks 5a7052e): hidden inputs' slots no longer drawn on collapsed blocks; summary shows "(reporter)", "?" for empty inputs, ↻/↺ for turn; comments come back on expand and stay hidden for collapsed blocks when a sprite opens. To reverse: revert the fork commit + upstream.json.
-- Verified: test app, symbols and words mode: modular check/if/maths, nested collapsed C and reporters, sprite switch, undo/redo, drag, duplicate, Collapse/Expand Blocks menu, zoom, comments (no leftover slots, labels as expected, VM keeps 2 comments) · Not verified: nothing else
+### Session 458 — Text as close to the notch as it can be (2026-12-11)
+- Asked: start text and inputs as early as each notch shape allows.
+- Changed: section 441 (Blocks 5c909b0, GUI a42d531): each item in a row next to a notch starts where the notch above it is no deeper than the item's top gap (1 unit clearance); text starts at 4.75 (cut), 7 (saw), 10.75 (V) instead of 10/10/16; inputs and pictures by their own height. To reverse: revert both fork commits + upstream.json.
+- Verified: test app, all three shapes: measured first item positions in 12 block kinds (stack, C, switch, case, reporter inside, picture), widths 2-6 units smaller; 3× close-ups: no text or input touches a notch, else/otherwise after the mouth dent · Not verified: nothing else
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
