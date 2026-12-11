@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 461 — One line where panels meet, crisp straight edges (2026-12-11)
-- Asked: check the whole UI (addons, extensions, menus): no smoothing on straight lines, smoothing on slanted ones, one line where two lines lie (almost) on top of each other (backpack top, tabs), fix odd UI.
-- Changed: section 444 (GUI, Blocks, Paint, Packager forks): shared edges drawn by one element; all thin borders var(--pm-hairline); straight SVG shapes crisp, slanted smooth; square scrollbars; packager square with square check boxes; right-click menu no 1 px scroll; menu words capitalised. To reverse: revert the four fork commits + upstream.json.
-- Verified: pixel runs at every shared edge single at scale 1.3, 1.4, 1.75 (2 px there); line audit only intended overlaps on code/costume/sound/variables tabs, addon settings 0 pairs; AA audit clean; menus, drop-down, packager, palette lock screenshots · Not verified: block outlines stay smooth (straight sides and notches are one path), tool panel's inner icons, extension block icons
+### Session 462 — Costume editor symbols drawn straight and flat (2026-12-11)
+- Asked: finish section 443 for the costume editor: every paint editor symbol follows the drawing rules (straight, flat, one colour).
+- Changed: section 445 (Paint, GUI forks): 52 paint SVGs redrawn by `bench\redraw-icons.mjs` (paint: prefix, shared shapes), gradient maker's button. To reverse: revert both fork commits + upstream.json.
+- Verified: before/after contact sheets of all 74 paint SVGs; costume tab screenshots in vector mode (tool column, top bar, fill picker with the 4 fill styles and gradient button, More menus with layer order and flip/center/merge/mask/subtract/filter, reshape's point and cap icons, triangle and spike ratio) and bitmap mode; changed files use only #575e75/#00c3ff (themed) plus the mixed-fill colours · Not verified: line join icons and dragon tool in the app (seen on the sheet only)
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
