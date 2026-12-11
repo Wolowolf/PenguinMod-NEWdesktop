@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 455 — Else text after the dent (2026-12-11)
-- Asked: "else" and the "otherwise" menu were still covered by or cutting the notch.
-- Changed: section 438 (Blocks c530136): a row right under a C mouth starts its text after the mouth's bottom dent, in line with the text of the blocks inside. To reverse: revert the fork commit + upstream.json.
-- Verified: test app, all three notch shapes: if-else ("else") and the expandable switch ("otherwise" menu) screenshots: the text starts after the dent, nothing overlaps; block paths unchanged · Not verified: nothing else
+### Session 456 — C mouth bump tip (2026-12-11)
+- Asked: the triangles inside C blocks still had a dent in the dent (zoomed screenshot of the empty switch mouths).
+- Changed: section 439 (Blocks f7790d2, GUI df305a8): the bump at the top of a C mouth ends where its slope meets the wall instead of stepping 1 unit back to it. To reverse: revert both fork commits + upstream.json.
+- Verified: test app at 3× zoom, all three notch shapes: block paths, empty mouths of the expandable switch (clean bump and dent), if-else with a block inside (no gap around its notch) · Not verified: nothing else
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
