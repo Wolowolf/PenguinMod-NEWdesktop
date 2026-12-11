@@ -3,6 +3,12 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 449 — Notches at the left edge (2026-12-11)
+- Asked: move every block's notch and bump to the left edge, text right after it, shorter blocks; a setting to choose a right-angle triangle (right angle top left or top right) or a narrower, deeper V.
+- Changed: section 432 (Blocks 3776d5e, GUI f82e68f): Block shape and text addon setting "Block notch shape" (Cut corner default, Sawtooth, Narrow V); notches at x 0, text after them, stack blocks 20 instead of 24 tall at default padding. To reverse: revert both fork commits + upstream.json.
+- Verified: test app, all three shapes: block paths (cut corner starts at (0,8), 2 points per edge), screenshots of stacks, if-else, forever, switch/case, flyout; snapping a block under another works; collapsing works; 100 % padding draws right; a gap under the last block in a C mouth (cut corner) found and fixed · Not verified: right-to-left languages, changing the setting live in the addon settings window (tested by reload)
+- Result after build: assumed working
+
 ### Session 448 — Tile maps by tile shapes (2026-12-11)
 - Asked: tile maps by square tiles plus per-tile hitbox shapes from the tileset costume, in one tweak; remove the pixel touching loop.
 - Design: a tileset is one costume; a tile's shapes are that costume's own hitbox shapes (pmHitPolys; rounded ones as polygons) clipped to the tile's cell (Sutherland-Hodgman, slivers under 1e-6 dropped), cached per shown tile number until the tileset, its skin, size or shapes change; no shape in the cell, or an automatic tileset hitbox: the whole square. Placed tiles apply the turn bits in reverse of _tilesetPoint, then grid to stage with the map's inverse matrix; one winding. Touching the map: solid tiles; touching a tile number: every tile; push: own shapes by deepestSeparation, squares by the open-side rule as before; rays: own shapes by rayPolygons inside the cell (missed: next cell), squares as before.
