@@ -419,3 +419,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 429 Block wording pictures: microphone, speaker, eye, bin, dice, hourglass in symbols mode (GUI)
 - 430 clicks, dragging, "when this sprite clicked" by hitbox; non-costume pictures on sprites touch by box; Pen Papers touching blocks removed (Render, VM)
 - 431 tile maps touch, push and stop rays by tile shapes (tileset costume's hitbox per cell, else square); pixel touching removed (Render)
+- 432 block notches at the left edge, text after them, blocks 20 instead of 24 tall; setting: cut corner, sawtooth or narrow V (Blocks, GUI)
