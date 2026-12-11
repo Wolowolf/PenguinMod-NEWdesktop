@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 456 — C mouth bump tip (2026-12-11)
-- Asked: the triangles inside C blocks still had a dent in the dent (zoomed screenshot of the empty switch mouths).
-- Changed: section 439 (Blocks f7790d2, GUI df305a8): the bump at the top of a C mouth ends where its slope meets the wall instead of stepping 1 unit back to it. To reverse: revert both fork commits + upstream.json.
-- Verified: test app at 3× zoom, all three notch shapes: block paths, empty mouths of the expandable switch (clean bump and dent), if-else with a block inside (no gap around its notch) · Not verified: nothing else
+### Session 457 — Collapsed blocks fixed and clearer (2026-12-11)
+- Asked: collapsing (and sometimes expanding) blocks broke their drawing (white bar over a collapsed "check" holding a modular + block); test edge cases and make collapsed blocks as clear as possible.
+- Changed: section 440 (Blocks 5a7052e): hidden inputs' slots no longer drawn on collapsed blocks; summary shows "(reporter)", "?" for empty inputs, ↻/↺ for turn; comments come back on expand and stay hidden for collapsed blocks when a sprite opens. To reverse: revert the fork commit + upstream.json.
+- Verified: test app, symbols and words mode: modular check/if/maths, nested collapsed C and reporters, sprite switch, undo/redo, drag, duplicate, Collapse/Expand Blocks menu, zoom, comments (no leftover slots, labels as expected, VM keeps 2 comments) · Not verified: nothing else
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)

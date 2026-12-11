@@ -428,3 +428,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 437 fix for 432: C mouth's bottom dent starts at the wall, no sliver cut out of the wall in empty mouths (Blocks, GUI)
 - 438 fix for 432: text of rows under a C mouth (else, otherwise) starts after the mouth's dent, in line with the blocks inside (Blocks)
 - 439 fix for 432: C mouth's top bump ends at the wall, no step cut out of its tip (Blocks, GUI)
+- 440 collapsed blocks: no input slots drawn over the summary; "(reporter)" and "?" in the summary; comments come back on expand (Blocks)
