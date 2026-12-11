@@ -433,3 +433,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 442 block wording pictures (dice, hourglass, eye, speaker, microphone, bin) centred on their row instead of 2 units low (GUI)
 - 443 symbols redrawn straight, flat, one colour (tabs, tiles, menus, sound editor, blocks, addons, packager), duplicates merged (GUI, Blocks, VM, Packager)
 - 444 one line where panels meet, whole-pixel borders everywhere, crisp straight icons, square packager (GUI, Blocks, Paint, Packager)
+- 445 costume editor symbols redrawn straight, flat, one colour; gradient maker button (Paint, GUI)
