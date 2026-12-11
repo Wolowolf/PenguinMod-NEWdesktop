@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 453 — No space around inputs (2026-12-11)
-- Asked: remove the remaining space around a dropped-in reporter so those blocks stay 20 tall.
-- Changed: section 436 (GUI 402fd8f): Block shape and text addon sets INLINE_PADDING_Y to 0. To reverse: revert the fork commit + upstream.json.
-- Verified: test app, block bodies at default padding: say (x position) 20 (was 22), move ((x position) + 2) 20 (was 24), turn ↻ 20, erase all 20; screenshot: reporters touch the block's top and bottom edges · Not verified: nothing else
+### Session 454 — C mouth dent fix (2026-12-11)
+- Asked: the dent inside C blocks was broken (screenshot: empty mouths of the expandable switch block).
+- Changed: section 437 (Blocks 6cf61dd, GUI a358c03): a C mouth's bottom dent starts at the wall instead of 1 unit inside it, one unit smaller so it stays inside the bump of the block in the mouth. To reverse: revert both fork commits + upstream.json.
+- Verified: test app, all three notch shapes: paths of the expandable switch (2 empty mouths) and forever/if-else with blocks inside; screenshots and close-ups: no dark line in the wall, no gap under the blocks in mouths · Not verified: nothing else
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
