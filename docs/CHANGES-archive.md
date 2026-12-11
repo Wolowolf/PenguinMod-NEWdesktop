@@ -3,6 +3,12 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 455 — Else text after the dent (2026-12-11)
+- Asked: "else" and the "otherwise" menu were still covered by or cutting the notch.
+- Changed: section 438 (Blocks c530136): a row right under a C mouth starts its text after the mouth's bottom dent, in line with the text of the blocks inside. To reverse: revert the fork commit + upstream.json.
+- Verified: test app, all three notch shapes: if-else ("else") and the expandable switch ("otherwise" menu) screenshots: the text starts after the dent, nothing overlaps; block paths unchanged · Not verified: nothing else
+- Result after build: assumed working
+
 ### Session 454 — C mouth dent fix (2026-12-11)
 - Asked: the dent inside C blocks was broken (screenshot: empty mouths of the expandable switch block).
 - Changed: section 437 (Blocks 6cf61dd, GUI a358c03): a C mouth's bottom dent starts at the wall instead of 1 unit inside it, one unit smaller so it stays inside the bump of the block in the mouth. To reverse: revert both fork commits + upstream.json.
