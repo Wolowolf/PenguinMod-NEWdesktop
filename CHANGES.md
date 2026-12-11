@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 449 — Notches at the left edge (2026-12-11)
-- Asked: move every block's notch and bump to the left edge, text right after it, shorter blocks; a setting to choose a right-angle triangle (right angle top left or top right) or a narrower, deeper V.
-- Changed: section 432 (Blocks 3776d5e, GUI f82e68f): Block shape and text addon setting "Block notch shape" (Cut corner default, Sawtooth, Narrow V); notches at x 0, text after them, stack blocks 20 instead of 24 tall at default padding. To reverse: revert both fork commits + upstream.json.
-- Verified: test app, all three shapes: block paths (cut corner starts at (0,8), 2 points per edge), screenshots of stacks, if-else, forever, switch/case, flyout; snapping a block under another works; collapsing works; 100 % padding draws right; a gap under the last block in a C mouth (cut corner) found and fixed · Not verified: right-to-left languages, changing the setting live in the addon settings window (tested by reload)
+### Session 449 — Colour code cleanup (2026-12-11)
+- Asked: remove the colour-reading code left after colour touching was removed (section 370).
+- Changed: section 432 (Render d1c1fc6): unused colour samplers, colour effect transform, colour conversions and nearest-pixel tests removed; touching candidates skip drawables that touch nothing (no pen-layer pixel reads). Kept: pixel reads for the outline hull (bounds, Box2D, tile maps) and hitbox fitting, stage eyedropper. To reverse: revert the fork commit + upstream.json.
+- Verified: test app: touching against the whole draw list with a pen line drawn does not read the pen layer's pixels; outline with whirl effect, tile map outline, bounds, stage colour picker (extractColor) work; block-eq auto: 1,344 blocks same; 4 differ only in the test's start broadcast or camera state; page 533 same · Not verified: nothing else
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
