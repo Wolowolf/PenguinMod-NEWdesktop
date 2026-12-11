@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 458 — Text as close to the notch as it can be (2026-12-11)
-- Asked: start text and inputs as early as each notch shape allows.
-- Changed: section 441 (Blocks 5c909b0, GUI a42d531): each item in a row next to a notch starts where the notch above it is no deeper than the item's top gap (1 unit clearance); text starts at 4.75 (cut), 7 (saw), 10.75 (V) instead of 10/10/16; inputs and pictures by their own height. To reverse: revert both fork commits + upstream.json.
-- Verified: test app, all three shapes: measured first item positions in 12 block kinds (stack, C, switch, case, reporter inside, picture), widths 2-6 units smaller; 3× close-ups: no text or input touches a notch, else/otherwise after the mouth dent · Not verified: nothing else
+### Session 459 — Block pictures centred (2026-12-11)
+- Asked: symbols on blocks sit at or near the bottom instead of centred with the text; fix it.
+- Changed: section 442 (GUI a0e8ee1, block-wording/userscript.js): pictures in labels centred on the row centre, pictures in menus on the menu box (both were 2 units low: centred on the text's y, which dominant-baseline middle puts 2 units below centre). To reverse: revert the fork commit + upstream.json.
+- Verified: test app at zoom 2: dice, hourglass, eye, eye crossed, speaker, microphone (labels) and the dice in "go to [random position]" now measure 0.00 units from the body / menu box centre (before: 2 units low, screenshot), same as the flag and turn images; also in a taller row and after changing the menu value · Not verified: nothing else
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
