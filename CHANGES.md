@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 452 — Alternating nested colours only on the block (2026-12-11)
-- Asked: the "Alternating nested block colors" setting darkened number fields and faded their text; only the block colour should change. Default should be darker by 20%.
-- Changed: section 435 (GUI b689fee): zebra-striping shades a shadow only when it uses its block's colours (dropdown menus); defaults darker, 20%. To reverse: revert the fork commit + upstream.json.
-- Verified: test app, (3 × (abs of 16)) + 5 and nested "of" blocks: striped block #3b9e3b (20% darker), its number fields stay #FFFFFF with normal text, dropdown menu shadow darkened with the block; screenshot looks right · Not verified: the block from the screenshot (extension block)
+### Session 453 — No space around inputs (2026-12-11)
+- Asked: remove the remaining space around a dropped-in reporter so those blocks stay 20 tall.
+- Changed: section 436 (GUI 402fd8f): Block shape and text addon sets INLINE_PADDING_Y to 0. To reverse: revert the fork commit + upstream.json.
+- Verified: test app, block bodies at default padding: say (x position) 20 (was 22), move ((x position) + 2) 20 (was 24), turn ↻ 20, erase all 20; screenshot: reporters touch the block's top and bottom edges · Not verified: nothing else
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)

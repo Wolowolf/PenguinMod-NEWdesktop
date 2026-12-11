@@ -3,6 +3,12 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 453 — No space around inputs (2026-12-11)
+- Asked: remove the remaining space around a dropped-in reporter so those blocks stay 20 tall.
+- Changed: section 436 (GUI 402fd8f): Block shape and text addon sets INLINE_PADDING_Y to 0. To reverse: revert the fork commit + upstream.json.
+- Verified: test app, block bodies at default padding: say (x position) 20 (was 22), move ((x position) + 2) 20 (was 24), turn ↻ 20, erase all 20; screenshot: reporters touch the block's top and bottom edges · Not verified: nothing else
+- Result after build: assumed working
+
 ### Session 452 — Alternating nested colours only on the block (2026-12-11)
 - Asked: the "Alternating nested block colors" app setting darkened almost everything on the block (number fields grey, ink faded); only the block colour should change. Later: default should be darker by 20%.
 - Cause: in the zebra-striping addon's striping pass, every shadow inside a striped block was striped, and all three colour getters of a striped block return shaded colours, so the white math_number/text shadows (#FFFFFF) became grey with "darker".
