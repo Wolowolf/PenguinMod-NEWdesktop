@@ -438,3 +438,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 447 block search (middle click / Ctrl+Space) shows real blocks drawn by scratch-blocks instead of old hand-drawn shapes (GUI)
 - 448 modular blocks: −/+ do nothing in the palette; maths and join keep at least 2 inputs (Blocks)
 - 449 collapse fixes: no Expand/Contract on collapsed blocks, no leftover handle, blocks changed while collapsed; shadows take their input's shape (Blocks, GUI)
+- 450 −/+ at a round/hexagonal reporter's edge: no padding, follows the edge; right-click Expand/Contract removed (Blocks, GUI)

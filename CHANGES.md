@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 466 — Collapse fixes (2026-12-16)
-- Asked: an if/else made, compacted inside, collapsed, then "expanded" broke (summary over the block, extra "else if" rows each time); test every combination of collapse, compact and expand and fix everything.
-- Changed: section 449 (GUI d3e273a, Blocks e2b3e61): no modular Expand/Contract menu entries on collapsed blocks (that was the "expand" used: it added branches); no leftover invisible handle after expanding (it blocked the + button); blocks changed while collapsed (custom block edited) stay folded; ✗/✓ for checkboxes in summaries; shadows drawn again when connected (new text inputs were round). To reverse: revert both fork commits + upstream.json.
-- Verified: 17 scripted scenarios (nested C blocks, compact script/inside, Alt+C, delete/undo, copy-paste, sprite switch, rename, modular and custom blocks, undo/redo of everything) with a state check after every step: all clean; real clicks: collapsed menu has no Expand/Contract, handle click expands, + works right after · Not verified: real custom block editor dialog (its function was called directly)
+### Session 467 — −/+ on block edges, no Expand/Contract (2026-12-16)
+- Asked: no padding beside −/+ at the start or end of any block (the − of a round block should look rounded); remove right-click Expand/Contract.
+- Changed: section 450 (Blocks 6feb9ed, GUI efcb5ac): one-row round/hexagonal reporters lose the padding beside an edge −/+; the button outline stops where the round/pointed edge starts; outlines are hairlines; Expand/Contract menu entries and the code only they used removed. To reverse: revert both fork commits + upstream.json.
+- Verified: test app: math (round), compare and and/or (hexagonal) start flush with −; test blocks with −/+ at the right end and at both ends; outline sides 1 px at scale 1.4, zoom 0.93 and 1.5; real clicks on − (also in the curved half) and + work; drag from − moves the block; right-click menu: Duplicate, Add Comment, Collapse Block, Copy as Text, Delete Block · Not verified: no shipped block has −/+ at its right end (checked with a test block only)
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
