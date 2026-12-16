@@ -3,6 +3,12 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 465 — Modular block −/+ in the palette (2026-12-16)
+- Asked: −/+ of some modular blocks changed blocks inside the palette, and maths/join could go down to 1 input; −/+ should only work outside the palette, blocks that make no sense with one input keep at least 2.
+- Changed: section 448 (Blocks fork 20e0cd7): one palette check in the −/+ button for every modular block; maths and join minimum 2 (also when loaded). To reverse: revert the fork commit + upstream.json.
+- Verified: real clicks on −/+ of maths, compare, and/or, join in the palette change nothing (no undo step, no new block); −/+ via the button code on all 8 palette modular blocks (if, check, if-return included) change nothing; in the code area maths 3 → 2 after three −, join 2 → 2 after two −, then + → 3, and/or stays 2, a maths loaded with 1 input shows 2; if / check / if-return still add and remove · Not verified: extension modular blocks (same button and maker code)
+- Result after build: assumed working
+
 ### Session 464 — Block search shows real blocks (2026-12-16)
 - Asked: why the middle-click search shows old block shapes and one-line C-blocks; then: draw real blocks instead.
 - Cause: the addon had its own SVG renderer (BlockRenderer.js) with hard-coded Scratch 3 paths (arcs, curved notches, tertiary stroke) laid out in one row; the shape sections changed scratch-blocks only.
