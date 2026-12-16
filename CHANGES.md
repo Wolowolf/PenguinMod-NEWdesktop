@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 469 — Tighter fields, corner menu arrow, square tick and cross (2026-12-16)
-- Asked: less space left/right of the text in every kind of field; menu arrow kept but as a triangle in the bottom-right corner; square minimal tick and cross in Boolean fields, also in compacted blocks; Boolean fields as wide as empty text/number fields.
-- Changed: section 452 (Blocks 08d821a, GUI f710331). To reverse: revert both fork commits + upstream.json.
-- Verified: test app: go to (position), and (tick/cross), letter (empty) of (apple), set (color) effect, set (my variable): text 2 px from square edges, Boolean and empty fields all 24 px, arrow flush in the corner after value changes, text dropdown arrow in its corner, compacted "and" shows the square symbols, fixed-menu outline 1 px on every side at 1.4 (checked by eye; outline-sides.mjs counts the background 2 px under the box as the bottom side) · Not verified: a round or hexagonal shadow menu (none in the core blocks; drawn square by section 449's input-shape rule in my test)
+### Session 470 — Unpack the underlined block, hover on spaces, bigger label (2026-12-17)
+- Asked: Unpack and double-click unpack only the underlined block(s); spaces belong to a block for the underline; label as big as the rest of the text.
+- Changed: section 453 (GUI 37c26c2, src/lib/pm-collapse.js). To reverse: revert the fork commit + upstream.json.
+- Verified: test app: pointer on the space between "say" and "Hello!" underlines say; Unpack then unpacks only say (the block after it becomes its own compacted block); real double-click on the space after "move" inside the if unpacks only the if; label drawn at text size · Not verified: real right-click menu click (menu function called)
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
