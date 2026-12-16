@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 464 — Block search shows real blocks (2026-12-16)
-- Asked: the middle-click search drew old shapes and flattened C-blocks into one line; draw real blocks instead.
-- Changed: section 447 (GUI fork b70261c): middle-click-popup addon draws its results with scratch-blocks in a preview workspace; old renderer files removed. To reverse: revert the fork commit + upstream.json.
-- Verified: "if", "when flag", lists, pen extension results look like the code area; empty search 100 results (16 drawn in 19 ms, rest in later frames); 3 quick keystrokes 65 ms; Arrow Up to an undrawn row; nested values (say 1 + 2); Enter and a real drag place the block (VM gets it); other list chosen in a menu draws (no warnings); code area variables unchanged after searches and close · Not verified: code area workspace replaced while the popup is open, touch
+### Session 465 — Modular block −/+ in the palette (2026-12-16)
+- Asked: −/+ of some modular blocks changed blocks inside the palette, and maths/join could go down to 1 input; −/+ should only work outside the palette, blocks that make no sense with one input keep at least 2.
+- Changed: section 448 (Blocks fork 20e0cd7): one palette check in the −/+ button for every modular block; maths and join minimum 2 (also when loaded). To reverse: revert the fork commit + upstream.json.
+- Verified: real clicks on −/+ of maths, compare, and/or, join in the palette change nothing (no undo step, no new block); −/+ via the button code on all 8 palette modular blocks (if, check, if-return included) change nothing; in the code area maths 3 → 2 after three −, join 2 → 2 after two −, then + → 3, and/or stays 2, a maths loaded with 1 input shows 2; if / check / if-return still add and remove · Not verified: extension modular blocks (same button and maker code)
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
