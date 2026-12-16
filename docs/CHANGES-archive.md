@@ -3,6 +3,25 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 468 — Compacted blocks merge and keep their connections (2026-12-16)
+- Asked: (1) " ⟦" must not end a line: it stays with the C block's words and the first block after it; " ⟧" stays with the block before it. (2) Compact block and Compact Script work the same way; Compact All = compacting every script one by one; compacted code keeps its top/bottom connections so blocks can still be attached. (3) Compacted blocks that touch become one resizable black block. (4) Menu names: Collapse Block → Compact, Compact Inside → Compact In (compacts each block inside), Compact Script stays, Expand Block → Unpack, Expand Script → Unpack Script, Collapse Blocks → Compact All, Expand Blocks → Unpack All.
+- Reading taken: a merged block is unpacked as a whole by Unpack / double-click / right-edge click / Alt+C (what is seen as one block); Unpack Script unpacks every compacted block of the script, also ones nested inside; Compact In compacts each block directly in the C block's mouths (blocks inside those are in their summaries). Added because it would otherwise glitch: deleting a merged block deletes all of it (it deleted only its first part), and its "Delete N Blocks" count covers it.
+- Changed: section 451, GUI src/lib/pm-collapse.js only (details in docs/SECTIONS-details.md). Old saved `pmFold.script` values are ignored (no migration, as agreed).
+- Verified in the test app (calls through the menu functions, real mouse for drag, double-click and Ctrl+click):
+  - Compact Script on when-flag / if(move) / say / turn: head = hat, others merged (height 0, same y), summary "when ⚑ clicked: if ? then ⟦ move 10 steps ⟧ · say Hello! · turn ↻ 15 °"; connections between them hidden, last block's next open at the merged block's bottom; a block attached there sits right under it (y 99 = 40 + 64 − 5), stack height 83.
+  - Before the fix the connections were shown again by Blockly's delayed unhide after a load and by blocks merging after their parent was drawn (a real drag put the block between "if" and "say", splitting the merged block); after: real drag joins the last block, the merged block stays whole.
+  - Two single Compacts (if, say) merge; undo splits them, redo merges; Unpack on the head unpacks both; Compact All / Unpack All work on the code area menu.
+  - Cap at the end (forever): flat bottom, no tab, height 60; reporter (1 + 2) compacts alone; save + reload: 301 compacted, 300 merged, 1 drawn, no merged block with an open connection.
+  - Compact In on an if with 3 blocks: merged inside, the C mouth shrinks, the block under the if moves up; compacting then unpacking the if keeps the inner merge and its hidden connections.
+  - Delete on a 2-block merged block: both gone, stack closes up (next block y 59), undo brings it back merged. Compact Script then undo (after the event queue ran) restores the previous state.
+  - Joining a compacted block under a merged block adds it to the summary; pulling it off removes it and shows it on its own.
+  - Wrapping at widths 40/200/400/900: "if ? then ⟦ move 10 steps ⟧" | "if ? then ⟦ say Hello! ⟧" | "else ⟦ if ? then ⟦ say Hello! ⟧" | "else ⟦ ⟧ ⟧" (screenshot matches).
+  - Double-click on the merged block unpacks it all; Ctrl+click compacts the whole script, again unpacks it.
+  - Speed, 300-block script: Compact All 2.0 s → 0.3 s after drawing summaries, C blocks, code-area size and neighbour bumping once per batch (profile: bumpNeighbours_ 1.7 s per-block); Unpack All 0.85 s (text measuring of 300 blocks, as before); reload 0.5 s.
+- Not verified: clicking the right-click menu entries with the real mouse (the menu functions were called directly); Alt+C (unchanged code path).
+- Extension check: UI only (block drawing and menus), no calculations: skipped. Colours: none added. Lines: none added.
+- Result after build: assumed working
+
 ### Session 467 — −/+ on block edges, no Expand/Contract (2026-12-16)
 - Asked: no padding beside −/+ at the start or end of any block (the − of a round block should look rounded); remove right-click Expand/Contract.
 - Changed: section 450 (Blocks 6feb9ed, GUI efcb5ac): one-row round/hexagonal reporters lose the padding beside an edge −/+; the button outline stops where the round/pointed edge starts; outlines are hairlines; Expand/Contract menu entries and the code only they used removed. To reverse: revert both fork commits + upstream.json.
