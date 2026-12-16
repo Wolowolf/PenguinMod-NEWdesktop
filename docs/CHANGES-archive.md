@@ -3,6 +3,12 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 470 — Unpack the underlined block, hover on spaces, bigger label (2026-12-17)
+- Asked: Unpack and double-click unpack only the underlined block(s); spaces belong to a block for the underline; label as big as the rest of the text.
+- Changed: section 453 (GUI 37c26c2, src/lib/pm-collapse.js). To reverse: revert the fork commit + upstream.json.
+- Verified: test app: pointer on the space between "say" and "Hello!" underlines say; Unpack then unpacks only say (the block after it becomes its own compacted block); real double-click on the space after "move" inside the if unpacks only the if; label drawn at text size · Not verified: real right-click menu click (menu function called)
+- Result after build: assumed working
+
 ### Session 469 — Tighter fields, corner menu arrow, square tick and cross (2026-12-16)
 - Asked: (1) less padding left and right of the text in every kind of field (random position, and, apple), (2) the menu arrow stays but moves to the bottom-right corner as a small triangle in every block that has one, (3) square minimalist tick and cross in Boolean fields, also in the compacted (collapsed) block, (4) Boolean fields as wide as empty text and number fields. Done in one conversation: all in the same Blocks file.
 - Measured before (Block shape padding 50 %): shadow inputs had 8 px (SEP_SPACE_X) on each side whatever their shape; fixed menus 4 px box padding + 1.5 px + a 16 px arrow area; Boolean shadow 48 px wide (field 32); empty text/number 23.7 px.
