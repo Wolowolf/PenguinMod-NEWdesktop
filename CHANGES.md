@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 463 — Collapse rework: rich summaries and compacted scripts (2026-12-16)
-- Asked: do the collapse ideas except value boxes, coloured nested boxes and smart cutting, with the user's rules (one flowing summary per script, ⟦ ⟧ for C mouths, ( ) [ ] ⟨ ⟩ reporters, black panel, typed values in ink, resize by the right edge, labels, read-only).
-- Changed: section 446 (Blocks, VM, GUI forks): src/lib/pm-collapse.js, collapse patch, pmFold saved in projects. To reverse: revert the three fork commits + upstream.json.
-- Verified: compact script, Compact Inside, Collapse Block (stack, C, reporter, define), pictures, zebra colours, wrap + drag resize, click/double-click/Ctrl+click/Alt+C, label, hover underline 1 px at zoom 0.93/1.3, copy as text, undo/redo reaching the VM, save/reload, rename update, reveal, run bar height, equality test · Not verified: touch dragging, the real label dialog (stubbed prompt), a user's own double-click speed
+### Session 464 — Block search shows real blocks (2026-12-16)
+- Asked: the middle-click search drew old shapes and flattened C-blocks into one line; draw real blocks instead.
+- Changed: section 447 (GUI fork b70261c): middle-click-popup addon draws its results with scratch-blocks in a preview workspace; old renderer files removed. To reverse: revert the fork commit + upstream.json.
+- Verified: "if", "when flag", lists, pen extension results look like the code area; empty search 100 results (16 drawn in 19 ms, rest in later frames); 3 quick keystrokes 65 ms; Arrow Up to an undrawn row; nested values (say 1 + 2); Enter and a real drag place the block (VM gets it); other list chosen in a menu draws (no warnings); code area variables unchanged after searches and close · Not verified: code area workspace replaced while the popup is open, touch
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
