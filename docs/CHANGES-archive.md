@@ -3,6 +3,12 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 467 — −/+ on block edges, no Expand/Contract (2026-12-16)
+- Asked: no padding beside −/+ at the start or end of any block (the − of a round block should look rounded); remove right-click Expand/Contract.
+- Changed: section 450 (Blocks 6feb9ed, GUI efcb5ac): one-row round/hexagonal reporters lose the padding beside an edge −/+; the button outline stops where the round/pointed edge starts; outlines are hairlines; Expand/Contract menu entries and the code only they used removed. To reverse: revert both fork commits + upstream.json.
+- Verified: test app: math (round), compare and and/or (hexagonal) start flush with −; test blocks with −/+ at the right end and at both ends; outline sides 1 px at scale 1.4, zoom 0.93 and 1.5; real clicks on − (also in the curved half) and + work; drag from − moves the block; right-click menu: Duplicate, Add Comment, Collapse Block, Copy as Text, Delete Block · Not verified: no shipped block has −/+ at its right end (checked with a test block only)
+- Result after build: assumed working
+
 ### Session 466 — Collapse fixes (2026-12-16)
 - Asked: the screenshots show an if/else made, "Compact Inside", "Collapse Block", then "expand" once and twice more: the summary stayed drawn over the block and more "else if" rows appeared each time. Test it, find the cause, test as many combinations of collapse, compact, expand, nested C blocks and special blocks as possible, fix everything.
 - Cause found: a collapsed modular block's right-click menu still had the modular "Expand" / "Contract" entries next to "Expand Block". "Expand" adds a branch: on the collapsed block it turned "else" into "else if" and appended the new rows after the summary row, visible (reproduced by calling it: same picture, checker listed the visible inputs and the summary not last).
