@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 465 — Modular block −/+ in the palette (2026-12-16)
-- Asked: −/+ of some modular blocks changed blocks inside the palette, and maths/join could go down to 1 input; −/+ should only work outside the palette, blocks that make no sense with one input keep at least 2.
-- Changed: section 448 (Blocks fork 20e0cd7): one palette check in the −/+ button for every modular block; maths and join minimum 2 (also when loaded). To reverse: revert the fork commit + upstream.json.
-- Verified: real clicks on −/+ of maths, compare, and/or, join in the palette change nothing (no undo step, no new block); −/+ via the button code on all 8 palette modular blocks (if, check, if-return included) change nothing; in the code area maths 3 → 2 after three −, join 2 → 2 after two −, then + → 3, and/or stays 2, a maths loaded with 1 input shows 2; if / check / if-return still add and remove · Not verified: extension modular blocks (same button and maker code)
+### Session 466 — Collapse fixes (2026-12-16)
+- Asked: an if/else made, compacted inside, collapsed, then "expanded" broke (summary over the block, extra "else if" rows each time); test every combination of collapse, compact and expand and fix everything.
+- Changed: section 449 (GUI d3e273a, Blocks e2b3e61): no modular Expand/Contract menu entries on collapsed blocks (that was the "expand" used: it added branches); no leftover invisible handle after expanding (it blocked the + button); blocks changed while collapsed (custom block edited) stay folded; ✗/✓ for checkboxes in summaries; shadows drawn again when connected (new text inputs were round). To reverse: revert both fork commits + upstream.json.
+- Verified: 17 scripted scenarios (nested C blocks, compact script/inside, Alt+C, delete/undo, copy-paste, sprite switch, rename, modular and custom blocks, undo/redo of everything) with a state check after every step: all clean; real clicks: collapsed menu has no Expand/Contract, handle click expands, + works right after · Not verified: real custom block editor dialog (its function was called directly)
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
