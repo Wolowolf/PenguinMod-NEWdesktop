@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 462 — Costume editor symbols drawn straight and flat (2026-12-11)
-- Asked: finish section 443 for the costume editor: every paint editor symbol follows the drawing rules (straight, flat, one colour).
-- Changed: section 445 (Paint, GUI forks): 52 paint SVGs redrawn by `bench\redraw-icons.mjs` (paint: prefix, shared shapes), gradient maker's button. To reverse: revert both fork commits + upstream.json.
-- Verified: before/after contact sheets of all 74 paint SVGs; costume tab screenshots in vector mode (tool column, top bar, fill picker with the 4 fill styles and gradient button, More menus with layer order and flip/center/merge/mask/subtract/filter, reshape's point and cap icons, triangle and spike ratio) and bitmap mode; changed files use only #575e75/#00c3ff (themed) plus the mixed-fill colours · Not verified: line join icons and dragon tool in the app (seen on the sheet only)
+### Session 463 — Collapse rework: rich summaries and compacted scripts (2026-12-16)
+- Asked: do the collapse ideas except value boxes, coloured nested boxes and smart cutting, with the user's rules (one flowing summary per script, ⟦ ⟧ for C mouths, ( ) [ ] ⟨ ⟩ reporters, black panel, typed values in ink, resize by the right edge, labels, read-only).
+- Changed: section 446 (Blocks, VM, GUI forks): src/lib/pm-collapse.js, collapse patch, pmFold saved in projects. To reverse: revert the three fork commits + upstream.json.
+- Verified: compact script, Compact Inside, Collapse Block (stack, C, reporter, define), pictures, zebra colours, wrap + drag resize, click/double-click/Ctrl+click/Alt+C, label, hover underline 1 px at zoom 0.93/1.3, copy as text, undo/redo reaching the VM, save/reload, rename update, reveal, run bar height, equality test · Not verified: touch dragging, the real label dialog (stubbed prompt), a user's own double-click speed
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
