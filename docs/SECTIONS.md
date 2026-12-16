@@ -440,3 +440,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 449 collapse fixes: no Expand/Contract on collapsed blocks, no leftover handle, blocks changed while collapsed; shadows take their input's shape (Blocks, GUI)
 - 450 −/+ at a round/hexagonal reporter's edge: no padding, follows the edge; right-click Expand/Contract removed (Blocks, GUI)
 - 451 compacted blocks next to each other merge into one block that keeps its top/bottom connections; ⟦ ⟧ line rules; Compact/Unpack menu names (GUI)
+- 452 less field padding, menu arrow as a corner triangle, square tick/cross (also compacted), Boolean fields as wide as empty inputs (Blocks, GUI)

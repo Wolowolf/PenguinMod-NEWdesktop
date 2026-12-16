@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 468 — Compacted blocks merge and keep their connections (2026-12-16)
-- Asked: " ⟦" never ends a line (stays with its block and the first block inside), " ⟧" stays with the block before it; compact block and compact script work the same way, Compact All = compacting every script, compacted blocks keep their top/bottom connections; touching compacted blocks become one resizable black block; menu names Compact, Compact In, Compact Script, Unpack, Unpack Script, Compact All, Unpack All.
-- Changed: section 451 (GUI 69ab512, src/lib/pm-collapse.js). To reverse: revert the fork commit + upstream.json.
-- Verified: test app: Compact Script / Compact In / Compact All / two single Compacts all give one merged block; real drag drops a block under it (joins the last block), nothing can be dropped between its parts; cap at the end = flat bottom; delete, undo/redo, save + reload, double-click, Ctrl+click, nested C blocks; wrap lines as asked; 300-block script: Compact All 0.3 s, Unpack All 0.85 s, load 0.5 s · Not verified: real right-click menu clicks (menus called directly)
+### Session 469 — Tighter fields, corner menu arrow, square tick and cross (2026-12-16)
+- Asked: less space left/right of the text in every kind of field; menu arrow kept but as a triangle in the bottom-right corner; square minimal tick and cross in Boolean fields, also in compacted blocks; Boolean fields as wide as empty text/number fields.
+- Changed: section 452 (Blocks 08d821a, GUI f710331). To reverse: revert both fork commits + upstream.json.
+- Verified: test app: go to (position), and (tick/cross), letter (empty) of (apple), set (color) effect, set (my variable): text 2 px from square edges, Boolean and empty fields all 24 px, arrow flush in the corner after value changes, text dropdown arrow in its corner, compacted "and" shows the square symbols, fixed-menu outline 1 px on every side at 1.4 (checked by eye; outline-sides.mjs counts the background 2 px under the box as the bottom side) · Not verified: a round or hexagonal shadow menu (none in the core blocks; drawn square by section 449's input-shape rule in my test)
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
