@@ -434,3 +434,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 443 symbols redrawn straight, flat, one colour (tabs, tiles, menus, sound editor, blocks, addons, packager), duplicates merged (GUI, Blocks, VM, Packager)
 - 444 one line where panels meet, whole-pixel borders everywhere, crisp straight icons, square packager (GUI, Blocks, Paint, Packager)
 - 445 costume editor symbols redrawn straight, flat, one colour; gradient maker button (Paint, GUI)
+- 446 collapse rework: rich summaries (colours, pictures, ⟦ ⟧, wrap, resize), compacted scripts and C mouths, labels, copy as text (Blocks, VM, GUI)
