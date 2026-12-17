@@ -81,7 +81,7 @@ General rule for all of them: a block is worth writing inline only when a projec
   - g1nxIrisText (8): isTyping, getCharCount, getPlainText, getFinalText, colorMarkup, sizeMarkup, blurMarkup, waitMarkup
   - xeltallivSimple3D (7): allMeshes, meshInfo, readMeasuredText, getFont, matTransformResult, stageSizeWidth, stageSizeHeight
   - SPpartEngine (5): engineAction, emitterExist, emitterPos, defaultTexture, exportEmit
-  - SharkPoolSharktilities (5): getText, randomSingleInteger, smoothing2, typeString, shuffleArray
+  - SharkPoolSharktilities (4): randomSingleInteger, smoothing2, typeString, shuffleArray
   - pmEventsExpansion (5): isBroadcastReceived, recievedDataReporter, oldValue, focusedTarget, messageName
   - SPturboSkins (4): skinLoaded, allSkinNames, currentSkin, attSkin
   - SPadvControl (3): loopInd, threadArgs, ifElseVal

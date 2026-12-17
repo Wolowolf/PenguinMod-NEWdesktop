@@ -444,3 +444,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 453 compacted blocks: Unpack/double-click unpack only the underlined block; spaces count for hover; label as big as the text (GUI)
 - 454 Plain "Clean up Blocks" deleted, "+" has its own menu item (Blocks, GUI)
 - 455 compacted block label: bold first line inside the block, always underlined in white (GUI)
+- 456 say/think/bubble blocks, glides, Speech Bubbles, Sharktilities "saying" removed; ask question in its box (GUI, VM, Blocks, Render, Packager, sp)
