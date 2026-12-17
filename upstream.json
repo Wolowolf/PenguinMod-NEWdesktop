@@ -3,12 +3,12 @@
   "penguinmod.github.io": {
     "repo": "https://github.com/Wolowolf/penguinmod.github.io.git",
     "branch": "desktop",
-    "commit": "6047e7efa2b8270bc86c575b90dee1e2bb20b09e"
+    "commit": "4e76317377a8656e2eb819e68c335c77dde43417"
   },
   "PenguinMod-Vm": {
     "repo": "https://github.com/Wolowolf/PenguinMod-Vm.git",
     "branch": "desktop",
-    "commit": "4e8f199c9f6ae23adbe5af3eaa01844402a6f64e"
+    "commit": "434562d167c5c0af44f496b4bb1d78122a6aa946"
   },
   "PenguinMod-Blocks": {
     "repo": "https://github.com/Wolowolf/PenguinMod-Blocks.git",
@@ -28,7 +28,7 @@
   "PenguinMod-ExtensionsGallery": {
     "repo": "https://github.com/Wolowolf/PenguinMod-ExtensionsGallery.git",
     "branch": "desktop",
-    "commit": "50546a7012436a227c3a0ef87be35aaeef661107"
+    "commit": "04b22782d95efdf32da538db79335e7df7e6d7c6"
   },
   "TurboWarp-ExtensionsGallery": {
     "repo": "https://github.com/Wolowolf/TurboWarp-ExtensionsGallery.git",
