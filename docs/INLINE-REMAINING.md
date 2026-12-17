@@ -100,11 +100,10 @@ General rule for all of them: a block is worth writing inline only when a projec
   - lmsclonesplus (1): touchingMainSprite
   - videoSensing (1): videoOn
 
-## Small, but left out on purpose (Session 362) (9)
-- **Why not done:** They looked small in the survey, but their code reads more than its inputs: Resolution's edge positions (some menu options ignore one input, so inline code would drop that input's evaluation); Sound Expanded loop/attribute and Clones+ "thing of clone" (the extension's own methods `_getSoundIndex` / `getCloneFromVariable`); Clones+ "thing of main sprite" (its helper is shared with "thing of clone"); Font Manager "font detail" (menu, asset encoding); Files Expanded size (module helper `formatFileSize`); Text to Speech "is speaking" and Camera "is video on" (state kept inside the extension file); Perlin noise (a noise library with its own tables); Text "split" (a cache kept between calls).
-- **What it would need:** For each: move the helper or state into the shared definitions file and have the extension use it from there (so there is one copy), then a definition like the others in `ext-plain.js` / `ext-pure.js`. Resolution's edge positions need inline code that still works out every input (a helper taking all three). Perlin noise and split: the library or cache moved into shared code with the same state for both modes.
+## Small, but left out on purpose (Session 362) (10)
+- **Why not done:** They looked small in the survey, but their code reads more than its inputs: Sound Expanded loop/attribute and Clones+ "thing of clone" (the extension's own methods `_getSoundIndex` / `getCloneFromVariable`); Clones+ "thing of main sprite" (its helper is shared with "thing of clone"); Font Manager "font detail" (menu, asset encoding); Files Expanded size (module helper `formatFileSize`); Text to Speech "is speaking" and Camera "is video on" (state kept inside the extension file); Perlin noise (a noise library with its own tables); Text "split" (a cache kept between calls).
+- **What it would need:** For each: move the helper or state into the shared definitions file and have the extension use it from there (so there is one copy), then a definition like the others in `ext-plain.js` / `ext-pure.js`. Perlin noise and split: the library or cache moved into shared code with the same state for both modes.
 - **Blocks:**
-  - dogeiscutResolution (2): stageEdgePositionX, stageEdgePositionY
   - lmsSoundExpanded (2): soundIs (was isLooping until section 372), attributeOfSound
   - lmsclonesplus (2): getThingOfClone, getThingOfMainSprite
   - SPASfontManager (1): fontDetail
