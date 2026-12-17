@@ -14,11 +14,11 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 473 — Off-screen culling: already in place, measured (2026-12-17)
-- Asked: roadmap idea "Off-screen culling": sprites entirely outside the view are not drawn (needs "Real camera", Done in the tracker).
-- Changed: nothing in the app. Culling already exists: PenguinMod's "Disable off-screen rendering" (RenderWebGL `_drawThese` + `Drawable.inViewport`, normal drawing only, sensing untouched), on by default since section 21, tested against the camera's world box since section 427. The planning notes assumed it had to be built.
-- Verified: test app, 3000 clones of Sprite1: off-screen 0.14 ms per drawn frame with culling vs 0.58 ms without (about 4x less, small in absolute terms because batching, section 163, already made them cheap); on-screen 0.55 vs 0.60 ms (no cost); camera moved onto the clones: none culled, they show (centre pixel changes) · Not verified: packaged game (same VM option and renderer)
-- Result after build: assumed working (docs only, nothing builds)
+### Session 474 — speech bubbles and glide blocks removed (2026-12-17)
+- Asked: delete say / think (+ for secs), stop talking, bubble font / colour / shape, bubble width / height, the Speech Bubbles extension, glide to x y / glide to; check the reporter value bubble, credits screen and library descriptions.
+- Changed: section 456 (GUI, VM, Blocks, Render, Packager, SharkPool gallery) — blocks, bubble drawing, texts and translations gone; Sharktilities "what is [SPRITE] saying" also removed (read bubble text; missed by the earlier review); "ask and wait" from a sprite shows its question in the answer box; the credits screen scrolls with repeat until + change y by (delta time) instead of glides. To reverse: git revert the merge.
+- Verified: toolbox, primitives, renderer have none of them; reporter click still shows its value; sprite ask shows the question, queue and stop OK; 11-page credits ran 105 s, pages exactly one stage height apart, all clones gone; equality test 1342 + 515 identical (only known flakes); VM regression set unchanged (2 glide tests dropped) · Not verified: packaged game (same VM blocks)
+- Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
 

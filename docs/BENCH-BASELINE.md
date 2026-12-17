@@ -20,7 +20,7 @@ Since section 263 (extension merges) projects 17, 18, 22, 67, 117 and 119 use th
 | 31 | physics | Physics Objects & Joints (pooiod's Box2D; Box2D Physics (griffpatch) until section 259), 300 circle objects in the stage's walls, each attached to its clone |
 | 33 | pen | one sprite: clear, 2,000 lines and 100 stamps every frame |
 | 34 | sound | 50 hidden clones, each starting a 0.2 s sound every frame (test app muted, audio running) |
-| 35 | say-bubbles | 200 clones whose say text changes every frame |
+| 35 | (removed) | say bubbles: removed with the say blocks in section 456 |
 | 36 | broadcasts | one broadcast heard by 5,000 hidden clones and 20 nobody hears, every frame |
 | 37 | big-project | 106 MB: 200 sprites, each 10 SVG and 1 256 × 256 PNG costume (resolution 1), a 1 s sound, 40 scripts of 25 blocks; for load and memory |
 | 46 | player-vs-bullets | one Player asking "touching Bullet?" once per frame, 2,000 Bullet clones moving (`gridBullets`) |
