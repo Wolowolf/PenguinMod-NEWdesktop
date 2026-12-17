@@ -454,3 +454,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 463 Animation extension (frames, fps, loop/once/ping-pong); sheet/GIF import in costume tab; Animations, Spritesheeter, GIF frame blocks out (VM, GUI, sp, pm)
 - 464 Sprite Tree: children follow parent position/direction/size, local offsets, clones keep parent, saved; Sprite Parenting out (VM, GUI, sp)
 - 465 Boxed Physics objects built from the sprite's hitbox shapes, own costume tracing removed; impacts/touching by the hitbox test (Render, VM)
+- 466 compacted blocks tighter: inline label, space separators, tight ⟦⟧, breaks before fields, cut texts, square width, short forms, ×n repeats (GUI)
