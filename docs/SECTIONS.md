@@ -457,3 +457,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 466 compacted blocks tighter: inline label, space separators, tight ⟦⟧, breaks before fields, cut texts, square width, short forms, ×n repeats (GUI)
 - 467 Save / Ctrl+S on a project opened from Explorer writes back to that file instead of asking for a place (GUI, app)
 - 468 scripts start in a fixed order (hat priority, y, x, id); the order number shown on every hat, click it to set the priority (VM, GUI)
+- 469 keyboard knows left/right shift, alt, tab, f1-f12 ("key pressed?", Input Map); keys let go on window blur (VM, GUI, packager)
