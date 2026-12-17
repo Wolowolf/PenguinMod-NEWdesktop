@@ -451,3 +451,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 460 looks/motion dupes merged: Motion Expansion direction/distance, Looks+ layer + costume blocks out; set-of layer, costume file format (VM, Blocks, GUI)
 - 461 Resolution's window blocks moved into Runtime Options, Resolution removed; 3D Math camera, sprite 3D, Pen+ 3D blocks removed (VM, GUI)
 - 462 Input Map: actions bound to keys, mouse, gamepad, touch; Keys+ V2, core key hats, key hit, expansion/Hyper Sense key blocks removed (VM, Blocks, GUI, sp)
+- 463 Animation extension (frames, fps, loop/once/ping-pong); sheet/GIF import in costume tab; Animations, Spritesheeter, GIF frame blocks out (VM, GUI, sp, pm)

@@ -10,7 +10,6 @@ General rule for all of them: a block is worth writing inline only when a projec
 - **Blocks:**
   - cloudlink (26): returnGlobalData, returnPrivateData, returnDirectData, returnLinkData, returnStatusCode, returnUserListData, returnUsernameDataNew, returnServerVersion, returnMOTD, returnClientIP, returnUserObject, returnListenerData, returnVarData, getComState, getRoomState, getComLostConnectionState, getComFailedConnectionState, getUsernameState, returnIsNewData, returnIsNewVarData, returnIsNewListener, checkForID, getNextPacket, newPacketsExist, recentlyjoined, recentlyleft
   - midi (16): currentNote, currentVelocity, currentChannel, currentPad, currentPadVelocity, currentInstrument, isDrumInstrument, notesPressed, notesByChannel, getPitchBend, getModWheel, getJoystickX, getJoystickY, lastNNotesPressed, noteHeldTime, anyNoteHeldTime
-  - spritesheeter (16): getSpritesheetNames, doesSpritesheetExist, getSpritesheetDimensions, getTotalFrames, getCurrentFrame, getSpriteWidth, getSpriteHeight, getFrameJSON, getFrameByName, getAllFrameNames, getFrameNameAt, getCurrentFrameName, getFramesWithPrefix, getGridDimensions, getFrameGroups, getFramesInRange
   - ObscurasMIDITools (13): getTranspose, isMidiPlaying, getCurrentTime, getDuration, getCurrentMeasure, getNotesAtTime, allNotes, notesCurrentlyPlaying, getBPM, currentNoteLengthSeconds, currentNotePlaying, getDurationIfNoteIsPlaying, getActiveTrack
   - P7BoxPhys (7): impactDetectionBool, scrapingDetectionBool, getTouching, getBodyAttr, getJointAttr, getjoints, getsimspeed
   - beatSync (6): getBeatValue, getCurrentBeat, getCurrentMeasure, getBeatInMeasure, getTimeBetweenBeats, getElapsedTime
@@ -31,7 +30,6 @@ General rule for all of them: a block is worth writing inline only when a projec
   - pmSensingExpansion (2): averageLoudness, changed
   - pooiod7Dictation (2): getRecognizedSpeech, speechSoFar
   - SPASfontManager (1): fontsChanged
-  - SPanimations (1): allAnimationsX
   - SPgifManager (1): frameCnt
   - SPpenPapers (1): paperExists
   - SPrecording2 (1): isRecordingMic
@@ -57,7 +55,6 @@ General rule for all of them: a block is worth writing inline only when a projec
   - midi (3): deviceName, deviceManufacturer, deviceChannels
   - navigatorinfo (3): getPreferredReducedMotion, getPreferredContrast, isLocked
   - mobilekeyboard0419 (2): getCursorPosition, getSelectionEnd
-  - spritesheeter (2): getFrameBase64, getCurrentFrameBase64
   - videoSensing (2): videoFrame, cameraSize
   - MouseCursor (1): isLocked
   - SPrecording2 (1): averageLoudness

@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 479 — Input Map replaces keyboard duplicates (2026-12-17)
-- Asked: one input map like game engines (named actions bound to keys, gamepad, touch; pressed / just pressed / released / held time), built from Keys+ V2's keybinds; keep "key pressed?"; delete the duplicate key blocks; keep simulated presses; works on every target.
-- Changed: section 462 (VM, Blocks, GUI, SharkPool gallery): new Input Map extension; Keys+ V2, "when key pressed", "when key hit", "key hit?", Events Expansion key hats, Sensing Expansion key reporters, Hyper Sense key blocking removed; Events/Sensing Expansion palettes placed by opcode (fixes Events Expansion blocks shown twice or never). To reverse: revert the fork commits + upstream.json.
-- Verified: test app: 49 checks (keys, combos, sub-frame taps, gamepad via a stand-in, sticks, simulated click and key, finger on sprite, hats 3 presses = 3 runs each, compiled "action pressed?", map save/load, page default of bound keys, palettes, toolbox); compiler proofs and block-eq (see archive) · Not verified: a real gamepad, real touch screens, packaged games on Android/Mac/Linux
+### Session 480 — Animation system replaces Animations, Spritesheeter, GIF frame import (2026-12-17)
+- Asked: one game-engine-style animation system (named animations of costume frames, fps, loop/once/ping-pong, play/stop/frame/"when finished"); sheet cutting and GIF import in the costume editor; keep GIF export; delete what it replaces.
+- Changed: section 463 (VM, GUI, SharkPool + PenguinMod galleries): new Animation extension (21 blocks); costume tab "Import Sprite Sheet" (grid or atlas: TexturePacker/Aseprite JSON, XML); GIF uploads become costumes + animation; SharkPool Animations, Spritesheeter, GIF Manager's frame blocks removed. Bugs fixed: GIF as sprite made one sprite per frame; sprite files lost per-sprite extension data. To reverse: revert the fork commits + upstream.json.
+- Verified: test app 69 checks (blocks compiled and interpreted, hat, clones, save/load, duplicate, sprite file, GIF/sheet/atlas import), state snapshots 13, inventory + contacts tests, block-eq (only known flakes), dialog lines 1 px at scale 1.4 · Not verified: line thickness at other scales (emulated-scale screenshots blur all lines, also existing ones), packaged games on Android/Mac/Linux
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
