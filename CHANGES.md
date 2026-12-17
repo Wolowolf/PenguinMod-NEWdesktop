@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 481 — Sprite Tree replaces Sprite Parenting (2026-12-17)
-- Asked: replace SharkPool Sprite Parenting (scripts copy positions) with a real parent-child tree: children follow parent position, direction, size; local offsets; clones keep links; delete the old extension; extension check and equality test.
-- Changed: section 464 (VM, GUI, sp gallery): engine tree in src/engine/sprite-tree.js called from the target setters (world values stay in x/y, so every block sees real positions); new Sprite Tree extension (6 blocks); Sprite Parenting removed. To reverse: revert the fork commits + upstream.json.
-- Verified: test app bench/sprite-tree-check.mjs 48 ok (follow, turn, size, grandchildren, rotation styles, stretch, size 0, dragging, clones, stop, compiled + interpreted scripts, snapshot, save/load, sprite file, deleted parent); VM inventory + contacts tests; block-eq auto s464: only known differences (videoSensing camera, canvas-effects flake) · Not verified: packaged games on Android/Mac/Linux, speed benchmark (200,000 plain setXY took ~20 ms)
+### Session 482 — Boxed Physics objects from hitbox shapes (2026-12-17)
+- Asked: build Box2D bodies from the costume hitbox shapes (boxes, circles, pills, polygons, section 376) instead of tracing the costume again; remove its own tracing; impacts agree with hitbox touching; extension check and equality test.
+- Changed: section 465 (Render, VM): Drawable.pmHitShapes shared, renderer.pmHitboxBodyShapes / pmShapesTouch; Box2D "define shape as this sprite's hitbox" makes one fixture per hitbox shape (pill = 2 circles + box), hull/edge tracing removed, impacts and touching found after each step by the hitbox test. To reverse: revert the 2 fork commits + upstream.json.
+- Verified: bench/box2d-hitbox-check.mjs: shapes probed point by point (size 150, mirrored, stretched, hitbox off, other define blocks), 2400 steps of two falling objects: physics touching = hitbox touching every step; block-eq auto s465: 0 blocks differ new vs old; page test only definePoly finishing in the same frame (no longer async) + known flakes (canvas effects border, Scenes/Sound Waves chain broadcast) · Not verified: packaged games on other platforms, speed benchmark
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
