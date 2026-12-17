@@ -448,3 +448,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 457 off-screen culling switch set the right way when the renderer is attached (VM)
 - 458 Music, Printing, Tile Grids, itch.io, Network redirect, easter eggs removed; one packager scaffolding (GUI, VM, Blocks, Packager, tw, pm)
 - 459 sensing duplicates merged: clipboard reset, Recording loudness, Sensing+ finger down/x/y removed; one touch device (VM, GUI, Packager)
+- 460 looks/motion dupes merged: Motion Expansion direction/distance, Looks+ layer + costume blocks out; set-of layer, costume file format (VM, Blocks, GUI)

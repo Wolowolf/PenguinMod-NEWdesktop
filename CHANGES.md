@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 476 — Sensing duplicates merged: clipboard, touch, scroll, loudness (2026-12-17)
-- Asked: merge duplicate clipboard, touch, mouse scroll and loudness blocks after reading their code (part 1 of 4; motion/looks, Sharktilities, Resolution/3D Math run as separate tweaks).
-- Changed: section 459 (VM, GUI, Packager): removed Clipboard "reset clipboard", Recording V2 "average volume heard", Sensing+ "is finger down?" and "finger x/y"; Sensing+ finger blocks use the engine's touch device (10 fingers, lowest free slot); touchcancel lifts fingers; packaged games send touches; dead scroll code. Kept (not duplicates): clipboard hats + last pasted text, Sensing+ finger count/touching/speed/sensors, Hyper Sense scroll distance/velocity, Sensing Expansion average volume. To reverse: revert the fork commits + upstream.json.
-- Verified: test app: removed opcodes gone, kept ones present; synthetic touches through the stage: stable finger numbers, cancel, slot reuse, 11th finger ignored, Sensing+ touching/speed; packaged HTML game now gets touches; inventory 92/92, engine contacts 2/2; block-eq: new vs old 0 of 1,298 blocks differ; page test 503 of 504 identical (Canvas Effects set border: canvas size on screen, not touch-related) · Not verified: real touch hardware, iOS Safari
+### Session 477 — Motion and looks duplicates merged: direction/distance, costume info, layers (2026-12-17)
+- Asked: merge duplicate direction/distance, costume info and layer blocks after reading their code (part 2 of 4; Sharktilities and Resolution/3D Math run as separate tweaks).
+- Changed: section 460 (VM, Blocks, GUI): removed Motion Expansion "direction to x y" / "distance from x y", Looks+ "set layer # of", "layer # of", "[attribute] of [costume]"; added "layer" to "set [ ] of [sprite] to" and "file format" to "[ ] of costume"; Layer Control kept (pen, video, backdrop, 3D layers), its moves now also update the scripts' run order. To reverse: revert the fork commits + upstream.json.
+- Verified: test app, interpreter and compiler: set [layer] of Sprite3 to 1 moves it to 1 and the run order, [layer] of gives 1, file format svg, drawing mode still Vector, stage ignored; removed opcodes gone, palettes intact; Layer Control move updates the run order; inventory 92/92, engine contacts ok; block-eq: new vs old 0 of 1,293 blocks differ, page test 502 of 504 (Canvas Effects set border, as in 459) · Not verified: real projects using the removed blocks
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
