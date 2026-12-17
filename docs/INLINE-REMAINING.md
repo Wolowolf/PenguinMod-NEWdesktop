@@ -1,10 +1,10 @@
 # Remaining inline candidates (Session 362)
 
-Which extension reporters still spend most of their time in the call (own work under 40 ns, inline survey of Session 361, `docs/EXTENSION-INTEGRATION.md` "Inline survey") and were **not** written inline in section 351, why not, and what doing them would need. 373 blocks were call-heavy; section 351 wrote 24 inline (10 pure, 14 plain); **340 remain** (9 more left with Sprite Effects V2 and Video Sharing, section 370). Counts per reason (each block counted once, the first reason in this order): hidden state 168, page access 73, patched engine parts or hooks 70, renderer 6, left out on purpose 12, large 3, no source found 8.
+Which extension reporters still spend most of their time in the call (own work under 40 ns, inline survey of Session 361, `docs/EXTENSION-INTEGRATION.md` "Inline survey") and were **not** written inline in section 351, why not, and what doing them would need. 373 blocks were call-heavy; section 351 wrote 24 inline (10 pure, 14 plain); **337 remain** (9 more left with Sprite Effects V2 and Video Sharing, section 370). Counts per reason (each block counted once, the first reason in this order): hidden state 165, page access 73, patched engine parts or hooks 70, renderer 6, left out on purpose 12, large 3, no source found 8.
 
 General rule for all of them: a block is worth writing inline only when a project calls it in a tight loop; each saves about 15-40 ns per call. Every one needs its code read, a shared definition (one copy for the interpreter and the compiler), the equality test (`block-eq auto`) and, for page blocks, the page test.
 
-## Hidden state (32)
+## Hidden state (29)
 - **Why not done:** They answer from data the extension keeps for itself (connection state, loaded files, MIDI input, frame lists, physics bodies). Inline code would have to reach into the extension object (`this.<field>` or a variable inside the extension file) from the compiler: two copies of the extension's internals that drift apart when the extension changes, and the answer is only as cheap as that field lookup anyway.
 - **What it would need:** Per extension: the state moved into a small shared object (for example on the runtime, like `runtime.fontManager`) that both the extension and the inline code read; or a shared definition that takes the extension object as a parameter (a new kind for `ext-plain.js`: `$EXT`, the extension object, made once per script with `evaluateOnce`). Then each block a one-line definition. Most worth it: Cloudlink (26) and MIDI (16), only if projects read them in tight loops.
 - **Blocks:**
@@ -22,7 +22,6 @@ General rule for all of them: a block is worth writing inline only when a projec
   - videoSensing (4): frameSize, faceIsDetected, faceTilt, faceSize
   - SPgeolocation (3): isWatching, getTimeout, isHighAccuracy
   - SPsoundWaves (3): getVol, getPitch, isPlaying
-  - SPspriteParent (3): linkExists, contentsLink, whoMaster
   - googleAuth (3): isLoggedIn, getUser, getError
   - webrtc (3): getOffer, getAnswer, getIce
   - Gamepad (2): getdeadzone, getdeadzoneButton
