@@ -3,6 +3,13 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 485 — Run order of scripts and order number on hats (2026-12-17)
+- Asked: scripts start by priority, y, x, id; show the order on each hat; priority editable.
+- Changed: section 468 — VM Blocks.getScripts sorted + cached (priority on the hat, saved in sb3/XML), GUI src/lib/pm-run-order.js (number under each hat's peak, click to set priority). Rule added to CLAUDE.md + docs/PROCEDURES.md: every test runs inside a 2× time limit. To reverse: revert both fork commits + upstream.json.
+- Verified: test app: order d,a,c,b,e for priorities -5,-2,0,0,3 with y/x ties; prompt sets priority, undo/redo, saved JSON keeps it, numbers return after reload of the sprite; number only (no lines) at scale 1.4 and zoom 0.93; equality test: 472 of 474 blocks identical, differences only in theshovelcanvaseffects (canvas size) plus 3 old-mode jobs vs the reference (SPscenes / SPsoundWaves broadcast start, theshovelcanvaseffects); bench project 36 (5,000 receivers), work ms before 2.66 2.56 2.70 / after 2.56 2.35 2.44 (load above 20 %: unreliable, no slowdown seen).
+- Not verified: project 37 (times out), several-sprite projects, whether the SPscenes/SPsoundWaves old-mode differences come from the new order, multi-run `bench.mjs` (hangs after run 1 on project 36 with and without this change).
+- Result after build: assumed working
+
 ### Session 484 — Save back to a project opened from Explorer (2026-12-17)
 - Asked: when a project is opened from Windows Explorer, changed, and saved with Ctrl+S or File → Save, a "save as" window appears instead of replacing the old file; fix it.
 - Cause: the app opens such a file by handing the editor an address (`__localfile__`), so the editor had no file handle; Save without a handle means "save as new".

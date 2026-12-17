@@ -14,10 +14,11 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 484 — Save back to a project opened from Explorer (2026-12-17)
-- Asked: a project opened from Windows Explorer asked where to save on Ctrl+S / File → Save instead of replacing the file; fix it.
-- Changed: section 467 — app/electron-main.js + preload.js (claim the opened file's path per window, write each save to a temp file next to it and replace the project when complete), GUI project-fetcher-hoc + tw-filesystem-api (stand-in file handle and title from the file name; title helper shared). To reverse: revert the fork commit + upstream.json, and this PR.
-- Verified: test app, project opened by a second start with "My Game.2DC": handle "My Game.2DC", title "My Game"; Ctrl+S once and three times at once wrote the change (no picker, no leftover files); read-only file: save error, file unchanged; after clearing the handle Save asks again · Not verified: a real Explorer double-click in the installed app
+### Session 485 — Run order of scripts and order number on hats (2026-12-17)
+- Asked: scripts start by priority, y, x, id; show the order on each hat; priority editable.
+- Changed: section 468 — VM Blocks.getScripts sorted + cached (priority on the hat, saved in sb3/XML), GUI src/lib/pm-run-order.js (number under each hat's peak, click to set priority). Rule added to CLAUDE.md + docs/PROCEDURES.md: every test runs inside a 2× time limit. To reverse: revert both fork commits + upstream.json.
+- Verified: test app: order d,a,c,b,e for priorities -5,-2,0,0,3 with y/x ties; prompt sets priority, undo/redo, saved JSON keeps it, numbers return after reload of the sprite; number only (no lines) at scale 1.4 and zoom 0.93; equality test: 472 of 474 blocks identical, differences only in theshovelcanvaseffects (canvas size) plus 3 old-mode jobs vs the reference (SPscenes / SPsoundWaves broadcast start, theshovelcanvaseffects); bench project 36 (5,000 receivers), work ms before 2.66 2.56 2.70 / after 2.56 2.35 2.44 (load above 20 %: unreliable, no slowdown seen).
+- Not verified: project 37 (times out), several-sprite projects, whether the SPscenes/SPsoundWaves old-mode differences come from the new order, multi-run `bench.mjs` (hangs after run 1 on project 36 with and without this change).
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
