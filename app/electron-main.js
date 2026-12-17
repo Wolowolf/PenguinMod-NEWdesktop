@@ -426,8 +426,86 @@ function storeLocalFile(filePath) {
   const buf = fs.readFileSync(filePath);
   const id = `localfile-${Date.now()}-${localFileCount++}`;
   pendingLocalFiles.set(id, buf);
+  localFilePaths.set(id, filePath);
   return `https://studio.penguinmod.com/__localfile__/${id}`;
 }
+
+// ---- saving back to a project opened from Explorer ------------------------------------
+// A project opened by double-click comes in by address, so the editor has no file to save to and
+// Save asked for a place. The window that loaded it claims its path once ("pm-opened-file"), and its
+// Save then writes there: the bytes go to a "<file>.<n>.saving" file next to it, which replaces the
+// project only once it is complete (a failed or cancelled save leaves the old file as it was). Each save
+// has its own number <n>, so two saves at once (Ctrl+S twice, two windows on one file) never mix their
+// bytes: the one that finishes last wins. Only the claiming window can write, and only to that one path.
+const localFilePaths = new Map(); // address id -> path, until a window claims it
+const openedFiles = new Map(); // webContents id -> path of the project it opened
+const openedFileSaves = new Map(); // save number -> { sender, handle, temp, target } of a save being written
+let openedFileSaveCount = 0;
+const openedFileReplacing = new Map(); // path -> the replace running on it (replaces of one file run one after another)
+
+// Puts a finished save in place of the project. Windows refuses a rename while the file is busy (another
+// save replacing it, a virus scanner or the search indexer reading it): tried again for about a second.
+// A read-only file stays refused (EPERM every time) and gives the editor's "could not save" alert.
+function replaceOpenedFile(temp, target) {
+  const run = (openedFileReplacing.get(target) || Promise.resolve()).catch(() => { }).then(async () => {
+    for (let attempt = 0; ; attempt++) {
+      try {
+        return await fs.promises.rename(temp, target);
+      } catch (err) {
+        if (attempt >= 10 || !["EPERM", "EBUSY", "EACCES"].includes(err.code)) throw err;
+        await new Promise(resolve => setTimeout(resolve, 100));
+      }
+    }
+  });
+  openedFileReplacing.set(target, run);
+  run.catch(() => { }).then(() => { if (openedFileReplacing.get(target) === run) openedFileReplacing.delete(target); });
+  return run;
+}
+
+function openedFileSave(event, saveId) {
+  const save = openedFileSaves.get(saveId);
+  if (!save || save.sender !== event.sender.id) throw new Error("No such save in progress");
+  return save;
+}
+
+async function endOpenedFileSave(saveId, keep) {
+  const save = openedFileSaves.get(saveId);
+  if (!save) return;
+  openedFileSaves.delete(saveId);
+  await save.handle.close().catch(() => { });
+  try {
+    if (keep) return await replaceOpenedFile(save.temp, save.target);
+  } catch (err) {
+    await fs.promises.rm(save.temp, { force: true }).catch(() => { });
+    throw err; // the editor shows its "could not save" alert; the old file stays as it was
+  }
+  await fs.promises.rm(save.temp, { force: true }).catch(() => { });
+}
+
+ipcMain.handle("pm-opened-file", (event, url) => {
+  const id = String(url).split("/__localfile__/")[1];
+  const filePath = id && localFilePaths.get(id);
+  if (!filePath) return null;
+  localFilePaths.delete(id);
+  openedFiles.set(event.sender.id, filePath);
+  return path.basename(filePath);
+});
+ipcMain.handle("pm-opened-file-begin", async (event) => {
+  const target = openedFiles.get(event.sender.id);
+  if (!target) throw new Error("No opened project file");
+  const saveId = ++openedFileSaveCount;
+  const temp = `${target}.${saveId}.saving`;
+  const handle = await fs.promises.open(temp, "w");
+  openedFileSaves.set(saveId, { sender: event.sender.id, handle, temp, target });
+  return saveId;
+});
+ipcMain.handle("pm-opened-file-write", async (event, saveId, data) => {
+  await openedFileSave(event, saveId).handle.write(Buffer.from(data.buffer, data.byteOffset, data.byteLength));
+});
+ipcMain.handle("pm-opened-file-end", (event, saveId, keep) => {
+  openedFileSave(event, saveId);
+  return endOpenedFileSave(saveId, !!keep);
+});
 
 // ---- game login (Google Sign-in extension) ----------------------------------------
 // Opens a Google login page in the user's own browser and waits on this PC
@@ -1075,8 +1153,11 @@ function createWindow(fileToOpen) {
     if (isPackagerPage(url)) child.webContents.setBackgroundThrottling(false);
   });
 
+  const contentsId = win.webContents.id;
   win.on("closed", () => {
     editorWindows.delete(win);
+    openedFiles.delete(contentsId);
+    for (const [saveId, save] of openedFileSaves) if (save.sender === contentsId) endOpenedFileSave(saveId, false);
     if (mainWindow === win) mainWindow = editorWindows.values().next().value || null;
   });
   win.webContents.on('before-input-event', (event, input) => { // allow devtools with ctrl shift i, something breaks that here

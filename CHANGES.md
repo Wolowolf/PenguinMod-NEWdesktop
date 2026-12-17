@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 483 — Tighter compacted blocks (2026-12-17)
-- Asked: make compacted blocks more compact (all ideas except hiding variable brackets and empty markers); short forms only where clear; list every block that could be shortened in 3 categories.
-- Changed: section 466 (GUI pm-collapse.js, block-wording dictionary): inline label, space between blocks, tight ⟦⟧, no hat ":", breaks before fields/menus, texts cut at 20 characters, 18-unit lines, about-square width capped at half the code area, Block wording symbols always, 1s/90°, 10×⟦…⟧, no "then", "×n" for repeated identical blocks; docs/COMPACT-SHORT-FORMS.md lists 1838 blocks' candidates. To reverse: revert the fork commit + upstream.json.
-- Verified: test app summaries of test scripts (rows, tooltips, ×n after a value change, undo/redo, too-narrow/wide widths, long label, words-mode "seconds", expandable if), ×n underline 1 px at scale 1.4, zoom 0.675/0.93/1.37 · Not verified: other languages, Copy as Text clipboard
+### Session 484 — Save back to a project opened from Explorer (2026-12-17)
+- Asked: a project opened from Windows Explorer asked where to save on Ctrl+S / File → Save instead of replacing the file; fix it.
+- Changed: section 467 — app/electron-main.js + preload.js (claim the opened file's path per window, write each save to a temp file next to it and replace the project when complete), GUI project-fetcher-hoc + tw-filesystem-api (stand-in file handle and title from the file name; title helper shared). To reverse: revert the fork commit + upstream.json, and this PR.
+- Verified: test app, project opened by a second start with "My Game.2DC": handle "My Game.2DC", title "My Game"; Ctrl+S once and three times at once wrote the change (no picker, no leftover files); read-only file: save error, file unchanged; after clearing the handle Save asks again · Not verified: a real Explorer double-click in the installed app
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
