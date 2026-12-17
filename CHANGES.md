@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 474 — speech bubbles and glide blocks removed (2026-12-17)
-- Asked: delete say / think (+ for secs), stop talking, bubble font / colour / shape, bubble width / height, the Speech Bubbles extension, glide to x y / glide to; check the reporter value bubble, credits screen and library descriptions.
-- Changed: section 456 (GUI, VM, Blocks, Render, Packager, SharkPool gallery) — blocks, bubble drawing, texts and translations gone; Sharktilities "what is [SPRITE] saying" also removed (read bubble text; missed by the earlier review); "ask and wait" from a sprite shows its question in the answer box; the credits screen scrolls with repeat until + change y by (delta time) instead of glides. To reverse: git revert the merge.
-- Verified: toolbox, primitives, renderer have none of them; reporter click still shows its value; sprite ask shows the question, queue and stop OK; 11-page credits ran 105 s, pages exactly one stage height apart, all clones gone; equality test 1342 + 515 identical (only known flakes); VM regression set unchanged (2 glide tests dropped) · Not verified: packaged game (same VM blocks)
+### Session 474 — Culling switch set the right way on attach (2026-12-17)
+- Asked: fix the bug found in Session 473 (inverted culling switch when the renderer is attached).
+- Changed: section 457 (VM 0310dcb, src/engine/runtime.js): `renderOffscreen = !disableOffscreenRendering`. To reverse: revert the fork commit + upstream.json.
+- Verified: test app: a fresh runtime with culling on now gives the renderer renderOffscreen false; the settings switch still flips it both ways (true, false); block-eq auto: new vs old 0 differ, vs s456 only videoSensing videoOn (0 vs -1, flips between earlier runs too), page test only theshovelcanvaseffects setBorder (differs between modes in the same run) · Not verified: the old value in a run (read from the code)
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
