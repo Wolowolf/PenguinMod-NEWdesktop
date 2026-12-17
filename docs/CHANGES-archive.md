@@ -3,6 +3,12 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 471 — Plain Clean up Blocks deleted (2026-12-17)
+- Asked: delete the plain Clean up Blocks.
+- Changed: section 454 (Blocks, GUI). The plain one was never visible (Developer tools is built in, always on); "+" now adds its own item. To reverse: revert both fork commits + upstream.json.
+- Verified: test app: "+" third in the menu, enabled with 2 scripts, click arranges two columns; no cleanUp / CLEAN_UP left in the bundles · Not verified: custom-made extensions calling workspace.cleanUp (none in the bundled galleries)
+- Result after build: assumed working
+
 ### Session 470 — Unpack the underlined block, hover on spaces, bigger label (2026-12-17)
 - Asked: Unpack and double-click unpack only the underlined block(s); spaces belong to a block for the underline; label as big as the rest of the text.
 - Changed: section 453 (GUI 37c26c2, src/lib/pm-collapse.js). To reverse: revert the fork commit + upstream.json.

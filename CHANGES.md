@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 470 — Unpack the underlined block, hover on spaces, bigger label (2026-12-17)
-- Asked: Unpack and double-click unpack only the underlined block(s); spaces belong to a block for the underline; label as big as the rest of the text.
-- Changed: section 453 (GUI 37c26c2, src/lib/pm-collapse.js). To reverse: revert the fork commit + upstream.json.
-- Verified: test app: pointer on the space between "say" and "Hello!" underlines say; Unpack then unpacks only say (the block after it becomes its own compacted block); real double-click on the space after "move" inside the if unpacks only the if; label drawn at text size · Not verified: real right-click menu click (menu function called)
+### Session 471 — Plain Clean up Blocks deleted (2026-12-17)
+- Asked: delete the plain Clean up Blocks.
+- Changed: section 454 (Blocks, GUI). The plain one was never visible (Developer tools is built in, always on); "+" now adds its own item. To reverse: revert both fork commits + upstream.json.
+- Verified: test app: "+" third in the menu, enabled with 2 scripts, click arranges two columns; no cleanUp / CLEAN_UP left in the bundles · Not verified: custom-made extensions calling workspace.cleanUp (none in the bundled galleries)
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
