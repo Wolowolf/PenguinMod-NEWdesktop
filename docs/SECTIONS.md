@@ -443,3 +443,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 452 less field padding, menu arrow as a corner triangle, square tick/cross (also compacted), Boolean fields as wide as empty inputs (Blocks, GUI)
 - 453 compacted blocks: Unpack/double-click unpack only the underlined block; spaces count for hover; label as big as the text (GUI)
 - 454 Plain "Clean up Blocks" deleted, "+" has its own menu item (Blocks, GUI)
+- 455 compacted block label: bold first line inside the block, always underlined in white (GUI)
