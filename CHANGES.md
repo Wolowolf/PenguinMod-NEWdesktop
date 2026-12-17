@@ -14,11 +14,11 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 472 — Compacted block label inside, bold, underlined (2026-12-17)
-- Asked: move the label inside the compacted block, always underlined in white and bold.
-- Changed: section 455 (GUI 14e735b, src/lib/pm-collapse.js). To reverse: revert the fork commit + upstream.json.
-- Verified: test app: label "Start of the game" drawn as a bold white underlined first line inside the merged block (screenshot), summary below it, hover still finds the right block (say) one line lower · Not verified: pixel count of the underline at scale 1.4 (same hairline style as the hover underline)
-- Result after build: assumed working
+### Session 473 — Off-screen culling: already in place, measured (2026-12-17)
+- Asked: roadmap idea "Off-screen culling": sprites entirely outside the view are not drawn (needs "Real camera", Done in the tracker).
+- Changed: nothing in the app. Culling already exists: PenguinMod's "Disable off-screen rendering" (RenderWebGL `_drawThese` + `Drawable.inViewport`, normal drawing only, sensing untouched), on by default since section 21, tested against the camera's world box since section 427. The planning notes assumed it had to be built.
+- Verified: test app, 3000 clones of Sprite1: off-screen 0.14 ms per drawn frame with culling vs 0.58 ms without (about 4x less, small in absolute terms because batching, section 163, already made them cheap); on-screen 0.55 vs 0.60 ms (no cost); camera moved onto the clones: none culled, they show (centre pixel changes) · Not verified: packaged game (same VM option and renderer)
+- Result after build: assumed working (docs only, nothing builds)
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
 
