@@ -4,7 +4,7 @@ Which extension reporters still spend most of their time in the call (own work u
 
 General rule for all of them: a block is worth writing inline only when a project calls it in a tight loop; each saves about 15-40 ns per call. Every one needs its code read, a shared definition (one copy for the interpreter and the compiler), the equality test (`block-eq auto`) and, for page blocks, the page test.
 
-## Hidden state (33)
+## Hidden state (32)
 - **Why not done:** They answer from data the extension keeps for itself (connection state, loaded files, MIDI input, frame lists, physics bodies). Inline code would have to reach into the extension object (`this.<field>` or a variable inside the extension file) from the compiler: two copies of the extension's internals that drift apart when the extension changes, and the answer is only as cheap as that field lookup anyway.
 - **What it would need:** Per extension: the state moved into a small shared object (for example on the runtime, like `runtime.fontManager`) that both the extension and the inline code read; or a shared definition that takes the extension object as a parameter (a new kind for `ext-plain.js`: `$EXT`, the extension object, made once per script with `evaluateOnce`). Then each block a one-line definition. Most worth it: Cloudlink (26) and MIDI (16), only if projects read them in tight loops.
 - **Blocks:**
@@ -15,7 +15,6 @@ General rule for all of them: a block is worth writing inline only when a projec
   - P7BoxPhys (7): impactDetectionBool, scrapingDetectionBool, getTouching, getBodyAttr, getJointAttr, getjoints, getsimspeed
   - beatSync (6): getBeatValue, getCurrentBeat, getCurrentMeasure, getBeatInMeasure, getTimeBetweenBeats, getElapsedTime
   - cst1229zip (6): isOpen, isError, currentArchive, getDir, currentDir, getComment
-  - enderKeysPlusV2 (6): keybindListTriggers, keybindKeysInTrigger, listAllKeybinds, listTags, importError, isSettingEnabled
   - g1nxLighting (6): isSpriteExcluded, spriteTouchingLightSensitivity, getLightCameraFollow, getLightProp, lightExists, settingGet
   - gsaWebsocket (5): messageData, hasErrored, isClosed, closeCode, closeMessage
   - SPpopups (4): userInput, isDropOpen, popupWaiting, lastButtonPress
@@ -42,14 +41,13 @@ General rule for all of them: a block is worth writing inline only when a projec
   - shovelColorPicker (1): getPos
   - theshovelcanvaseffects (1): geteffect
 
-## Page access (23)
+## Page access (22)
 - **Why not done:** They read the browser or the desktop (window, sensors, touch, clipboard, Steam, storage, video elements). Their answers change outside the engine, they may not exist on Android or in a packaged game, and the test app replaces them with stand-ins, so an inline copy could not be checked against the real thing.
 - **What it would need:** A shared page-access layer the engine owns (one entry per device value, like the shared clock and random of section 154) that the extensions and inline code both read, plus a way to test it on each target (Windows, Linux, Mac, Android packager). A large, separate project; the gain per call is small next to the page work most of these do.
 - **Blocks:**
   - gaimeriDeviceMotionExtension (11): deviceAccelerationOnAxis, deviceAccelerationMagnitude, deviceAccelerationGravityCurrent, deviceRotationOnAxis, deviceMotionInterval, deviceDirectionOnAxis, deviceDirectionAbs, deviceTiltDirection, deviceMotionIsShakenContinuous, deviceMotionIsShakenSingle, getCalibratedOrientation
   - obviousalexsensing (9): supportsTouches, getMaxTouches, getFingersTouching, isFingerDown, touchingFinger, touchingSpecificFinger, getTouchingFingerID, fingerPosition, getFingerSpeed
   - cubesterWindowControls (7): windowX, windowY, windowW, windowH, isFocused, windowTitle, isFullscreen
-  - enderKeysPlusV2 (5): timeMouseDown, whileKeybindTriggered, causeKeybindTriggered, timeKeybindTriggered, listActiveKeybinds
   - steamworks (4): hasSteamworks, getUserInfo, getAchievement, getInstalled
   - webrtc (4): allPeerChannels, isPeerConnected, getData, isChannelOpen
   - xeltallivSimple3D (4): textureFromList, textureFromSize, textureFromLMSVideo, renderTargetInfo
