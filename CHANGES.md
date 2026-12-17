@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 478 — Resolution into Runtime Options, 3D Math camera and sprite 3D removed (2026-12-17)
-- Asked: move Resolution's useful blocks into Runtime Options and delete Resolution; delete 3D Math's camera and sprite 3D blocks, keep its vector and quaternion maths (part 4 of 4; verdicts from the code).
-- Changed: section 461 (VM, GUI, PenguinMod gallery): Runtime Options gains "window size" in "when [ ] changed", "suggested stage [width/height]", "device pixel ratio"; Resolution removed (its edge/anchor position blocks were sums of their own inputs); 3D Math loses camera, fov, sprite 3D, "projected from camera", "behind camera?", Pen+ 3D triangles (fov fixed at 300). To reverse: revert the fork commits + upstream.json.
-- Verified: test app, compiler and interpreter: suggested 495 x 360 for a 1100 x 800 window, 360 x 720 portrait, 360 x 360 for a 0 x 0 window, pixel ratio 1.4, window resize hat ran twice for 2 resizes, projected [10,20,100] from origin = [30,60], magnitude/quaternion rotate unchanged; Resolution refused as unknown; 3D Math 51 blocks, none of the removed; block-eq: new vs old 0 of 1,263 blocks differ, page test 502 of 503 (Canvas Effects canvas, as in 459/460); 8 bench projects rebuilt without the removed blocks · Not verified: a real window resize on Android/Mac/Linux
+### Session 479 — Input Map replaces keyboard duplicates (2026-12-17)
+- Asked: one input map like game engines (named actions bound to keys, gamepad, touch; pressed / just pressed / released / held time), built from Keys+ V2's keybinds; keep "key pressed?"; delete the duplicate key blocks; keep simulated presses; works on every target.
+- Changed: section 462 (VM, Blocks, GUI, SharkPool gallery): new Input Map extension; Keys+ V2, "when key pressed", "when key hit", "key hit?", Events Expansion key hats, Sensing Expansion key reporters, Hyper Sense key blocking removed; Events/Sensing Expansion palettes placed by opcode (fixes Events Expansion blocks shown twice or never). To reverse: revert the fork commits + upstream.json.
+- Verified: test app: 49 checks (keys, combos, sub-frame taps, gamepad via a stand-in, sticks, simulated click and key, finger on sprite, hats 3 presses = 3 runs each, compiled "action pressed?", map save/load, page default of bound keys, palettes, toolbox); compiler proofs and block-eq (see archive) · Not verified: a real gamepad, real touch screens, packaged games on Android/Mac/Linux
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
