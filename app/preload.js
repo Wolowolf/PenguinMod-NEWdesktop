@@ -27,6 +27,12 @@ contextBridge.exposeInMainWorld("PMDesktop", {
   // For the "Stage on second screen" addon: how many screens are connected, now and on every change.
   displayCount: () => ipcRenderer.invoke("pm-display-count"),
   onDisplayCount: callback => { ipcRenderer.on("pm-display-count", (_event, count) => callback(count)); },
+  // Saving back to a project opened from Explorer (see "pm-opened-file" in electron-main.js):
+  // openedFile(project address) gives its file name once, or null; a save: id = begin(), write(id, bytes)…, end(id, keep).
+  openedFile: url => ipcRenderer.invoke("pm-opened-file", String(url)),
+  openedFileBegin: () => ipcRenderer.invoke("pm-opened-file-begin"),
+  openedFileWrite: (id, data) => ipcRenderer.invoke("pm-opened-file-write", id, data),
+  openedFileEnd: (id, keep) => ipcRenderer.invoke("pm-opened-file-end", id, !!keep),
 });
 
 // For the Google Sign-in extension: log in through the user's own browser
