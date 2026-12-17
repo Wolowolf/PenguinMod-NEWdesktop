@@ -3,6 +3,12 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 472 — Compacted block label inside, bold, underlined (2026-12-17)
+- Asked: move the label inside the compacted block, always underlined in white and bold.
+- Changed: section 455 (GUI 14e735b, src/lib/pm-collapse.js). To reverse: revert the fork commit + upstream.json.
+- Verified: test app: label "Start of the game" drawn as a bold white underlined first line inside the merged block (screenshot), summary below it, hover still finds the right block (say) one line lower · Not verified: pixel count of the underline at scale 1.4 (same hairline style as the hover underline)
+- Result after build: assumed working
+
 ### Session 471 — Plain Clean up Blocks deleted (2026-12-17)
 - Asked: delete the plain Clean up Blocks.
 - Changed: section 454 (Blocks, GUI). The plain one was never visible (Developer tools is built in, always on); "+" now adds its own item. To reverse: revert both fork commits + upstream.json.
