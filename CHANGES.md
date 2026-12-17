@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 480 — Animation system replaces Animations, Spritesheeter, GIF frame import (2026-12-17)
-- Asked: one game-engine-style animation system (named animations of costume frames, fps, loop/once/ping-pong, play/stop/frame/"when finished"); sheet cutting and GIF import in the costume editor; keep GIF export; delete what it replaces.
-- Changed: section 463 (VM, GUI, SharkPool + PenguinMod galleries): new Animation extension (21 blocks); costume tab "Import Sprite Sheet" (grid or atlas: TexturePacker/Aseprite JSON, XML); GIF uploads become costumes + animation; SharkPool Animations, Spritesheeter, GIF Manager's frame blocks removed. Bugs fixed: GIF as sprite made one sprite per frame; sprite files lost per-sprite extension data. To reverse: revert the fork commits + upstream.json.
-- Verified: test app 69 checks (blocks compiled and interpreted, hat, clones, save/load, duplicate, sprite file, GIF/sheet/atlas import), state snapshots 13, inventory + contacts tests, block-eq (only known flakes), dialog lines 1 px at scale 1.4 · Not verified: line thickness at other scales (emulated-scale screenshots blur all lines, also existing ones), packaged games on Android/Mac/Linux
+### Session 481 — Sprite Tree replaces Sprite Parenting (2026-12-17)
+- Asked: replace SharkPool Sprite Parenting (scripts copy positions) with a real parent-child tree: children follow parent position, direction, size; local offsets; clones keep links; delete the old extension; extension check and equality test.
+- Changed: section 464 (VM, GUI, sp gallery): engine tree in src/engine/sprite-tree.js called from the target setters (world values stay in x/y, so every block sees real positions); new Sprite Tree extension (6 blocks); Sprite Parenting removed. To reverse: revert the fork commits + upstream.json.
+- Verified: test app bench/sprite-tree-check.mjs 48 ok (follow, turn, size, grandchildren, rotation styles, stretch, size 0, dragging, clones, stop, compiled + interpreted scripts, snapshot, save/load, sprite file, deleted parent); VM inventory + contacts tests; block-eq auto s464: only known differences (videoSensing camera, canvas-effects flake) · Not verified: packaged games on Android/Mac/Linux, speed benchmark (200,000 plain setXY took ~20 ms)
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
