@@ -8,7 +8,7 @@
   "PenguinMod-Vm": {
     "repo": "https://github.com/Wolowolf/PenguinMod-Vm.git",
     "branch": "desktop",
-    "commit": "45227fd9c7c5c5fac2de0db607eeb4eeb5caaa71"
+    "commit": "66a18e694de1bbcf86ffcf975b9a140aa4b560cd"
   },
   "PenguinMod-Blocks": {
     "repo": "https://github.com/Wolowolf/PenguinMod-Blocks.git",
@@ -38,7 +38,7 @@
   "SharkPools-Extensions": {
     "repo": "https://github.com/Wolowolf/SharkPools-Extensions.git",
     "branch": "desktop",
-    "commit": "5a0a748113540bdd39823ee65aa47975fefdfece"
+    "commit": "60bfcb3e69cac21c2b1bf52b258c3e1070668096"
   },
   "PenguinMod-Packager": {
     "repo": "https://github.com/Wolowolf/PenguinMod-Packager.git",
