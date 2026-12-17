@@ -4,7 +4,7 @@ Which extension reporters still spend most of their time in the call (own work u
 
 General rule for all of them: a block is worth writing inline only when a project calls it in a tight loop; each saves about 15-40 ns per call. Every one needs its code read, a shared definition (one copy for the interpreter and the compiler), the equality test (`block-eq auto`) and, for page blocks, the page test.
 
-## Hidden state (36)
+## Hidden state (33)
 - **Why not done:** They answer from data the extension keeps for itself (connection state, loaded files, MIDI input, frame lists, physics bodies). Inline code would have to reach into the extension object (`this.<field>` or a variable inside the extension file) from the compiler: two copies of the extension's internals that drift apart when the extension changes, and the answer is only as cheap as that field lookup anyway.
 - **What it would need:** Per extension: the state moved into a small shared object (for example on the runtime, like `runtime.fontManager`) that both the extension and the inline code read; or a shared definition that takes the extension object as a parameter (a new kind for `ext-plain.js`: `$EXT`, the extension object, made once per script with `evaluateOnce`). Then each block a one-line definition. Most worth it: Cloudlink (26) and MIDI (16), only if projects read them in tight loops.
 - **Blocks:**
@@ -13,7 +13,6 @@ General rule for all of them: a block is worth writing inline only when a projec
   - spritesheeter (16): getSpritesheetNames, doesSpritesheetExist, getSpritesheetDimensions, getTotalFrames, getCurrentFrame, getSpriteWidth, getSpriteHeight, getFrameJSON, getFrameByName, getAllFrameNames, getFrameNameAt, getCurrentFrameName, getFramesWithPrefix, getGridDimensions, getFrameGroups, getFramesInRange
   - ObscurasMIDITools (13): getTranspose, isMidiPlaying, getCurrentTime, getDuration, getCurrentMeasure, getNotesAtTime, allNotes, notesCurrentlyPlaying, getBPM, currentNoteLengthSeconds, currentNotePlaying, getDurationIfNoteIsPlaying, getActiveTrack
   - P7BoxPhys (7): impactDetectionBool, scrapingDetectionBool, getTouching, getBodyAttr, getJointAttr, getjoints, getsimspeed
-  - itch (7): returnGameDataJson, gameBool, rewardsLenght, rewardsBool, subProductsLength, subProductsBool, saleBool
   - beatSync (6): getBeatValue, getCurrentBeat, getCurrentMeasure, getBeatInMeasure, getTimeBetweenBeats, getElapsedTime
   - cst1229zip (6): isOpen, isError, currentArchive, getDir, currentDir, getComment
   - enderKeysPlusV2 (6): keybindListTriggers, keybindKeysInTrigger, listAllKeybinds, listTags, importError, isSettingEnabled
@@ -29,7 +28,6 @@ General rule for all of them: a block is worth writing inline only when a projec
   - googleAuth (3): isLoggedIn, getUser, getError
   - webrtc (3): getOffer, getAnswer, getIce
   - Gamepad (2): getdeadzone, getdeadzoneButton
-  - SPgrids (2): gridExists, gridData
   - mobilekeyboard0419 (2): typedTextSinceKeyboardOpened, isKeyboardOpen
   - pmSensingExpansion (2): averageLoudness, changed
   - pooiod7Dictation (2): getRecognizedSpeech, speechSoFar
@@ -41,7 +39,6 @@ General rule for all of them: a block is worth writing inline only when a projec
   - embintranslation (1): get_selected_language
   - jgTailgating (1): getSpriteFollowPos
   - pmOperatorsExpansion (1): applyReplacers
-  - sharkpoolPrinting (1): elementCount
   - shovelColorPicker (1): getPos
   - theshovelcanvaseffects (1): geteffect
 
@@ -124,12 +121,11 @@ General rule for all of them: a block is worth writing inline only when a projec
   - pmOperatorsExpansion (2): isCase, toCase (from Text, section 371)
   - nonameawagraph (1): graph
 
-## No source found by the survey (4)
-- **Why not done:** Their method is made in a way the survey's source reader does not follow (Proto's label and placeholder reporters are made at load; Camera and Music are built-in blocks of the VM; Controls Expansion's broadcast argument).
-- **What it would need:** Read each by hand. Proto's 4 are empty reporters (no work at all): they could become a constant, if the compiler knew that; Camera "y position" and Music "tempo" are built-in blocks that could get core inline code like the Motion blocks (section 292).
+## No source found by the survey (3)
+- **Why not done:** Their method is made in a way the survey's source reader does not follow (Proto's label and placeholder reporters are made at load; Camera is a built-in block of the VM; Controls Expansion's broadcast argument).
+- **What it would need:** Read each by hand. Proto's 4 are empty reporters (no work at all): they could become a constant, if the compiler knew that; Camera "y position" is a built-in block that could get core inline code like the Motion blocks (section 292).
 - **Blocks:**
   - jwProto (4): labelReporter, labelBoolean, placeholderReporter, placeholderBoolean
   - pmCamera (1): yPosition (section 427 rewrote the camera; its 6 reporters are untested for inline)
-  - music (1): getTempo
   - pmControlsExpansion (1): asNewBroadcastArgBlock
 
