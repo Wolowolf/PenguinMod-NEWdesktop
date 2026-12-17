@@ -386,10 +386,10 @@ Columns 1–6 are the steps (✓ done · ○ to do · — not needed), 7 the "Pl
 | Bitwise (`bitwise`) | TurboWarp | `Bitwise` | 10 (10) | ✓ | ✓ | ✓ | ✓ | — | — | P — · R — · W — · T — | self-contained |
 | Video (`Lily/Video`) | TurboWarp | `lmsVideo` | 16 (0) | ✓ | ✓ | ✓ | — | — | — | P ren,spr,sprs,own · R st,io3 · W el5 ✓159 · T any2 | frame loop, drawing, sound, headers |
 | Clipping & Blending (`Xeltalliv/clippingblending`) | TurboWarp | `xeltallivclipblend` | 5 (0) | ✓ | ✓ | ✓ | — | ✓ | — | P ev,ren,spr · R — · W — · T any1 | most exposed, drawing, clones |
-| Clipboard (`clipboard`) | TurboWarp | `clipboard` | 4 (0) | ✓ | ✓ | ✓ | — | — | — | P — · R io2 · W nav5,el1 ✓159 · T any1 | self-contained |
+| Clipboard (`clipboard`) | TurboWarp | `clipboard` | 3 (0) | ✓ | ✓ | ✓ | — | — | — | P — · R io2 · W nav5,el1 ✓159 · T any1 | self-contained |
 | Pen Plus V7 (`obviousAlexC/penPlus`) | TurboWarp | `penP` | 84 (6) | ✓ | ✓ | ✓ | ✓ | ✓ | — | P ren,spr,own · R st,es,io2 ✓154 · W facts2,cnv1,img2,el49 ✓159 · T any20 | most exposed, frame loop, drawing, stage size, hidden state |
 | Simple 3D (`Xeltalliv/simple3D`) | TurboWarp | `xeltallivSimple3D` | 93 (1) | ✓ | ✓ | ✓ | ✓ | ✓ | — | P ren,scr,var,own · R st,io8 · W facts5,cnv6,img4,el5 ✓159 · T any3 | most exposed, drawing, sensing, data, hidden state |
-| Sensing Plus (`obviousAlexC/SensingPlus`) | TurboWarp | `obviousalexsensing` | 11 (0) | ✓ | ✓ | ✓ | — | ✓ | — | P — · R io13 · W facts1,nav7,cnv1,el2,med4 ✓159 · T any5 | drawing, stage size, sensing |
+| Sensing Plus (`obviousAlexC/SensingPlus`) | TurboWarp | `obviousalexsensing` | 9 (0) | ✓ | ✓ | ✓ | — | ✓ | — | P — · R io13 · W facts1,nav7,cnv1,el2,med4 ✓159 · T any5 | drawing, sensing |
 | Clones Plus (`Lily/ClonesPlus`) | TurboWarp | `lmsclonesplus` | 19 (0) | ✓ | ✓ | ✓ | — | — | ✓ | P sprs,thr,var · R — · W — · T any4 | sensing, threads, data, clones |
 | Looks Plus (`Lily/LooksPlus`) | TurboWarp | `lmsLooksPlus` | 9 (1) | ✓ | ✓ | ✓ | ✓ | — | — | P ren,spr,sprs · R — · W ✓159 · T any2 | drawing |
 | Mobile Keyboard (`veggiecan/mobilekeyboard`) | TurboWarp | `mobilekeyboard0419` | 12 (0) | ✓ | ✓ | ✓ | — | — | — | P own · R st,io3 · W el2 · T — | input |
@@ -412,7 +412,7 @@ Columns 1–6 are the steps (✓ done · ○ to do · — not needed), 7 the "Pl
 | Keys-Plus-V2 (`KeysPlusV2`) | SharkPool | `enderKeysPlusV2` | 37 (0) | ✓ | ✓ | ✓ | — | — | ✓ | P own,in · R st,io25 ✓154,156 · W cnv2,el1,win1 ✓159 · T any7 | frame loop, stage size, input |
 | Popup-Phoenix (`Popup-Phoenix`) | SharkPool | `SPpopups` | 45 (0) | ✓ | ✓ | ✓ | — | — | — | P own · R st,io1 ✓154 · W el22 · T any3 | input, page |
 | Particle-Engine (`Particle-Engine`) | SharkPool | `SPpartEngine` | 23 (1) | ✓ | ✓ | ✓ | ✓ | ✓ | — | P ren,sprs,own-spr · R st ✓154,156 · W cnv1,img1,el3 · T any3 | most exposed, overridden, frame loop, drawing, stage size, sensing, editor, hidden state |
-| Recording (`Recording-V2`) | SharkPool | `SPrecording2` | 8 (0) | ✓ | ✓ | ✓ | — | — | — | P ren,sprs,thr · R io2 ✓156 · W med4 · T any1 | sound |
+| Recording (`Recording-V2`) | SharkPool | `SPrecording2` | 7 (0) | ✓ | ✓ | ✓ | — | — | — | P ren,sprs,thr · R io2 ✓156 · W med4 · T any1 | sound |
 | Sprite-Parenting (`Sprite-Parenting`) | SharkPool | `SPspriteParent` | 13 (0) | ✓ | ✓ | ✓ | — | — | — | P sprs,own · R st · W — · T — | clones |
 | Files-Expanded (`Files-Expanded`) | SharkPool | `filesExpanded` | 25 (1) | ✓ | ✓ | ✓ | ✓ | — | — | P own · R st,io3 ✓154 · W el13 · T any6 | drawing |
 | Temporary-Variables (`Temporary-Variables`) | SharkPool | `SPtempVars` | 10 (0) | ✓ | ✓ | ✓ | — | ✓ | — | P scr,spr,own · R st · W — · T any1 | compiler |

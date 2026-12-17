@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 475 — Music, Printing, Tile Grids, itch.io, redirect and easter eggs removed (2026-12-17)
-- Asked: delete Music, Printing, Tile Grids, itch.io, Network's redirect block and the your_mom / other easter-egg blocks completely.
-- Changed: section 458 (GUI, VM, Blocks, Packager, TurboWarp and PenguinMod galleries): extensions, tiles, gallery files, texts, translations, inventories; Scratch.redirect API and its permission window; stage tempo; April fools texts; the packager builds one scaffolding (the full/min split existed only for Music's sounds). To reverse: revert the fork commits + upstream.json.
-- Verified: test app: the 4 IDs are no longer built in (87 left), Network has no redirect block, a saved stage has no tempo, the library shows none of the four; a packaged HTML game (22 gallery extensions, 57 blocks) gives the same answers as the editor; type fuzz 3/3 ok, regress only the Music test project newly fails (expected), block-eq: modes equal except known flaky ones · Not verified: the gallery tiles in the test app (no galleries there)
+### Session 476 — Sensing duplicates merged: clipboard, touch, scroll, loudness (2026-12-17)
+- Asked: merge duplicate clipboard, touch, mouse scroll and loudness blocks after reading their code (part 1 of 4; motion/looks, Sharktilities, Resolution/3D Math run as separate tweaks).
+- Changed: section 459 (VM, GUI, Packager): removed Clipboard "reset clipboard", Recording V2 "average volume heard", Sensing+ "is finger down?" and "finger x/y"; Sensing+ finger blocks use the engine's touch device (10 fingers, lowest free slot); touchcancel lifts fingers; packaged games send touches; dead scroll code. Kept (not duplicates): clipboard hats + last pasted text, Sensing+ finger count/touching/speed/sensors, Hyper Sense scroll distance/velocity, Sensing Expansion average volume. To reverse: revert the fork commits + upstream.json.
+- Verified: test app: removed opcodes gone, kept ones present; synthetic touches through the stage: stable finger numbers, cancel, slot reuse, 11th finger ignored, Sensing+ touching/speed; packaged HTML game now gets touches; inventory 92/92, engine contacts 2/2; block-eq: new vs old 0 of 1,298 blocks differ; page test 503 of 504 identical (Canvas Effects set border: canvas size on screen, not touch-related) · Not verified: real touch hardware, iOS Safari
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
