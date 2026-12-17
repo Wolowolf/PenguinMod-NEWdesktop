@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 486 — More keys: left/right shift, alt, tab, F1-F12 (2026-12-17)
-- Asked: engine keyboard reports the keys Keys+ V2 covered; Input Map can bind them.
-- Changed: section 469 — VM keyboard.js (new key names, shift side from event code, releaseAll), Input Map (press key via shared Keyboard.eventOf; bound tab/F-keys keep their default while the editor's project is stopped), GUI + packager forward the event code and let go of keys on window blur, "key pressed?" menu takes the engine's key names. cdp.mjs got a `key` command. To reverse: revert the three fork commits + upstream.json.
-- Verified: test app via CDP key events: left/right shift separate, shift stays down while one is held, alt, tab, f5, f12, control + f1 in "key pressed?" (getKeyIsDown) and Input Map actions; stopped: tab still moves focus; running: tab and f5 prevented; window blur lets go of alt; shift up with shiftKey false clears both; press key "right shift" works; menu lists the new keys; equality test: 1221 of 1222 + 473 of 474 page blocks identical, differences are known noise (SPscenes deleteAll, canvas effects size, video sensing old ref) · Not verified: a real keyboard, packaged game (3-line forwarding change).
+### Session 487 — Duplicate merge part 4: Sharktilities vs Events/Operators Expansion (2026-12-17)
+- Asked: merge Sharktilities "when [] is changed" + "old value" into Events Expansion's, "type string" (|| / ??) into Operators Expansion's "or else".
+- Changed: section 470 — Sharktilities' 4 blocks deleted (VM + gallery file + inventories); Operators Expansion "or else" is now "[a] [|| / ??] [b]" (menu; modular symbols | and ?; "??" = null/undefined/"null"/"undefined"). To reverse: revert the VM and gallery commits + upstream.json.
+- Verified: test app: single block interpreted and compiled for all || / ?? cases, modular chains (mixed symbols, 0, 1, 4 inputs) interpreted and compiled, block renders with menu, Sharktilities loads without the blocks; equality test: 1217 + 472 blocks identical in every mode, differences only known noise (shovel canvas effects) and Sharktilities test inputs shifted by the removed blocks · Not verified: words-mode display of the new menu; Events Expansion old value on a project saved with Sharktilities' blocks (not taken into account).
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
