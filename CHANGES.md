@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 474 — Culling switch set the right way on attach (2026-12-17)
-- Asked: fix the bug found in Session 473 (inverted culling switch when the renderer is attached).
-- Changed: section 457 (VM 0310dcb, src/engine/runtime.js): `renderOffscreen = !disableOffscreenRendering`. To reverse: revert the fork commit + upstream.json.
-- Verified: test app: a fresh runtime with culling on now gives the renderer renderOffscreen false; the settings switch still flips it both ways (true, false); block-eq auto: new vs old 0 differ, vs s456 only videoSensing videoOn (0 vs -1, flips between earlier runs too), page test only theshovelcanvaseffects setBorder (differs between modes in the same run) · Not verified: the old value in a run (read from the code)
+### Session 475 — Music, Printing, Tile Grids, itch.io, redirect and easter eggs removed (2026-12-17)
+- Asked: delete Music, Printing, Tile Grids, itch.io, Network's redirect block and the your_mom / other easter-egg blocks completely.
+- Changed: section 458 (GUI, VM, Blocks, Packager, TurboWarp and PenguinMod galleries): extensions, tiles, gallery files, texts, translations, inventories; Scratch.redirect API and its permission window; stage tempo; April fools texts; the packager builds one scaffolding (the full/min split existed only for Music's sounds). To reverse: revert the fork commits + upstream.json.
+- Verified: test app: the 4 IDs are no longer built in (87 left), Network has no redirect block, a saved stage has no tempo, the library shows none of the four; a packaged HTML game (22 gallery extensions, 57 blocks) gives the same answers as the editor; type fuzz 3/3 ok, regress only the Music test project newly fails (expected), block-eq: modes equal except known flaky ones · Not verified: the gallery tiles in the test app (no galleries there)
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
