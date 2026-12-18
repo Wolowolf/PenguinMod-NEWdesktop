@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 488 — Compacted blocks keep the width dragged to (2026-12-18)
-- Asked: why a compacted block sometimes refuses the width dragged with its handle (snaps back to 2 lines).
-- Changed: section 471 (pm-collapse.js) — the saved width is rounded up instead of to the nearest whole number; a line accepts 0.01 over its limit. To reverse: revert the GUI commit + upstream.json.
-- Verified: test app: 40 compacted stacks dragged wide by real pointer events on the handle: 40/40 keep one line after release; the same widths rounded the old way break 20 of 40 · Not verified: by hand with a mouse.
+### Session 489 — Run order with "Snap scripts to grid" (2026-12-18)
+- Asked: with the grid addon, two hats side by side got order 1 or 2 at random after dropping one in the same place.
+- Changed: section 472 — snapping put scripts a fraction off the grid row (only the shift was rounded), so height decided before left/right. Snapping now lands exactly on the grid. Scripts saved off-row fix themselves when dragged once. To reverse: revert both fork commits + upstream.json.
+- Verified: test app: repeated drops and snaps give the same height for both scripts and the left one is 1; equality test: no difference caused by this (the few that differ are camera, clock and canvas timing, or section 470) · Not verified: with the addon switched on from its settings menu (grid set directly instead).
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
