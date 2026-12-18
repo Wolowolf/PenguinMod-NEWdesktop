@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 487 — Duplicate merge part 4: Sharktilities vs Events/Operators Expansion (2026-12-17)
-- Asked: merge Sharktilities "when [] is changed" + "old value" into Events Expansion's, "type string" (|| / ??) into Operators Expansion's "or else".
-- Changed: section 470 — Sharktilities' 4 blocks deleted (VM + gallery file + inventories); Operators Expansion "or else" is now "[a] [|| / ??] [b]" (menu; modular symbols | and ?; "??" = null/undefined/"null"/"undefined"). To reverse: revert the VM and gallery commits + upstream.json.
-- Verified: test app: single block interpreted and compiled for all || / ?? cases, modular chains (mixed symbols, 0, 1, 4 inputs) interpreted and compiled, block renders with menu, Sharktilities loads without the blocks; equality test: 1217 + 472 blocks identical in every mode, differences only known noise (shovel canvas effects) and Sharktilities test inputs shifted by the removed blocks · Not verified: words-mode display of the new menu; Events Expansion old value on a project saved with Sharktilities' blocks (not taken into account).
+### Session 488 — Compacted blocks keep the width dragged to (2026-12-18)
+- Asked: why a compacted block sometimes refuses the width dragged with its handle (snaps back to 2 lines).
+- Changed: section 471 (pm-collapse.js) — the saved width is rounded up instead of to the nearest whole number; a line accepts 0.01 over its limit. To reverse: revert the GUI commit + upstream.json.
+- Verified: test app: 40 compacted stacks dragged wide by real pointer events on the handle: 40/40 keep one line after release; the same widths rounded the old way break 20 of 40 · Not verified: by hand with a mouse.
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
