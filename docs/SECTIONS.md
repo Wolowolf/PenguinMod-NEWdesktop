@@ -460,3 +460,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 469 keyboard knows left/right shift, alt, tab, f1-f12 ("key pressed?", Input Map); keys let go on window blur (VM, GUI, packager)
 - 470 Sharktilities "when changed"/"old value"/"||" "??" removed; Operators Expansion "or else" got a "||" / "??" menu (VM, SharkPool gallery)
 - 471 compacted blocks keep the width dragged to (no snap back to more lines on release) (GUI)
+- 472 Snap scripts to grid: scripts on the same grid row now have exactly the same height, so left comes before right (GUI, VM)
