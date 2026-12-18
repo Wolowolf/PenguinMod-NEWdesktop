@@ -3,6 +3,12 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 488 — Compacted blocks keep the width dragged to (2026-12-18)
+- Asked: why a compacted block sometimes refuses the width dragged with its handle (snaps back to 2 lines).
+- Changed: section 471 (pm-collapse.js) — the saved width is rounded up instead of to the nearest whole number; a line accepts 0.01 over its limit. To reverse: revert the GUI commit + upstream.json.
+- Verified: test app: 40 compacted stacks dragged wide by real pointer events on the handle: 40/40 keep one line after release; the same widths rounded the old way break 20 of 40 · Not verified: by hand with a mouse.
+- Result after build: assumed working
+
 ### Session 487 — Duplicate merge part 4: Sharktilities vs Events/Operators Expansion (2026-12-17)
 - Asked: merge Sharktilities "when [] is changed" + "old value" into Events Expansion's, "type string" (|| / ??) into Operators Expansion's "or else".
 - Changed: section 470 — Sharktilities' 4 blocks deleted (VM + gallery file + inventories); Operators Expansion "or else" is now "[a] [|| / ??] [b]" (menu; modular symbols | and ?; "??" = null/undefined/"null"/"undefined"). To reverse: revert the VM and gallery commits + upstream.json.
