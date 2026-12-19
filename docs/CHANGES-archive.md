@@ -3,6 +3,12 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 490 — Block texts without what the shape already says (2026-12-19)
+- Asked: drop "?", "is", "get" and similar from every block, galleries included, no hidden search text.
+- Changed: section 473 (text only; rule in BLOCK-WORDING.md). Kept "is" where the rest would read as a value or name; menu items untouched. To reverse: revert the fork commits + upstream.json.
+- Verified: test app: 85 built-in extensions (1732 blocks) load, show block draws as eye without "?"; equality test: compiled = old for all 1218 blocks; the few differences are camera and canvas timing · Not verified: gallery extensions loaded from the offline galleries, other languages
+- Result after build: assumed working
+
 ### Session 489 — Run order with "Snap scripts to grid" (2026-12-18)
 - Asked: with the grid addon, two hats side by side got order 1 or 2 at random after dropping one in the same place.
 - Changed: section 472 — snapping put scripts a fraction off the grid row (only the shift was rounded), so height decided before left/right. Snapping now lands exactly on the grid. Scripts saved off-row fix themselves when dragged once. To reverse: revert both fork commits + upstream.json.

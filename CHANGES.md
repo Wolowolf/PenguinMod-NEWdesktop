@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 489 — Run order with "Snap scripts to grid" (2026-12-18)
-- Asked: with the grid addon, two hats side by side got order 1 or 2 at random after dropping one in the same place.
-- Changed: section 472 — snapping put scripts a fraction off the grid row (only the shift was rounded), so height decided before left/right. Snapping now lands exactly on the grid. Scripts saved off-row fix themselves when dragged once. To reverse: revert both fork commits + upstream.json.
-- Verified: test app: repeated drops and snaps give the same height for both scripts and the left one is 1; equality test: no difference caused by this (the few that differ are camera, clock and canvas timing, or section 470) · Not verified: with the addon switched on from its settings menu (grid set directly instead).
+### Session 490 — Block texts without what the shape already says (2026-12-19)
+- Asked: drop "?", "is", "get" and similar from every block, galleries included, no hidden search text.
+- Changed: section 473 (text only; rule in BLOCK-WORDING.md). Kept "is" where the rest would read as a value or name; menu items untouched. To reverse: revert the fork commits + upstream.json.
+- Verified: test app: 85 built-in extensions (1732 blocks) load, show block draws as eye without "?"; equality test: compiled = old for all 1218 blocks; the few differences are camera and canvas timing · Not verified: gallery extensions loaded from the offline galleries, other languages
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
