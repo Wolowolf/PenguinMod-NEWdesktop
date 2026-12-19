@@ -3,6 +3,15 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 493 — Free zoom far out (2026-12-19)
+- Asked: is section 475 compatible with every "Customizable code area zoom" setting; then: fix the minimum zoom, which stopped at about 18 % (level 1 at display scale 1.4).
+- Changed: section 476 (see details). To reverse: revert the fork commit and `upstream.json`.
+- Verified (test app, hidden, scale 1.4): minimum 1/10/30/100 %, maximum 100/300/500 %, start 50/68/100/500 %, speed 50/100/200 %: limits reached (1 %, 10 %; otherwise the nearest level), no errors; buttons 17.9, 14.9, 12.4 ... 1 % and back up to 17.9, 35.7, 53.6; small steps add up across the border; scale 0 gives the minimum; far out crispEdges, from level 2 smoothed. Seams (`join-seams.mjs`, 12 zooms from 2 to 100 %, dragging from 50 %): 0 gap px for cut 75/133 %; cut, V, sawtooth 50 %: 0 except 4 px per view at 2 %, where a block row is 0.56 px high and the script 5 px wide (not distinguishable from the dent next to a narrow block). Display scale 1, cut 50 %: 0. Control with smoothing forced on: seams in 12 of 12 views.
+- The checker first reported false gaps: dents of 1-3 px next to short narrow blocks count as gaps far out, and Chrome draws the code area from a whole screen pixel while getScreenCTM keeps the fraction (0.39 px here).
+- Extensions: only the zoom value changed, nothing extensions calculate with.
+- Not verified: seams below 4 %.
+- Result after build: assumed working
+
 ### Session 492 — Smooth slants without seams (2026-12-19)
 - Asked: smooth slanted notches and still no seam and no overlap (section 474 drew stack blocks without smoothing): whole-pixel version, only to be merged with 0 gaps.
 - Idea: smoothing changes nothing at an edge on a whole pixel, so only slants can let the background through; there the block above reaches under the next block, which covers it.
