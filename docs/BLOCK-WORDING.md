@@ -30,7 +30,7 @@ Every block, built-in or extension, new or imported, follows these rules so that
 | or else / if empty | `\|\|` / `??` menu items | or else / if empty | \|\| / ?? |
 | volume heard (section 429) | `volume heard` (label; menu item with value `LOUDNESS`) | volume heard | microphone picture |
 | sound / volume | `sound`, `sounds`, `volume` (labels) | as written | speaker picture |
-| show / hide | `show` / `hide` at the start of looks show/hide (also of another sprite) and show/hide variable/list; `shown?` anywhere | as written | eye / crossed eye picture (`shown?` → eye ?) |
+| show / hide | `show` / `hide` at the start of looks show/hide (also of another sprite) and show/hide variable/list; `shown` anywhere | as written | eye / crossed eye picture |
 | delete | `delete` (labels) | delete | bin picture |
 | random | `pick random` / `random` (labels); menu items starting with `random` whose value is `_random_` | as written | dice picture |
 | wait | `wait` (labels, also `and wait`) | wait | hourglass picture |
@@ -38,6 +38,11 @@ Every block, built-in or extension, new or imported, follows these rules so that
 Pictures (section 429): `ICONS` in `dictionary.js`, 16 x 16 grid, plain filled straight-edged paths (holes by even-odd), no lines, curves, gradients or emoji. On a block a picture is a nested `<svg>` with the class of the text it replaces, so it takes that text's ink in every theme; in an opened menu it is drawn in the item's text colour (`currentColor`). The block keeps the word as its text (search, collapsed blocks, words mode). A concept gets a picture with `icon: {name, label, option, value}` (see the comment at the top of `dictionary.js`). A new picture must stay single-tone, square-cornered and clear on its own: propose it before adding it.
 
 To add a third "custom" mode later: `choiceFor(concept)` in `userscript.js` is the single place that decides word or symbol per concept; a custom mode only has to return a per-concept choice (or a user text/picture) there.
+
+## Nothing the shape already says (section 473)
+- **Booleans (hexagon):** no "?" at the end. No leading "is" / "does" / "can" when the rest still reads as a condition (`typing`, `[NUM] even`, `[list] empty`, `[variable] exists`, `[COLOR] matches [COLOR2]`, `[TYPE] named [NAME] exists`). Keep it where the rest would read as a value or a name (`is clone`, `[X] is number`, `is float [A]`, `is safe number [A]`, `is [NUM] a prime number`, `can use dictation`).
+- **Reporters:** no leading "get" / "get the" (`position [INDEX] behind [NAME]`). "current", "all", "last", "generate", "value of" and "convert" stay: they carry meaning.
+- Commands and hats keep their verb / "when". Menu items are not covered.
 
 ## Fixed conventions (same in both modes)
 - **Arithmetic:** multiply is `×`, divide is `÷` (menu values stay `*` and `/`); power is `^` (Big Decimal has only `^`, no `**`); modulo is the word `mod`. `+ - < > = ≠ ≤ ≥ π ≈ ≉ ± % << >>` stay symbols.
@@ -47,7 +52,7 @@ To add a third "custom" mode later: `choiceFor(concept)` in `userscript.js` is t
 - **Time:** `seconds`, never `secs`. Waiting variants end in `and wait` (not `until done`).
 - **Stopping:** `stop …` (not `cancel …`); `stop looping`.
 - **Creating / deleting:** `create … named` without `new` or `make`; `delete …` (not `remove`, except for "remove … from" a list or a parent).
-- **Visibility:** `shown?` (not `visible?`).
+- **Visibility:** `shown` (not `visible`).
 - **Sound level:** `volume` is the level a sprite plays at; what the microphone hears is `volume heard` (not `loudness`).
 - **Opacity:** always `ghost`, with ghost behaviour: 0 = fully shown, 100 = invisible, reporters return ghost. Never `opacity` or `transparency` in a block text or menu. (Not ghost: colour channels such as alpha in a colour, blend modes, the looks effect `opaque`.)
 - **Kept separate on purpose:** rotation and direction are different things; `distance` stays a word.
