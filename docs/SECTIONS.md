@@ -465,3 +465,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 474 blocks meet exactly edge to edge: no overlap, no seam; stack blocks drawn without edge smoothing (Blocks, GUI)
 - 475 smooth slanted notches without seams: block edges on whole screen pixels, zoom in fixed steps, no shadow under dragged blocks (Blocks, GUI)
 - 476 zooming out below the smallest whole-pixel step goes freely down to the minimum zoom setting (GUI)
+- 477 shorter block texts without losing precision; three useless MIDI blocks deleted; gallery translations found again (GUI, VM, Blocks)

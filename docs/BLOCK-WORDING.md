@@ -16,7 +16,7 @@ Every block, built-in or extension, new or imported, follows these rules so that
 | degrees | `degrees` | degrees | ° |
 | seconds | `seconds` (never `secs`) | seconds | s (right after an input, and `(seconds)`) |
 | milliseconds | `ms` or `milliseconds` | milliseconds | ms (right after an input) |
-| number | `number of`, menu item `number` (costume/backdrop) | number | # of, # |
+| number | menu item `number` (costume/backdrop); `number of` always stays words (section 477) | number | # |
 | keys | `space`, `up arrow`, `down arrow`, `left arrow`, `right arrow` | as written | ␣ ↑ ↓ ← → |
 | places on the stage/screen | `top left`, `top`, `left`, `center-right`… (only in the place menus listed in `PLACE_MENUS`) | as written | ↖ ↑ ↗ ← → ↙ ↓ ↘ |
 | rotation style | `left-right`, `up-down`, `all around`, `don't rotate` | as written | ↔ ↕ ↻ ⊘ |
@@ -32,7 +32,7 @@ Every block, built-in or extension, new or imported, follows these rules so that
 | sound / volume | `sound`, `sounds`, `volume` (labels) | as written | speaker picture |
 | show / hide | `show` / `hide` at the start of looks show/hide (also of another sprite) and show/hide variable/list; `shown` anywhere | as written | eye / crossed eye picture |
 | delete | `delete` (labels) | delete | bin picture |
-| random | `pick random` / `random` (labels); menu items starting with `random` whose value is `_random_` | as written | dice picture |
+| random | `random` (labels, never `pick random`); menu items starting with `random` whose value is `_random_` | as written | dice picture |
 | wait | `wait` (labels, also `and wait`) | wait | hourglass picture |
 
 Pictures (section 429): `ICONS` in `dictionary.js`, 16 x 16 grid, plain filled straight-edged paths (holes by even-odd), no lines, curves, gradients or emoji. On a block a picture is a nested `<svg>` with the class of the text it replaces, so it takes that text's ink in every theme; in an opened menu it is drawn in the item's text colour (`currentColor`). The block keeps the word as its text (search, collapsed blocks, words mode). A concept gets a picture with `icon: {name, label, option, value}` (see the comment at the top of `dictionary.js`). A new picture must stay single-tone, square-cornered and clear on its own: propose it before adding it.
@@ -41,19 +41,33 @@ To add a third "custom" mode later: `choiceFor(concept)` in `userscript.js` is t
 
 ## Nothing the shape already says (section 473)
 - **Booleans (hexagon):** no "?" at the end. No leading "is" / "does" / "can" when the rest still reads as a condition (`typing`, `[NUM] even`, `[list] empty`, `[variable] exists`, `[COLOR] matches [COLOR2]`, `[TYPE] named [NAME] exists`). Keep it where the rest would read as a value or a name (`is clone`, `[X] is number`, `is float [A]`, `is safe number [A]`, `is [NUM] a prime number`, `can use dictation`).
-- **Reporters:** no leading "get" / "get the" (`position [INDEX] behind [NAME]`). "current", "all", "last", "generate", "value of" and "convert" stay: they carry meaning.
+- **Reporters:** no leading "get" / "get the" (`position [INDEX] behind [NAME]`). "last", "generate" and "convert" stay: they carry meaning.
 - Commands and hats keep their verb / "when". Menu items are not covered.
+
+## Short, but never less precise (section 477)
+Drop a word only if nothing is lost; keep it when it tells two blocks apart or makes a text correct. Decide block by block, not by search and replace.
+- **No "the" / "a" / "an"** (`fixed to screen`, `when I start as clone`). Kept in idioms (`% of the way to`).
+- **No "current"** when the rest says it (`skin of [TARGET]`, `note number`). Kept before a lone noun or where other ones exist (`current scene`, `current paper`, `current [year]`, `current translation data` next to `all translation data`, `current archive`).
+- **No "named" / "with ID"** directly after the noun it names (`create GIF [NAME]`, `close popup [ID]`). Kept between two inputs (`create [TYPE] skin [IMG] named [NAME]`).
+- **No "all" on reporters** that list things (`papers`, `animations`). Kept on commands (`delete all`) and next to a single one (`all notes playing` / `first note playing`).
+- **No colon before an input** (`go to x [X] y [Y]`, `width [W] height [H]`). Kept for the vector prefixes `V2:` / `V3:` / `Q:`.
+- **Hats:** no "is" before what happens (`when MIDI paused`). **Possessives:** no `'s` (`pen square [X]`, `area of triangle …`).
+- **Booleans:** the value first (`[NUM] is integer`, `[A] is float`).
+- **Everyday words:** no abbreviation or sign only programmers or mathematicians know (`vector`, not `V`; `number of`, not `#`; `triangle`, not `tri`; `function`, not `func`).
+- **delete / remove / close:** `delete` = it no longer exists; `remove … from` = taken out of something; `close` = no longer open (popups, archives).
+- **Spelling:** `data URL`, `JSON`. Menus say `myself`, not `this sprite`.
+- **Translations:** gallery extensions find a translation by the exact English text (`"_<text>"` in `Scratch.translate.setup`): rename that key together with the text.
 
 ## Fixed conventions (same in both modes)
 - **Arithmetic:** multiply is `×`, divide is `÷` (menu values stay `*` and `/`); power is `^` (Big Decimal has only `^`, no `**`); modulo is the word `mod`. `+ - < > = ≠ ≤ ≥ π ≈ ≉ ± % << >>` stay symbols.
 - **Icons kept as pictures:** green flag, stop sign, loop arrow, async icons.
-- **Coordinates:** `x: [X] y: [Y]` (lower case, colon, one space); `x1: [X1]` for numbered ones.
+- **Coordinates:** `x [X] y [Y]` (lower case, no colon); `x1 [X1]` for numbered ones.
 - **Lower case** first letter in block texts and menu items (palette headings may be capitalised).
 - **Time:** `seconds`, never `secs`. Waiting variants end in `and wait` (not `until done`).
 - **Stopping:** `stop …` (not `cancel …`); `stop looping`.
-- **Creating / deleting:** `create … named` without `new` or `make`; `delete …` (not `remove`, except for "remove … from" a list or a parent).
+- **Creating / deleting:** `create …` without `new` or `make`; `delete …` (not `remove`, except for "remove … from" something).
 - **Visibility:** `shown` (not `visible`).
 - **Sound level:** `volume` is the level a sprite plays at; what the microphone hears is `volume heard` (not `loudness`).
 - **Opacity:** always `ghost`, with ghost behaviour: 0 = fully shown, 100 = invisible, reporters return ghost. Never `opacity` or `transparency` in a block text or menu. (Not ghost: colour channels such as alpha in a colour, blend modes, the looks effect `opaque`.)
 - **Kept separate on purpose:** rotation and direction are different things; `distance` stays a word.
-- **Words not replaced (yet):** `get …` prefixes, random/range, myself vs this sprite, mouse-pointer vs mouse, width/height, `(x,y)` point templates. Pictures for further words only after they are proposed and judged clear (see "Pictures" above).
+- **Words not replaced (yet):** `get …` prefixes, random/range, mouse-pointer vs mouse, width/height, `(x,y)` point templates. Pictures for further words only after they are proposed and judged clear (see "Pictures" above).

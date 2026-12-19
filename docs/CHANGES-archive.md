@@ -3,6 +3,12 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 494 — Shorter block texts (2026-12-20)
+- Asked: shorten all block texts block by block, keep words that add precision, no expert terms or "#", fix the problems found on the way.
+- Changed: section 477 (GUI, VM, Blocks; rules in BLOCK-WORDING.md): about 370 texts; 3 useless MIDI blocks deleted; typos; gallery translations lost in section 473 found again. To reverse: revert the 3 fork commits + upstream.json.
+- Verified: test app: all 85 built-in extensions (1597 blocks) load, changed built-in blocks draw with the new text; equality test: compiled = old except light render mode and canvas border (drawing timing); translated gallery texts 536 → 595 of 675 as before section 473 (counted in the code) · Not verified: the editor shown in another language
+- Result after build: assumed working
+
 ### Session 493 — Free zoom far out (2026-12-19)
 - Asked: is section 475 compatible with every "Customizable code area zoom" setting; then: fix the minimum zoom, which stopped at about 18 % (level 1 at display scale 1.4).
 - Changed: section 476 (see details). To reverse: revert the fork commit and `upstream.json`.
