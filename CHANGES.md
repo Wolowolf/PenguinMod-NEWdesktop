@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 493 — Free zoom far out (2026-12-19)
-- Asked: is section 475 compatible with every "Customizable code area zoom" setting; fix what is not: the minimum zoom stopped at about 18 %.
-- Changed: section 476 (GUI): below the smallest whole-pixel step the zoom is free, down to 1 %. To reverse: revert the fork commit + upstream.json.
-- Verified: all limits of the addon's zoom settings, zoom down to 1 % and back, no seams from 4 % up (3 notch shapes, 3 paddings, dragging) · Not verified: seams below 4 % (a block row is under 1 pixel there)
+### Session 494 — Shorter block texts (2026-12-20)
+- Asked: shorten all block texts block by block, keep words that add precision, no expert terms or "#", fix the problems found on the way.
+- Changed: section 477 (GUI, VM, Blocks; rules in BLOCK-WORDING.md): about 370 texts; 3 useless MIDI blocks deleted; typos; gallery translations lost in section 473 found again. To reverse: revert the 3 fork commits + upstream.json.
+- Verified: test app: all 85 built-in extensions (1597 blocks) load, changed built-in blocks draw with the new text; equality test: compiled = old except light render mode and canvas border (drawing timing); translated gallery texts 536 → 595 of 675 as before section 473 (counted in the code) · Not verified: the editor shown in another language
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
