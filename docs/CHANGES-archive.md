@@ -3,6 +3,16 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 491 — Blocks meet exactly edge to edge (2026-12-19)
+- Asked: the seam fix (section 340) shows its 1-unit overlap at the right of every block; no seam and no overlap without more drawing cost.
+- Cause: two smoothed edges meeting inside a pixel each cover it partly, so the background shows; the overlap hid that but stuck out wherever the block on top is narrower.
+- Tried first in a separate window with simplified shapes (28 views x 5 scales): exact + smoothed 140/140 views with seams; exact + zoom and position snapped to whole pixels 140/140 (the slanted notches still blend); exact + unsmoothed 0/140.
+- Changed: section 474. Blocks (`bench\patch-exact-joins.mjs`): JOIN_OVERLAP, pmOverlap_ removed; blocks without output connection always crispEdges. GUI: shape.js mouth bump/dent = the block's own notch paths; pm-collapse.js without the overlap. To reverse: revert both fork commits and `upstream.json`.
+- Verified (test app, hidden, NVIDIA GPU): `bench\join-seams.mjs` (new: one flat colour for all blocks, counts background gaps of 1-3 px and smoothed pixels; 27 blocks with hat, repeat, if-else, forever, switch/case, stop, nested 3 deep): 10 zooms x 4 pans at scale 1.4 and, emulated, 1, 1.25, 1.5, 2: 0 gap px, 0 smoothed px. At 1.4 also V 50/115 %, sawtooth 50/75 %, cut corner 75/133/200 %: 0 gap px. Every next block's offset = parent height exactly. Screenshots of empty mouths, a folded repeat, define and cap blocks look right.
+- Speed (`blocks-trace.mjs --only many`, scroll/zoom/pan, 3 runs each, same build, smoothing put back on 3,800-3,900 slanted blocks vs off): busy ms scroll 5797/3260/3423 vs 6679/3236/3166, zoom 4042/2749/2784 vs 5153/2898/3316, pan 3143/1611/1599 vs 3157/1558/2094: no clear difference (runs noisy, the first pair and the last one under load). Graphics card time not measured.
+- Not verified: dragging by hand. Extensions: only drawing of block outlines changed, no calculation or timing.
+- Result after build: assumed working
+
 ### Session 490 — Block texts without what the shape already says (2026-12-19)
 - Asked: drop "?", "is", "get" and similar from every block, galleries included, no hidden search text.
 - Changed: section 473 (text only; rule in BLOCK-WORDING.md). Kept "is" where the rest would read as a value or name; menu items untouched. To reverse: revert the fork commits + upstream.json.

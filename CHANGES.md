@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 490 — Block texts without what the shape already says (2026-12-19)
-- Asked: drop "?", "is", "get" and similar from every block, galleries included, no hidden search text.
-- Changed: section 473 (text only; rule in BLOCK-WORDING.md). Kept "is" where the rest would read as a value or name; menu items untouched. To reverse: revert the fork commits + upstream.json.
-- Verified: test app: 85 built-in extensions (1732 blocks) load, show block draws as eye without "?"; equality test: compiled = old for all 1218 blocks; the few differences are camera and canvas timing · Not verified: gallery extensions loaded from the offline galleries, other languages
+### Session 491 — Blocks meet exactly edge to edge (2026-12-19)
+- Asked: no seam and no overlap (a 1-unit step showed at the right of every block), without more drawing cost.
+- Changed: section 474 (Blocks, GUI): overlap of section 340 removed, stack blocks drawn without edge smoothing (slanted notches and hat tops show small pixel steps). To reverse: revert both fork commits + upstream.json.
+- Verified: real blocks in the test app, 40 zoom/pan views at each of 5 display scales: 0 gap pixels, 0 smoothed pixels; also all 3 notch shapes and paddings 50-200 %; scroll/zoom/pan cost within run-to-run noise · Not verified: dragging by hand
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)

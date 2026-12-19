@@ -462,3 +462,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 471 compacted blocks keep the width dragged to (no snap back to more lines on release) (GUI)
 - 472 Snap scripts to grid: scripts on the same grid row now have exactly the same height, so left comes before right (GUI, VM)
 - 473 Block texts no longer repeat what the block shape says (GUI, VM, Blocks, galleries)
+- 474 blocks meet exactly edge to edge: no overlap, no seam; stack blocks drawn without edge smoothing (Blocks, GUI)
