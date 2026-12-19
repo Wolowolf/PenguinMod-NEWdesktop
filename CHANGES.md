@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 492 — Smooth slants without seams (2026-12-19)
-- Asked: smooth slanted notches and still no seam and no overlap: whole-pixel version.
-- Changed: section 475 (GUI, Blocks): straight block edges always on whole screen pixels (sizes and positions in multiples of 4 units, zoom in fixed levels), notches reach a little under the next block, blurred shadow under dragged blocks removed. To reverse: revert both fork commits + upstream.json.
-- Verified: 0 gap pixels in 72 views (zooms, pans, dragging, dropped) for 3 notch shapes, paddings 50-200 % and real display scales 100, 125, 140, 150, 200 %; palette drag, connect, undo, sprite switch; speed not worse · Not verified: a real touchpad pinch, moving the window between screens
+### Session 493 — Free zoom far out (2026-12-19)
+- Asked: is section 475 compatible with every "Customizable code area zoom" setting; fix what is not: the minimum zoom stopped at about 18 %.
+- Changed: section 476 (GUI): below the smallest whole-pixel step the zoom is free, down to 1 %. To reverse: revert the fork commit + upstream.json.
+- Verified: all limits of the addon's zoom settings, zoom down to 1 % and back, no seams from 4 % up (3 notch shapes, 3 paddings, dragging) · Not verified: seams below 4 % (a block row is under 1 pixel there)
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
