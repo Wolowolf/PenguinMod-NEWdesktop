@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 491 — Blocks meet exactly edge to edge (2026-12-19)
-- Asked: no seam and no overlap (a 1-unit step showed at the right of every block), without more drawing cost.
-- Changed: section 474 (Blocks, GUI): overlap of section 340 removed, stack blocks drawn without edge smoothing (slanted notches and hat tops show small pixel steps). To reverse: revert both fork commits + upstream.json.
-- Verified: real blocks in the test app, 40 zoom/pan views at each of 5 display scales: 0 gap pixels, 0 smoothed pixels; also all 3 notch shapes and paddings 50-200 %; scroll/zoom/pan cost within run-to-run noise · Not verified: dragging by hand
+### Session 492 — Smooth slants without seams (2026-12-19)
+- Asked: smooth slanted notches and still no seam and no overlap: whole-pixel version.
+- Changed: section 475 (GUI, Blocks): straight block edges always on whole screen pixels (sizes and positions in multiples of 4 units, zoom in fixed levels), notches reach a little under the next block, blurred shadow under dragged blocks removed. To reverse: revert both fork commits + upstream.json.
+- Verified: 0 gap pixels in 72 views (zooms, pans, dragging, dropped) for 3 notch shapes, paddings 50-200 % and real display scales 100, 125, 140, 150, 200 %; palette drag, connect, undo, sprite switch; speed not worse · Not verified: a real touchpad pinch, moving the window between screens
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)

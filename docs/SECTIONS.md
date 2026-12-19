@@ -463,3 +463,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 472 Snap scripts to grid: scripts on the same grid row now have exactly the same height, so left comes before right (GUI, VM)
 - 473 Block texts no longer repeat what the block shape says (GUI, VM, Blocks, galleries)
 - 474 blocks meet exactly edge to edge: no overlap, no seam; stack blocks drawn without edge smoothing (Blocks, GUI)
+- 475 smooth slanted notches without seams: block edges on whole screen pixels, zoom in fixed steps, no shadow under dragged blocks (Blocks, GUI)

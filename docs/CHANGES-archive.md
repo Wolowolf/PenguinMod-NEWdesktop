@@ -3,6 +3,18 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 492 — Smooth slants without seams (2026-12-19)
+- Asked: smooth slanted notches and still no seam and no overlap (section 474 drew stack blocks without smoothing): whole-pixel version, only to be merged with 0 gaps.
+- Idea: smoothing changes nothing at an edge on a whole pixel, so only slants can let the background through; there the block above reaches under the next block, which covers it.
+- Changed: section 475 (see details). To reverse: revert both fork commits and `upstream.json`.
+- Visible: zoom levels at 140 % scale are 36, 54, 71, 89, 107, 125 ... % (start 67.5 -> 71 %), at 100 % scale 25, 50, 75, 100 ... %; block widths up to 3 units wider; dropped scripts land on multiples of 4 units; no shadow under dragged blocks.
+- Found on the way: (1) wrapping Blockly.inject loses its static functions (editor crash in a test build): parseZoomOptions_ is wrapped instead; (2) faint lines while dragging at paddings 60, 62.5, 133 % came from the drag shadow filter: gone with the filter off, so it was removed (blurred shadows are against the design rules anyway); (3) emulated display scales (CDP) give false seams, real ones (force-device-scale-factor) do not; (4) switch/case notches are steeper and need a deeper, wider bump.
+- Verified (test app, hidden): `bench\join-seams.mjs` DRAG=1, 72 views each, 0 gap px: at 1.4 V 50, sawtooth 50/75, cut 50/60/62.5/75/100/133/200 %; at real scales 1, 1.25, 1.5, 2 cut and V 50 %. Audit of every block path in palette and code area: long edges on the unit (exception: the top of "define" at padding 75 %, an outer edge). Zoom: buttons stop at both limits, 0.15 steps add up, the point under the mouse stays. Palette drag connects exactly (parent y 204, next y 224), undo, sprite switch keeps the view. Screenshots of empty mouths, folded, define blocks.
+- Speed (`blocks-trace.mjs --only many`, 3 runs): scroll busy 2181/2455/1540, zoom 1805/1544/825, pan 1330/1045/669 ms; before (474) 6679/3236/3166, 5153/2898/3316, 3157/1558/2094: not worse; runs differ a lot with the PC's load and the zoom phase now has fewer different levels, so no speed gain is claimed.
+- Extensions: only block drawing changed (extension blocks' sizes are rounded up the same way), no calculation or timing.
+- Not verified: a real touchpad pinch, moving the window between screens with different scales.
+- Result after build: assumed working
+
 ### Session 491 — Blocks meet exactly edge to edge (2026-12-19)
 - Asked: the seam fix (section 340) shows its 1-unit overlap at the right of every block; no seam and no overlap without more drawing cost.
 - Cause: two smoothed edges meeting inside a pixel each cover it partly, so the background shows; the overlap hid that but stuck out wherever the block on top is narrower.
