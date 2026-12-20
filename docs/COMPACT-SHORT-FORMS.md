@@ -19,7 +19,10 @@ Decided by the user on 2026-12-20. Yes = built (dictionary.js), No = stays a wor
 - **Yes** (11 blocks): mouse, mouse-pointer → pointer arrow
 - **Yes** (4 blocks): fullscreen → four corners
 - **Yes** (58 blocks): width / height → ↔ ↕. Not the thickness of a line or border.
-- **Yes** (5 blocks): key of the keyboard → keycap
+- **No** (5 blocks): key of the keyboard → keycap (built in section 478, removed in section 479)
+- **Yes** (3 blocks): "key" left out where its menu names a key; "any" → "any key" (section 479)
+- **Yes** (4 blocks): ␣ → "spacebar" in key menus (section 479)
+- **No** (2 blocks): unlocked → open padlock (only Steam achievements, not linked to the lock blocks)
 - **Yes** (13 blocks): key of an encryption or translation → key
 - **Yes** (12 blocks): close → ✕
 - **Yes** (17 blocks): pen → pencil

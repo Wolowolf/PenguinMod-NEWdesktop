@@ -3,6 +3,12 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 496 — Key blocks without "key", "spacebar" (2026-12-20)
+- Asked: open padlock for "unlocked" if linked to the locked blocks; remove the keycap and the word "key" (not for encryption / translation); "spacebar" instead of ␣.
+- Changed: section 479 (Blocks b660821, VM 3ecca76, GUI 67e7015); "any" reads "any key". "unlocked" left as a word: only Steam achievements use it. To reverse: revert the 3 fork commits + upstream.json.
+- Verified: test app: the key blocks with spacebar, any key, ↑, caps lock, a, the input map, popup, Sound Waves and AES blocks on screen · Not verified: equality test not run (only two texts changed in the VM)
+- Result after build: assumed working
+
 ### Session 496 — Stage palette: only blocks that work there (2026-12-20)
 - Asked: do all extension blocks disappear from the palette on the stage when they have no effect there; then fix both kinds of mistakes.
 - Changed: section 479 (VM 5b1310b; block list in the details). Pen+ went from the 9 blocks named first to 14: data URL of costume (works with backdrops), create cubemap and the 3 "draw ... triangles from list" blocks need no sprite either. To reverse: revert the fork commit + upstream.json.

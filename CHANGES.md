@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 496 — Stage palette: only blocks that work there (2026-12-20)
-- Asked: do all extension blocks disappear from the palette on the stage when they have no effect there; then fix both kinds of mistakes.
-- Changed: section 479 (VM 5b1310b): 15 blocks hidden on the stage (Tween, Sprite Tree, Face Sensing, Tailgating, Extra Controls), 14 Pen+ blocks shown there; fixed a Pen+ cubemap WebGL error. To reverse: revert the fork commit + upstream.json.
-- Verified: test app: palette on stage and sprite, Pen+ blocks run from the stage, equality test of the 6 extensions identical to the code before · Not verified: a Pen+ shader drawn from a list on the stage, face detection with a camera
+### Session 496 — Key blocks without "key", "spacebar" (2026-12-20)
+- Asked: open padlock for "unlocked" if linked to the locked blocks; remove the keycap and the word "key" (not for encryption / translation); "spacebar" instead of ␣.
+- Changed: section 479 (Blocks b660821, VM 3ecca76, GUI 67e7015); "any" reads "any key". "unlocked" left as a word: only Steam achievements use it. To reverse: revert the 3 fork commits + upstream.json.
+- Verified: test app: the key blocks with spacebar, any key, ↑, caps lock, a, the input map, popup, Sound Waves and AES blocks on screen · Not verified: equality test not run (only two texts changed in the VM)
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
