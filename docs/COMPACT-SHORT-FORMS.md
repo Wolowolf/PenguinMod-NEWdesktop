@@ -4,7 +4,7 @@ Every block of the editor was looked at on 2026-12-17; texts brought up to date 
 
 Compact mode reads the words from the blocks, so a text shortened in a block is short here too. The rules for block texts (`docs/BLOCK-WORDING.md` "Short, but never less precise") ask for everyday words: they speak against the abbreviations below (character → char, width / height → w / h, minutes → min).
 
-Since section 480 compacted blocks use every symbol and picture of symbols mode, in words mode too. The user's decisions page ("Compact short forms: decisions") lists only the open rules: "do" before a mouth, pixels → px, arithmetic words, "when", unit words left out, x position → x, "effect", "list" / "variable", character → char, between → A…B, color swatch, letter of, move arrows, (X, Y). Every other rule below is built or decided (width / height, "and wait", list are pictures now; "broadcast" stays a word): do not propose it again.
+Since section 480 compacted blocks use every symbol and picture of symbols mode, in words mode too. The user's decisions page ("Compact short forms: decisions") lists every rule that is not in place, undecided and refused (No); only rules already in place were taken off it (width / height, "and wait" and list are pictures now).
 
 ## Symbol mode: more words as symbols (section 478)
 
