@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 494 — Shorter block texts (2026-12-20)
-- Asked: shorten all block texts block by block, keep words that add precision, no expert terms or "#", fix the problems found on the way.
-- Changed: section 477 (GUI, VM, Blocks; rules in BLOCK-WORDING.md): about 370 texts; 3 useless MIDI blocks deleted; typos; gallery translations lost in section 473 found again. To reverse: revert the 3 fork commits + upstream.json.
-- Verified: test app: all 85 built-in extensions (1597 blocks) load, changed built-in blocks draw with the new text; equality test: compiled = old except light render mode and canvas border (drawing timing); translated gallery texts 536 → 595 of 675 as before section 473 (counted in the code) · Not verified: the editor shown in another language
+### Session 495 — More block words as symbols (2026-12-20)
+- Asked: look at every block for more words to show as symbols; then build the accepted ones, a padlock for lock / locked / caps lock, three bars for lists, "exactly =" instead of ≡, and put all ideas into the decisions page.
+- Changed: section 478 (GUI 187d5e5); BLOCK-WORDING.md, COMPACT-SHORT-FORMS.md "Symbol mode" (accepted and refused words). Fixed: words of custom blocks and the user's own names in menus were replaced too. To reverse: revert the fork commit + upstream.json.
+- Verified: test app: pictures listed for all blocks of the 85 built-in extensions, drawn at 3 zooms, words mode, compacted, opened key menu, custom block and variable named "width" · Not verified: other languages (unchanged: rules are English only)
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)

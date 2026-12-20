@@ -23,7 +23,7 @@ Every block, built-in or extension, new or imported, follows these rules so that
 | bit rotation | `rotate bits right` / `rotate bits left` | as written | rotate bits → / ← |
 | forever | `forever` (control), menu `∞` | forever / infinity | ∞ |
 | square root | menu `sqrt` | sqrt | √ |
-| exactly equal | `===` or `exactly equals` | exactly = | ≡ |
+| exactly equal | `===` or `exactly equals` | exactly = | exactly = (≡ would be a list, section 478) |
 | perpendicular | `⊥` | perpendicular to | ⊥ |
 | unsigned shift | `>>>` | unsigned shift | >>> |
 | and | `&` between words (labels, menus, palette headings, category names) | and | & |
@@ -34,6 +34,13 @@ Every block, built-in or extension, new or imported, follows these rules so that
 | delete | `delete` (labels) | delete | bin picture |
 | random | `random` (labels, never `pick random`); menu items starting with `random` whose value is `_random_` | as written | dice picture |
 | wait | `wait` (labels, also `and wait`) | wait | hourglass picture |
+| stop, play / start, pause, resume, close (section 478) | the verb a block starts with (never `stop checking`, `start with …`); the menus of Sound Expanded and Microphone Recording | as written | ■, ▶, two bars, hollow triangle, ✕ pictures |
+| show / hide (section 478) | any block starting with `show` / `hide`; menu items `show` / `hide` | as written | eye / crossed eye |
+| camera, note(s), mouse, fullscreen, pen, clipboard, folder / directory, gamepad / pad, video(s), list(s), lock / locked (section 478) | the word in a label; menu items `mouse-pointer`, `mouse …`, `fullscreen`, `folder`, `gamepad …`, `byte list`, `caps lock`, `scroll lock` | as written | one picture each (list = three bars, lock = padlock); `camera` not for the webcam |
+| width / height (section 478) | the word in a label or at the end of a menu item, not `border width` / `stroke width` | as written | ↔ / ↕ pictures |
+| key (section 478) | `key` in the blocks listed in `KEYBOARD_KEY` / `DATA_KEY` | key | keycap (keyboard) / key (encryption, translation) |
+
+Never replaced (section 478): the words of custom blocks, and the user's own names in menus (sprites, costumes, variables…): only menus with a fixed list change, except reserved values such as `_mouse_` and `_random_`. Which words were proposed and refused: `docs/COMPACT-SHORT-FORMS.md` "Symbol mode".
 
 Pictures (section 429): `ICONS` in `dictionary.js`, 16 x 16 grid, plain filled straight-edged paths (holes by even-odd), no lines, curves, gradients or emoji. On a block a picture is a nested `<svg>` with the class of the text it replaces, so it takes that text's ink in every theme; in an opened menu it is drawn in the item's text colour (`currentColor`). The block keeps the word as its text (search, collapsed blocks, words mode). A concept gets a picture with `icon: {name, label, option, value}` (see the comment at the top of `dictionary.js`). A new picture must stay single-tone, square-cornered and clear on its own: propose it before adding it.
 
@@ -70,4 +77,4 @@ Drop a word only if nothing is lost; keep it when it tells two blocks apart or m
 - **Sound level:** `volume` is the level a sprite plays at; what the microphone hears is `volume heard` (not `loudness`).
 - **Opacity:** always `ghost`, with ghost behaviour: 0 = fully shown, 100 = invisible, reporters return ghost. Never `opacity` or `transparency` in a block text or menu. (Not ghost: colour channels such as alpha in a colour, blend modes, the looks effect `opaque`.)
 - **Kept separate on purpose:** rotation and direction are different things; `distance` stays a word.
-- **Words not replaced (yet):** `get …` prefixes, random/range, mouse-pointer vs mouse, width/height, `(x,y)` point templates. Pictures for further words only after they are proposed and judged clear (see "Pictures" above).
+- **Words not replaced (yet):** `get …` prefixes, random/range, `(x,y)` point templates. Pictures for further words only after they are proposed and judged clear (see "Pictures" above).
