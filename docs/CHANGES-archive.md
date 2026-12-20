@@ -3,6 +3,12 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 495 — More block words as symbols (2026-12-20)
+- Asked: look at every block for more words to show as symbols; then build the accepted ones, a padlock for lock / locked / caps lock, three bars for lists, "exactly =" instead of ≡, and put all ideas into the decisions page.
+- Changed: section 478 (GUI 187d5e5); BLOCK-WORDING.md, COMPACT-SHORT-FORMS.md "Symbol mode" (accepted and refused words). Fixed: words of custom blocks and the user's own names in menus were replaced too. To reverse: revert the fork commit + upstream.json.
+- Verified: test app: pictures listed for all blocks of the 85 built-in extensions, drawn at 3 zooms, words mode, compacted, opened key menu, custom block and variable named "width" · Not verified: other languages (unchanged: rules are English only)
+- Result after build: assumed working
+
 ### Session 494 — Shorter block texts (2026-12-20)
 - Asked: shorten all block texts block by block, keep words that add precision, no expert terms or "#", fix the problems found on the way.
 - Changed: section 477 (GUI, VM, Blocks; rules in BLOCK-WORDING.md): about 370 texts; 3 useless MIDI blocks deleted; typos; gallery translations lost in section 473 found again. To reverse: revert the 3 fork commits + upstream.json.

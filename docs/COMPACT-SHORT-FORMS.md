@@ -4,6 +4,48 @@ Every block of the editor was looked at on 2026-12-17; texts brought up to date 
 
 Compact mode reads the words from the blocks, so a text shortened in a block is short here too. The rules for block texts (`docs/BLOCK-WORDING.md` "Short, but never less precise") ask for everyday words: they speak against the abbreviations below (character → char, width / height → w / h, minutes → min).
 
+## Symbol mode: more words as symbols (section 478)
+
+Decided by the user on 2026-12-20. Yes = built (dictionary.js), No = stays a word: do not propose it again.
+
+- **Yes** (27 blocks): stop → ■. Not "stop checking".
+- **Yes** (22 blocks): play / start → ▶. Not "when I start as clone", "start with perspective".
+- **Yes** (5 blocks): pause → two bars
+- **Yes** (4 blocks): resume → hollow triangle (as the button above the stage)
+- **Yes** (31 blocks): show / hide in extensions and menus → eye / crossed eye. Not "hide triangles that turn", "show sprite (hide text)".
+- **Yes** (9 blocks): left / right / top / bottom / up / down in more menus → arrows
+- **Yes** (23 blocks): camera → camera picture. Not the webcam.
+- **Yes** (32 blocks): note (music) → ♪
+- **Yes** (11 blocks): mouse, mouse-pointer → pointer arrow
+- **Yes** (4 blocks): fullscreen → four corners
+- **Yes** (58 blocks): width / height → ↔ ↕. Not the thickness of a line or border.
+- **Yes** (5 blocks): key of the keyboard → keycap
+- **Yes** (13 blocks): key of an encryption or translation → key
+- **Yes** (12 blocks): close → ✕
+- **Yes** (17 blocks): pen → pencil
+- **Yes** (2 blocks): clipboard → clipboard picture
+- **Yes** (6 blocks): folder / directory → folder picture
+- **Yes** (8 blocks): gamepad / pad → gamepad picture
+- **Yes** (27 blocks): video → film picture
+- **Yes** (35 blocks): list → ≡ (three bars)
+- **Yes** (2 blocks): exactly equal → "exactly =" (no longer ≡)
+- **Yes** (2 blocks): lock / locked, caps lock, scroll lock → padlock. Caps lock and scroll lock are in the key menus.
+- **No** (6 blocks): run → ▶
+- **No** (8 blocks): loop / looping → loop arrow
+- **No** (3 blocks): swap → ⇄
+- **No** (4 blocks): timer → stopwatch
+- **No** (15 blocks): broadcast / when I receive → envelope with an arrow out / in
+- **No** (20 blocks): on / off in menus → ✓ ✗
+- **No** (47 blocks): color → drop
+- **No** (16 blocks): file → page picture
+- **No** (49 blocks): reset / clear / restart → ↺ (looks like "turn left")
+- **No** (10 blocks): square → ■ (would be "stop")
+- **No** (5 blocks): angle → ∠
+- **No** (10 blocks): next / previous → arrows
+- **No** (94 blocks): costume, backdrop, sprite, clone, effect, touching → pictures (nobody would guess them)
+
+Also No (listed below): set … to → =, change … by → +=, and / or / not, item of, length, join, create → +, contains. Below, "stop / start / play" and "show / hide" are built; "run" stays a word.
+
 ## Logical (clear on their own)
 
 ### "then" before a C mouth: left out (done for every block) (3)
