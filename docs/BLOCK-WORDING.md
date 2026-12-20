@@ -17,7 +17,7 @@ Every block, built-in or extension, new or imported, follows these rules so that
 | seconds | `seconds` (never `secs`) | seconds | s (right after an input, and `(seconds)`) |
 | milliseconds | `ms` or `milliseconds` | milliseconds | ms (right after an input) |
 | number | menu item `number` (costume/backdrop); `number of` always stays words (section 477) | number | # |
-| keys | `space`, `up arrow`, `down arrow`, `left arrow`, `right arrow` | as written | ␣ ↑ ↓ ← → |
+| keys | `space`, `up arrow`, `down arrow`, `left arrow`, `right arrow` | spacebar, the others as written | spacebar ↑ ↓ ← → |
 | places on the stage/screen | `top left`, `top`, `left`, `center-right`… (only in the place menus listed in `PLACE_MENUS`) | as written | ↖ ↑ ↗ ← → ↙ ↓ ↘ |
 | rotation style | `left-right`, `up-down`, `all around`, `don't rotate` | as written | ↔ ↕ ↻ ⊘ |
 | bit rotation | `rotate bits right` / `rotate bits left` | as written | rotate bits → / ← |
@@ -38,7 +38,7 @@ Every block, built-in or extension, new or imported, follows these rules so that
 | show / hide (section 478) | any block starting with `show` / `hide`; menu items `show` / `hide` | as written | eye / crossed eye |
 | camera, note(s), mouse, fullscreen, pen, clipboard, folder / directory, gamepad / pad, video(s), list(s), lock / locked (section 478) | the word in a label; menu items `mouse-pointer`, `mouse …`, `fullscreen`, `folder`, `gamepad …`, `byte list`, `caps lock`, `scroll lock` | as written | one picture each (list = three bars, lock = padlock); `camera` not for the webcam |
 | width / height (section 478) | the word in a label or at the end of a menu item, not `border width` / `stroke width` | as written | ↔ / ↕ pictures |
-| key (section 478) | `key` in the blocks listed in `KEYBOARD_KEY` / `DATA_KEY` | key | keycap (keyboard) / key (encryption, translation) |
+| key (sections 478, 479) | `key` of an encryption or translation (blocks in `DATA_KEY`) | key | key picture |
 
 Never replaced (section 478): the words of custom blocks, and the user's own names in menus (sprites, costumes, variables…): only menus with a fixed list change, except reserved values such as `_mouse_` and `_random_`. Which words were proposed and refused: `docs/COMPACT-SHORT-FORMS.md` "Symbol mode".
 
@@ -66,6 +66,7 @@ Drop a word only if nothing is lost; keep it when it tells two blocks apart or m
 - **Translations:** gallery extensions find a translation by the exact English text (`"_<text>"` in `Scratch.translate.setup`): rename that key together with the text.
 
 ## Fixed conventions (same in both modes)
+- **Keyboard keys:** no word "key" beside a menu or input that names the key (`[spacebar] pressed`, `press [KEY] for …`; section 479); the menu item for all keys is `any key`. Kept where no menu names the key (`pressed key duration`).
 - **Arithmetic:** multiply is `×`, divide is `÷` (menu values stay `*` and `/`); power is `^` (Big Decimal has only `^`, no `**`); modulo is the word `mod`. `+ - < > = ≠ ≤ ≥ π ≈ ≉ ± % << >>` stay symbols.
 - **Icons kept as pictures:** green flag, stop sign, loop arrow, async icons.
 - **Coordinates:** `x [X] y [Y]` (lower case, no colon); `x1 [X1]` for numbered ones.
