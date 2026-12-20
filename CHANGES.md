@@ -15,9 +15,9 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
 ### Session 497 — Compacted blocks always in symbols (2026-12-20)
-- Asked: use every symbol of symbols mode in compacted blocks, in words mode too; take everything finished or decided off the "Compact short forms: decisions" page.
-- Changed: section 480 (GUI f96411e); BLOCK-WORDING.md, COMPACT-SHORT-FORMS.md; the page keeps the 14 open rules. To reverse: revert the fork commit + upstream.json.
-- Verified: test app: 432 palette blocks compacted in both modes read the same (6 differ only by random colours); a script compacted and unpacked in words mode; German stays in words · Not verified: the extensions not in the 13 loaded; the decisions page was not opened after the edit
+- Asked: use every symbol of symbols mode in compacted blocks, in words mode too; take the rules already in place off the "Compact short forms: decisions" page.
+- Changed: section 480 (GUI f96411e); BLOCK-WORDING.md, COMPACT-SHORT-FORMS.md; the page keeps the 41 undecided or refused rules. To reverse: revert the fork commit + upstream.json.
+- Verified: test app: 432 palette blocks compacted in both modes read the same (6 differ only by random colours); a script compacted and unpacked in words mode; German stays in words · Not verified: the extensions not in the 13 loaded
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
