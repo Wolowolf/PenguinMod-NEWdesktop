@@ -3,6 +3,16 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 496 — Stage palette: only blocks that work there (2026-12-20)
+- Asked: do all extension blocks disappear from the palette on the stage when they have no effect there; then fix both kinds of mistakes.
+- Changed: section 479 (VM 5b1310b; block list in the details). Pen+ went from the 9 blocks named first to 14: data URL of costume (works with backdrops), create cubemap and the 3 "draw ... triangles from list" blocks need no sprite either. To reverse: revert the fork commit + upstream.json.
+- Verified (test app): getBlocksXML for stage and sprite differs by exactly the 15 blocks; after selecting the stage none of them is in the flyout, Sprite Tree shows its label, back on the sprite all 15 return. Called with the stage as target: all 14 Pen+ blocks without exceptions, solid and textured list triangles drawn (a red triangle seen on the stage), also with a missing list, texture and shader.
+- Bug found and fixed: Pen+ cubemap deleted right after it was created gave WebGL error 1282 (stage and sprite), because its images finished loading later; after the fix 0.
+- Equality test: `auto` wanted almost every extension, because its base s473 is older than the text changes of section 477; so ONLY the 6 changed extensions, mode new, against a build without this change (s496base): 433 jobs, 0 differ. With ONLY, results cannot be compared with a full run (other input values per job).
+- Extensions: only which blocks the palette shows changed, not how blocks run; scripts already using the blocks on the stage are untouched.
+- Not verified: a Pen+ shader drawn from a list on the stage (only with a missing shader), face detection with a camera.
+- Result after build: assumed working
+
 ### Session 495 — More block words as symbols (2026-12-20)
 - Asked: look at every block for more words to show as symbols; then build the accepted ones, a padlock for lock / locked / caps lock, three bars for lists, "exactly =" instead of ≡, and put all ideas into the decisions page.
 - Changed: section 478 (GUI 187d5e5); BLOCK-WORDING.md, COMPACT-SHORT-FORMS.md "Symbol mode" (accepted and refused words). Fixed: words of custom blocks and the user's own names in menus were replaced too. To reverse: revert the fork commit + upstream.json.

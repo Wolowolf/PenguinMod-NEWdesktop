@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 495 — More block words as symbols (2026-12-20)
-- Asked: look at every block for more words to show as symbols; then build the accepted ones, a padlock for lock / locked / caps lock, three bars for lists, "exactly =" instead of ≡, and put all ideas into the decisions page.
-- Changed: section 478 (GUI 187d5e5); BLOCK-WORDING.md, COMPACT-SHORT-FORMS.md "Symbol mode" (accepted and refused words). Fixed: words of custom blocks and the user's own names in menus were replaced too. To reverse: revert the fork commit + upstream.json.
-- Verified: test app: pictures listed for all blocks of the 85 built-in extensions, drawn at 3 zooms, words mode, compacted, opened key menu, custom block and variable named "width" · Not verified: other languages (unchanged: rules are English only)
+### Session 496 — Stage palette: only blocks that work there (2026-12-20)
+- Asked: do all extension blocks disappear from the palette on the stage when they have no effect there; then fix both kinds of mistakes.
+- Changed: section 479 (VM 5b1310b): 15 blocks hidden on the stage (Tween, Sprite Tree, Face Sensing, Tailgating, Extra Controls), 14 Pen+ blocks shown there; fixed a Pen+ cubemap WebGL error. To reverse: revert the fork commit + upstream.json.
+- Verified: test app: palette on stage and sprite, Pen+ blocks run from the stage, equality test of the 6 extensions identical to the code before · Not verified: a Pen+ shader drawn from a list on the stage, face detection with a camera
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
