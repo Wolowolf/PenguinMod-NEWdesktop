@@ -40,6 +40,8 @@ Every block, built-in or extension, new or imported, follows these rules so that
 | width / height (section 478) | the word in a label or at the end of a menu item, not `border width` / `stroke width` | as written | ↔ / ↕ pictures |
 | key (sections 478, 479) | `key` of an encryption or translation (blocks in `DATA_KEY`) | key | key picture |
 
+Compacted blocks show the symbols form of everything in this table (labels, menu items, pictures), in words mode too (section 480, `symbolLabel` / `symbolOption` in `dictionary.js`, English only): a new concept needs no extra work there.
+
 Never replaced (section 478): the words of custom blocks, and the user's own names in menus (sprites, costumes, variables…): only menus with a fixed list change, except reserved values such as `_mouse_` and `_random_`. Which words were proposed and refused: `docs/COMPACT-SHORT-FORMS.md` "Symbol mode".
 
 Pictures (section 429): `ICONS` in `dictionary.js`, 16 x 16 grid, plain filled straight-edged paths (holes by even-odd), no lines, curves, gradients or emoji. On a block a picture is a nested `<svg>` with the class of the text it replaces, so it takes that text's ink in every theme; in an opened menu it is drawn in the item's text colour (`currentColor`). The block keeps the word as its text (search, collapsed blocks, words mode). A concept gets a picture with `icon: {name, label, option, value}` (see the comment at the top of `dictionary.js`). A new picture must stay single-tone, square-cornered and clear on its own: propose it before adding it.

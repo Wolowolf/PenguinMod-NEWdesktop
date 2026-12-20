@@ -3,6 +3,12 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 497 — Compacted blocks always in symbols (2026-12-20)
+- Asked: use every symbol of symbols mode in compacted blocks, in words mode too; take everything finished or decided off the "Compact short forms: decisions" page.
+- Changed: section 480 (GUI f96411e); BLOCK-WORDING.md, COMPACT-SHORT-FORMS.md; the page keeps the 14 open rules. To reverse: revert the fork commit + upstream.json.
+- Verified: test app: 432 palette blocks compacted in both modes read the same (6 differ only by random colours); a script compacted and unpacked in words mode; German stays in words · Not verified: the extensions not in the 13 loaded; the decisions page was not opened after the edit
+- Result after build: assumed working
+
 ### Session 496 — Key blocks without "key", "spacebar" (2026-12-20)
 - Asked: open padlock for "unlocked" if linked to the locked blocks; remove the keycap and the word "key" (not for encryption / translation); "spacebar" instead of ␣.
 - Changed: section 479 (Blocks b660821, VM 3ecca76, GUI 67e7015); "any" reads "any key". "unlocked" left as a word: only Steam achievements use it. To reverse: revert the 3 fork commits + upstream.json.
