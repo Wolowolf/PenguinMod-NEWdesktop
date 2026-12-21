@@ -14,10 +14,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 499 — Block texts and code made to agree (2026-12-21)
-- Asked: fix every block whose text does not match what it does (wording and/or code), check the Box2D distance 0 case, re-check the "touching x y bounce" claim against the hitbox system.
-- Changed: section 481 (VM 1c0a98b, Blocks da68fd4): 13 texts reworded (copy to clipboard, for each from 1 to, delete first N items of, phone or tablet, ID and name of sprite with, orbit, in front of, scripts started, is safe integer, Mbit/s, is true, format fraction); 15 code fixes (bounce by hitbox instead of costume pixels, uppercase = first character any alphabet, replace keeps "$", shift ignores ≤0, Box2D distance with 0, seeded random sequence, Sound Waves pitch shift, Color Master mix/softness, file size in bytes, Variables Expanded "=", days in month this year). To reverse: revert the PR.
-- Verified: test app: each fixed block answered as expected (list in archive); compiler proofs: fuzz ×3 nothing new, block-eq 473 blocks identical in every mode, regress only the known Music failure · Not verified: Sound Waves heard (pitch read back only), the bounce seen on screen
+### Session 500 — More block texts and code made to agree (2026-12-21)
+- Asked: fix the 8 Lighting/MIDI mismatches of the second search and the useful "smaller differences" of the first one.
+- Changed: section 482 (VM 160cb7f, Blocks bf2a010): spot light touching (angle wrap, half cone), "center of [SPRITE] in light"; MIDI devices from 1, "device channels" deleted, pads = channel 10, notes by channel per channel, last 0 notes = none; text index/count ignore case and empty text; is number/is text with empty text; list "number of" uses "="; "[sin] [N] in radians"; "current [day of month]". To reverse: revert the PR.
+- Verified: test app: each block answered as expected (archive); proofs: fuzz ×3 ok, block-eq 471 identical, regress only the known Music failure · Not verified: a real MIDI device, the light seen on screen
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
