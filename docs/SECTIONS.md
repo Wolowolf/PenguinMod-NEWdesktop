@@ -470,3 +470,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 479 stage palette: 15 extension blocks without effect on the stage hidden there, 14 Pen+ blocks that work there shown (VM)
 - 479 no "key" beside a key menu, "any key", "spacebar" instead of ␣; keycap picture removed (Blocks, VM, GUI)
 - 480 compacted blocks always use every symbol and picture of symbols mode, in words mode too (GUI)
+- 481 block texts and code made to agree: 13 texts reworded, 15 blocks fixed (bounce by hitbox, shift list, distance 0, seeded random…) (VM, Blocks)

@@ -49,7 +49,7 @@ Pictures (section 429): `ICONS` in `dictionary.js`, 16 x 16 grid, plain filled s
 To add a third "custom" mode later: `choiceFor(concept)` in `userscript.js` is the single place that decides word or symbol per concept; a custom mode only has to return a per-concept choice (or a user text/picture) there.
 
 ## Nothing the shape already says (section 473)
-- **Booleans (hexagon):** no "?" at the end. No leading "is" / "does" / "can" when the rest still reads as a condition (`typing`, `[NUM] even`, `[list] empty`, `[variable] exists`, `[COLOR] matches [COLOR2]`, `[TYPE] named [NAME] exists`). Keep it where the rest would read as a value or a name (`is clone`, `[X] is number`, `is float [A]`, `is safe number [A]`, `is [NUM] a prime number`, `can use dictation`).
+- **Booleans (hexagon):** no "?" at the end. No leading "is" / "does" / "can" when the rest still reads as a condition (`typing`, `[NUM] even`, `[list] empty`, `[variable] exists`, `[COLOR] matches [COLOR2]`, `[TYPE] named [NAME] exists`). Keep it where the rest would read as a value or a name (`is clone`, `[X] is number`, `is float [A]`, `is [NUM] a prime number`, `can use dictation`).
 - **Reporters:** no leading "get" / "get the" (`position [INDEX] behind [NAME]`). "last", "generate" and "convert" stay: they carry meaning.
 - Commands and hats keep their verb / "when". Menu items are not covered.
 
@@ -61,7 +61,7 @@ Drop a word only if nothing is lost; keep it when it tells two blocks apart or m
 - **No "all" on reporters** that list things (`papers`, `animations`). Kept on commands (`delete all`) and next to a single one (`all notes playing` / `first note playing`).
 - **No colon before an input** (`go to x [X] y [Y]`, `width [W] height [H]`). Kept for the vector prefixes `V2:` / `V3:` / `Q:`.
 - **Hats:** no "is" before what happens (`when MIDI paused`). **Possessives:** no `'s` (`pen square [X]`, `area of triangle …`).
-- **Booleans:** the value first (`[NUM] is integer`, `[A] is float`).
+- **Booleans:** the value first (`[NUM] is integer`, `[A] is float`, `[A] is safe integer`).
 - **Everyday words:** no abbreviation or sign only programmers or mathematicians know (`vector`, not `V`; `number of`, not `#`; `triangle`, not `tri`; `function`, not `func`).
 - **delete / remove / close:** `delete` = it no longer exists; `remove … from` = taken out of something; `close` = no longer open (popups, archives).
 - **Spelling:** `data URL`, `JSON`. Menus say `myself`, not `this sprite`.
