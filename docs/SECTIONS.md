@@ -479,3 +479,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 487 sections 244 and 247 removed: no measurable speed gain; types forgotten after custom block calls and extension blocks (VM)
 - 488 The newest project load wins, a hung one no longer blocks; Cancel button on the loading screen after 5 s (VM, GUI)
 - 489 "return" / "stop this script" end the right script, also in branches; no answer = empty text; typed digits in a list's text without spaces (VM)
+- 490 undo/redo of a custom block edit no longer breaks the block; removed inputs leave nothing in the saved project (Blocks, VM)
