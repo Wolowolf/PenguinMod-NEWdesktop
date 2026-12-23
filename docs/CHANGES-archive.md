@@ -3,6 +3,13 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 516 — Improvements counted for the trailer (2026-12-23)
+- Asked: categories for trailer numbers ("204 new features"), kept in a doc in 7 categories; from now on every tweak adds its own numbers.
+- Changed: new `docs/IMPROVEMENT-COUNTS.md` (totals, rules, one row per tweak); CLAUDE.md and PROCEDURES.md; `tweak.mjs finish` (outside the repo) has a `== counts` part, required, that adds the row and the totals. To reverse: revert this pull request (without the doc the script asks for nothing).
+- Counted: everything up to section 489 by hand from the one-line summaries (1,366 things, loosely), then sections 490 to 498 from their session entries: 1,383 in all.
+- Verified: the script in a throwaway repo (first run, second run, none, missing part, wrong name, zero, no doc) · Not verified: bugs named only in the detailed entries before section 490 are not counted
+- Result: docs only, no build
+
 ### Session 515 — Edge-activated hats follow the run order (2026-12-23)
 - Asked: make edge-activated hats of different types that start in the same frame follow the order numbers on the hats (open point of Session 504).
 - Changed: section 498 (VM ed798e0), details in docs/SECTIONS-details.md; docs/EXTENSION-RISKS.md "Frame loop and timing"; docs/PROCEDURES.md (two new local checks). To reverse: revert the fork commit + upstream.json.
