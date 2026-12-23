@@ -27,6 +27,7 @@ Full speed in background · frames above refresh rate · fixed time step (determ
 - Change frame rate / turbo mode: `runtimeoptions` · `SPscenes`.
 - Own timers outside the frame loop (`requestAnimationFrame`, screen rate, not project rate): `pmEventsExpansion` · `g1nxIrisText` (character animations), `beatSync`.
 - Order the sprites run in (section 485: `runtime.executableTargets`, no longer the layer order): only `SPscenes` (makes clones itself: `addTarget(clone, maker)`); Layer Control no longer changes it.
+- Click and scroll scripts (section 486: `runtime.queueHats`, started at the beginning of the next frame, after `RUNTIME_STEP_START`, before the edge-activated hats): `pmEventsExpansion` ("when [sprite] clicked") · `pmInputMap` (its "click mouse" block posts to `ioDevices.mouse`: the clicked sprite's scripts now start one frame later, like a real click). Hats extensions start themselves from browser events (clipboard, `gsaWebsocket`, `localstorage`, …) still start at once, between two frames. The extensions of a project start one after another in the project's order.
 - Read the project clock's pause state: `pmAnimation` · `SPpartEngine` (`clock._paused`).
 
 ## Drawing (renderer)

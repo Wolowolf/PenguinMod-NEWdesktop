@@ -15,10 +15,11 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 503 — Sprite run order separate from the layers (2026-12-23)
-- Asked: scripts run in an own, saved sprite order instead of the layer order; a menu entry next to Variables with a grid of all sprites to drag into order.
-- Changed: section 485 (VM 772ebc1, GUI 1351109): new sprites run last, clones right after their maker, the stage last; "Run order" entry under Variables in the category list opens the panel over the code area. To reverse: revert both fork commits + upstream.json.
-- Verified: flag scripts run in the panel's order whatever the layers do, clones, save + reopen, dragging, odd data; equality test against the engine without the change: 0 of 3,498 jobs differ, page test only the known unstable canvas border blocks · Not verified: packaged game
+### Session 504 — Click and scroll scripts start at the beginning of a frame (2026-12-23)
+- Asked: scripts started by clicks and scrolling wait for the next frame and follow the run order; decide where broadcast and clone scripts land and make that the same on every run.
+- Changed: section 486 (VM 0cc9f24): queue started just before the edge-activated hats, sorted by sprite, priority, y, x, id. Broadcast and clone scripts keep joining at the end of the list (same frame, after everything already running); a running receiver restarts at its place. Extensions now start in the project's order, not in the order their files arrive. To reverse: revert the fork commit + upstream.json.
+- Verified: order identical in 4 rounds with input and extension files arriving in different orders (it differed before); stop, green flag, pause, deleted clone, 500 clicks, dragging; equality test 0 of 3,498 jobs differ, page test only the known unstable blocks; benchmark: no slowdown in 5 projects (3 runs) · Not verified: packaged game
+- Open: edge-activated hats of different types still start type by type, so priority counts only within one hat type there.
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
