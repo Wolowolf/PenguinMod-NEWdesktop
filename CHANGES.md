@@ -15,11 +15,12 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 515 — Edge-activated hats follow the run order (2026-12-23)
-- Asked: edge-activated hats of different types (when anything, when timer >, extension hats) that start in the same frame follow the order numbers too.
-- Changed: section 498 (VM ed798e0): their scripts are sorted by sprite, priority, y, x, id across all hat types; sorting shared with the click queue (section 486). To reverse: revert the fork commit + upstream.json.
-- Verified: right order for 3 hat types in 3 targets, with clones, stop, pause, still running scripts; 520 frames of a hat-heavy project: same scripts in every frame; equality test 0 jobs differ, page test only the known unstable blocks; cost of the hat check unchanged (measured in turns in one page) · Not verified: the ordinary before/after benchmark was unreliable (PC busy); packaged game
-- Result after build: assumed working
+### Session 516 — Improvements counted for the trailer (2026-12-23)
+- Asked: categories for trailer numbers ("204 new features"), kept in a doc in 7 categories; from now on every tweak adds its own numbers.
+- Changed: new `docs/IMPROVEMENT-COUNTS.md` (totals, rules, one row per tweak); CLAUDE.md and PROCEDURES.md; `tweak.mjs finish` (outside the repo) has a `== counts` part, required, that adds the row and the totals. To reverse: revert this pull request (without the doc the script asks for nothing).
+- Counted: everything up to section 489 by hand from the one-line summaries (1,366 things, loosely), then sections 490 to 498 from their session entries: 1,383 in all.
+- Verified: the script in a throwaway repo (first run, second run, none, missing part, wrong name, zero, no doc) · Not verified: bugs named only in the detailed entries before section 490 are not counted
+- Result: docs only, no build
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
 
