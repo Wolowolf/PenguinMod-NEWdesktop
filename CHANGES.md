@@ -15,12 +15,11 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 502 — Shorter forms in compacted blocks (2026-12-23)
-- Asked: build the short forms marked Yes on the "Compact short forms: decisions" page, keep pictures for sprite, costume… for later; then, from another conversation, release it.
-- Changed: section 484 (GUI 7db0aa1): and → &, character → char, number → # (not "number of"), angle → ∠, magnitude², px / % / min / h after an input; no "when" on hats, no "do" before a mouth, no "color" beside its swatch. Compacted blocks only, English only. Every rule in `docs/COMPACT-SHORT-FORMS.md` is now marked Yes or No. To reverse: revert the fork commit + upstream.json.
-- Verified: production build in the test app: all 1,814 blocks (85 extensions) compacted, only the intended words changed; custom block texts, variable and list names keep their words; "for each item in list" and unpacking right; not applied in German · Not verified: other languages one by one, "%", "min", "h" (no block uses them)
+### Session 503 — Sprite run order separate from the layers (2026-12-23)
+- Asked: scripts run in an own, saved sprite order instead of the layer order; a menu entry next to Variables with a grid of all sprites to drag into order.
+- Changed: section 485 (VM 772ebc1, GUI 1351109): new sprites run last, clones right after their maker, the stage last; "Run order" entry under Variables in the category list opens the panel over the code area. To reverse: revert both fork commits + upstream.json.
+- Verified: flag scripts run in the panel's order whatever the layers do, clones, save + reopen, dragging, odd data; equality test against the engine without the change: 0 of 3,498 jobs differ, page test only the known unstable canvas border blocks · Not verified: packaged game
 - Result after build: assumed working
-- Open: the three gallery copies on GitHub can be deleted (needs the owner's sign-in with the right to delete)
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
 

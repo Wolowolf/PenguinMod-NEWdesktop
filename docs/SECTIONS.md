@@ -474,3 +474,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 482 more text/code mismatches: Lighting spot cone, MIDI pads/devices/channels, text index/count case, is number/text, list count, radians (VM, Blocks)
 - 483 every extension in one folder, one registry, one library list; galleries, extension addresses and sandbox code removed (VM, GUI, Packager, app)
 - 484 compacted blocks: & for and, char, #, ∠, magnitude², px/%/min/h; no "when" on hats, no "do" before a mouth, no "color" beside its swatch (GUI)
+- 485 sprites run in an order of their own, not the layer order; "Run order" entry under Variables to change it by dragging (VM, GUI)

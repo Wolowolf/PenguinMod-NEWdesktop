@@ -26,6 +26,7 @@ Full speed in background · frames above refresh rate · fixed time step (determ
 - Read frame rate / step time: `videoSensing` · core Sensing "delta time" / "fps" (section 371, from the removed `XeroName/Deltatime`: `1 / framerate` or measured time) · `runtimeoptions`, `ShovelUtils` · `pmAnimation` (section 463: `runtime.pmDeltaTime`, the core Sensing measurement) · `Tune-Shark-V3` (`runtime.currentStepTime`), `SPscenes`.
 - Change frame rate / turbo mode: `runtimeoptions` · `SPscenes`.
 - Own timers outside the frame loop (`requestAnimationFrame`, screen rate, not project rate): `pmEventsExpansion` · `g1nxIrisText` (character animations), `beatSync`.
+- Order the sprites run in (section 485: `runtime.executableTargets`, no longer the layer order): only `SPscenes` (makes clones itself: `addTarget(clone, maker)`); Layer Control no longer changes it.
 - Read the project clock's pause state: `pmAnimation` · `SPpartEngine` (`clock._paused`).
 
 ## Drawing (renderer)
