@@ -15,10 +15,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 514 — Run order as a tab (2026-12-23)
-- Asked: the "Run order" entry belongs next to the [x] Variables tab, not under the Variables block category (Session 503 had taken the other reading).
-- Changed: section 497 (GUI 5a24462): fifth tab "Run order" with the same panel; category list entry and its code deleted. To reverse: revert the GUI commit + upstream.json.
-- Verified: dragging, selecting a sprite, stage selected, quick tab switching, a tab switch during a drag, the Scenes tab next to it, light and dark theme · Not verified: lines at a display scale other than 1.4
+### Session 515 — Edge-activated hats follow the run order (2026-12-23)
+- Asked: edge-activated hats of different types (when anything, when timer >, extension hats) that start in the same frame follow the order numbers too.
+- Changed: section 498 (VM ed798e0): their scripts are sorted by sprite, priority, y, x, id across all hat types; sorting shared with the click queue (section 486). To reverse: revert the fork commit + upstream.json.
+- Verified: right order for 3 hat types in 3 targets, with clones, stop, pause, still running scripts; 520 frames of a hat-heavy project: same scripts in every frame; equality test 0 jobs differ, page test only the known unstable blocks; cost of the hat check unchanged (measured in turns in one page) · Not verified: the ordinary before/after benchmark was unreliable (PC busy); packaged game
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
