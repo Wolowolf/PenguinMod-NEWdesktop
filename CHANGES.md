@@ -15,11 +15,11 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 509 — Undo and redo of a custom block edit fixed (2026-12-23)
-- Asked: can users hit the redo error seen in Session 466 through the normal dialog; fix it if so.
-- Yes, with one edit: adding an input, then Ctrl+Z, Ctrl+Y stopped halfway; undoing the removal of an input disconnected the parameter and changed the script's result.
-- Changed (section 490, Blocks and VM): undo and redo restore the definition, every use and the blocks in the inputs; also fixed: a second undo after a redo tore blocks out, quick redos left the engine with the old block, the typed value under a block was lost, removed inputs left checkboxes in the saved project. To reverse: revert the commit (the fork commits stay).
-- Verified: 21 cases through the dialog, with and without My Blocks+ (0 of 19 passed before); once with real mouse and keys; saving 1,128 local projects: only leftovers differ · Not verified: the full equality test (only My Blocks+ was run: no change to how blocks run)
+### Session 510 — Turbo mode: no more far too long frames (2026-12-23)
+- Asked (by the session that started this one): lower section 251's limit so a frame whose work suddenly gets heavy no longer runs far too long.
+- Found: the long frame exists only in turbo mode now (since section 363 a normal frame is one step per script).
+- Changed (section 491, VM): the scheduler reads its clock at least every 8 rounds instead of 64. To reverse: revert the VM commit.
+- Verified: longest frame when work turns heavy late in a frame, worst of 12: 129 → 35 ms (clock read every round: 26 ms); a light loop keeps about four fifths of the gain (1.50 instead of 1.64 times); table in `docs/BENCH-BASELINE.md` "Scheduler clock limit"; equality test 1,215 blocks identical (7 page blocks differ by a canvas-size flake that also comes with the old limit) · Not verified: a packaged game (ordinary VM change)
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)

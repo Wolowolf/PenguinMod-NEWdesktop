@@ -236,7 +236,7 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 248 a custom block calling itself calls its own compiled function by name, not through thread.procedures (VM)
 - 249 the compiler is looked up once, not on every thread start (VM)
 - 250 the thread loop skips the four per-thread event lookups when nobody listens to them (VM)
-- 251 the scheduler reads its work-time clock every few ticks (adaptive, at most 64) instead of before every tick (VM)
+- 251 the scheduler reads its work-time clock every few ticks (adaptive, at most 8 since 491) instead of before every tick (VM)
 - 252 thread start and the scheduler loop skip unheard events, empty procedure objects and a field-based loop index (VM)
 - 253 top-level scripts that never pause run as plain functions, not generators; "stop all" / "delete this clone" in a custom block no longer pause (VM)
 - 254 cloning copies effects and the speech-bubble state without JSON, IDs are built by concatenation: faster clone creation (VM)
@@ -480,3 +480,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 488 The newest project load wins, a hung one no longer blocks; Cancel button on the loading screen after 5 s (VM, GUI)
 - 489 "return" / "stop this script" end the right script, also in branches; no answer = empty text; typed digits in a list's text without spaces (VM)
 - 490 undo/redo of a custom block edit no longer breaks the block; removed inputs leave nothing in the saved project (Blocks, VM)
+- 491 turbo mode: a frame whose work suddenly gets heavy ends sooner (the scheduler's clock is read at least every 8 ticks, not 64) (VM)
