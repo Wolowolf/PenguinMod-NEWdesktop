@@ -15,13 +15,13 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 507 — Study: project-wide types are not worth building (2026-12-23)
-- Asked: could the compiler treat a variable as a number everywhere, also after a pause, when the whole project only ever gives it numbers? Study only.
-- Verdict: no, also for packaged games only. The agreed rule asked for clearly more than 10 %; the upper limit is 1.01 times on ordinary "forever" loops, 1.02 (warp timer on) to 1.06 times (off) on ScratchBench. The raycaster gains 1.11 times with the timer on, nothing with it off.
-- Most variables do qualify (saga 22 of 22), but only two real games were on this PC and none of the owner's: thin evidence, not what decides.
-- Changed: only docs (`docs/BENCH-BASELINE.md` "Project-wide types", one line in `docs/PROCEDURES.md`); new local tools `bench\project-types-*`. To reverse: revert the commit.
-- Verified: measured in the test app with types forced into the compiler · Not verified: a packaged game's speed, the owner's own projects
-- Result after build: nothing to build (only .md files)
+### Session 508 — TurboWarp's failing test projects: causes found, custom block "return" fixed (2026-12-23)
+- Asked: why five of TurboWarp's test projects fail; fix the real bugs; check our own "return".
+- Of the five, two were one real bug (text of a list of typed digits had spaces), two are damaged files (a variable without id, which the editor never makes), one is on purpose (hexagon blocks always answer true or false). `order-library-reverse` fails since section 485, on purpose.
+- Checking "return" found five more real bugs, all fixed (section 489): "return" outside a custom block left the script running forever; a stacked custom block's answer ended the calling block; "stop this script" / "return" in a branch did not end the right script; no "return" reached gave "undefined"; a block calling itself inside another custom block's input did not compile.
+- Changed: VM only. To reverse: revert the commit (the fork commit stays).
+- Verified: 7 new self-checking projects pass (4 of them failed before), regression set with the timer on and off, 4 fuzz runs, equality test of all extension blocks · Not verified: a packaged game
+- Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
 
