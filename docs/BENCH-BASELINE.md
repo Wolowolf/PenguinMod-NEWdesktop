@@ -539,3 +539,21 @@ Before = `--set pmNoDirectHats`, after = none, same build, 3 runs. Raw: `bench\r
 
 - ScratchBench (warp timer off, switch set in the page): old 70,636 / 70,390, new 70,561 / 69,818: no real change (few hats).
 - With sections 63 / 127 / 128 skipping unchanged hats, the gain shows only for hats checked every frame (mouse, keys, timer, "every [] frames", hats without `pmEdgeHat`).
+
+## Scheduler clock limit (Session 510, section 491, on section 251; `bench\clock-cap-probe.mjs`, `bench\clock-cap\sched.sh`)
+
+How many ticks `stepThreads` may run between two reads of its clock. **Turbo mode only**: since section 363 a frame outside turbo is one tick, so the limit does nothing there (longest frame 2.4 / 2.3 ms with limit 1 / 64; ScratchBench `sched_*` 1.000 / 1.002). VM `006413e`, same build, limit switched in the page, limits alternating, warm-up discarded, 30 FPS (work time 25 ms). "Longest frame": a loop turns heavy at 85% of a frame, 12 times per limit, median / worst. Rounds per ms: a light "forever" loop, median of 5. ScratchBench: its 8 `sched_*` tests in turbo mode, warp timer off, geometric mean of the medians of 4 runs, against limit 1.
+
+| Limit | Longest frame, 2.1 ms per round | Longest frame, 5.1 ms per round | 1 light script | 10 light scripts | ScratchBench `sched_*` (looptick alone) |
+|---|---|---|---|---|---|
+| 1 (every tick) | 25.9 / 26.3 ms | 25.7 / 28.7 ms | 1.00 (10,584) | 1.00 (3,975) | 1.00 (1.00) |
+| 4 | 26.3 / 27.7 | 29.1 / 40.3 | 1.38 | 1.14 | 1.036 (1.16) |
+| **8 (chosen)** | 26.8 / 35.1 | 39.5 / 54.6 | 1.50 | 1.16 | 1.052 (1.24) |
+| 16 | 35.6 / 47.9 | 56.4 / 89.2 | 1.57 | 1.21 | 1.053 (1.24) |
+| 32 | 48.5 / 69.5 | not measured | 1.62 | 1.19 | not measured |
+| 64 (before) | 75.3 / 129.4 | 140.3 / 252.5 | 1.64 | 1.20 | 1.061 (1.26) |
+
+- 8 keeps about four fifths of the gain; the worst case is about 8 heavy rounds beyond the work time instead of 64. The frames after the long one are normal with every limit (25.1 to 25.3 ms).
+- Only looptick is clearly above the noise in ScratchBench (whole runs of one limit differ by up to 4%).
+- Turning heavy at a third of the frame (2.1 ms per round), worst: limit 1 26.3, 8 26.6, 16 32.0, 32 62.2, 64 115.0 ms.
+- At 60 FPS (work time 12.5 ms, 2.1 ms per round, turning heavy at 85%), median / worst: limit 1 14.0 / 14.8, 8 19.5 / 24.5, 64 55.1 / 103.2 ms.
