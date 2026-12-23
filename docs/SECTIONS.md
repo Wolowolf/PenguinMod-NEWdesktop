@@ -488,3 +488,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 496 warp timer: loops pause outside of their rounds, 1.7 times the speed with the timer on (VM)
 - 497 "Run order" is a tab after the [x] Variables tab, no longer an entry in the category list (GUI)
 - 498 edge-activated hats of different types that start in the same frame follow the run order (VM)
+- 499 warp timer: custom blocks that call custom blocks with loops, 2.8 times the speed; 3 fixes to 496 (VM)

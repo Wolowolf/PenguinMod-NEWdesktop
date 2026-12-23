@@ -437,6 +437,16 @@ VM `0cc9f24`, same build, switch on (section off) against off (as shipped). Both
 - With 3 runs the smallest change these projects can show is about 3 to 10%; a smaller gain or loss cannot be ruled out.
 - **Compile time** (every script, warp timer off, with the section → without): ScratchBench 92.7 → 91.0 ms (244), 92.7 → 93.2 (247); saga 367 → 367 and 369 ms; project 37 (264,005 blocks, pictures made tiny) 2,438 → 2,441 and 2,475 ms. Timer on: ScratchBench 61.1 → 58.4 ms (244), otherwise within the spread.
 
+## Warp timer: custom blocks that call custom blocks with loops (Session 517, section 499)
+
+- **In the test app, 10 small cases** (`bench\warp-timer\calls-app.mjs`, same build, old form with `runtime.pmNoQuickCalls`, two runs the same within 7 %), times the speed of the old form with the timer on: three custom blocks deep 4.8, recursion that branches 4.8, a custom block without a loop between two with loops 4.3, a small loop called in a loop 3.7, a custom block that returns a value 3.6, prime test 3.0, expression parser 2.6, quicksort 2.4, long loops called 1.2, search in a list 1.05; average 2.80. With the timer off the same cases reach 4.1, so about two thirds of that speed (before: one quarter).
+- **From the VM source, against the version before** (`cb.sh`): average 2.73, timer off 3.49.
+- **ScratchBench, warp timer on** (`s517-old`, `-new`, `-old2`, `-new2`): app_ast 1.72 and 1.72 (the only test of this kind), math_mandel 0.88 and 0.88 (the loop's code is the same, only the function around it is a plain one; not seen from the VM source: 1.00), the total 1.05 and 1.01. Timer off: unchanged code.
+- **Whole projects** of `bench\projects` with custom blocks (5, 27, 28, 30): the same time per frame with all three settings: they spend it on drawing and small scripts. There is no large real project with nested custom blocks in the test folder.
+- **What costs what:** `yield*` into a custom block's generator costs far more than a plain call, even when nothing ever pauses; the plain function answers "not finished" only when the clock says so, and only then generators are made, one for each unfinished call.
+- **Compiling:** the same time as before (ScratchBench 143 / 104 / 100 / 90 against 149 / 105 / 106 / 87 ms for four loads), although such custom blocks are written twice (code 343 → 479 kB): the second form takes over the first one's loops, and short loops are written once.
+- **Tried and dropped:** see the archive, Session 517.
+
 ## Warp timer with its pauses outside of the rounds (Session 513, section 496)
 
 - **In the test app, ScratchBench, warp timer on** (same build, old form with `runtime.pmNoPauseOutside`, two pairs in turn; raw: `bench\scratch-bench\results\s513-*.json`): 10,620 → 18,795 and 10,583 → 18,186 points, 1.77 and 1.72 times. By group (both pairs): loops 4.9 / 4.4, variables 2.7 / 2.4, math 1.6 / 1.6, text 1.4 / 1.5, lists 1.4 / 1.4, algorithms 1.7 / 1.8, apps 1.6 / 1.5, scheduler 1.0. Single tests: app_life 3.3, algo_matmul 2.7 to 2.9, algo_sieve 2.7, app_raycast 2.3, algo_primes 2.2, algo_sort 1.3 to 1.7, app_brainfuck 1.3; unchanged: app_ast, algo_fib, algo_ack, app_projection (0.93 / 1.06), str_contains, list_search, list_insdel. Every checksum the same.
@@ -444,7 +454,7 @@ VM `0cc9f24`, same build, switch on (section off) against off (as shipped). Both
 - **What costs what** (loops written by hand, app's V8): a `yield` anywhere in a loop keeps the engine from holding variables in registers (222 → 500 million rounds/s once it is outside); a clock call in the loop costs too, even when it hardly ever runs, and 60 ns when it does; counting every round 0.3 to 0.6 ns.
 - **Tried and dropped:** guards inside the loops to jump back in (1.3 times only: they spoil the types); counting the length of every text that is converted to a number (list_read 0.35, matmul 0.65 of the speed without; replaced by measuring how long the work took); reading the clock every 30,000 instead of 100,000 units (about 0.92).
 - **Compiling** warp loops takes longer: ScratchBench, nearly only such loops, 85 scripts: 20 to 40 → 90 to 200 ms once per load, code 134 → 337 kB; loops nested 2 to 6 deep 3 to 7 ms instead of 1.
-- **Not sped up:** loops that call a custom block which has a loop of its own (app_ast, recursion), loops with extension blocks, broadcasts, clones or "exit loop".
+- **Not sped up here:** loops that call a custom block which has a loop of its own (app_ast, recursion: done in Session 517, below), loops with extension blocks, broadcasts, clones or "exit loop".
 
 ## Four compiler speedups from TurboWarp / MistWarp, one left out (Session 512, sections 492 to 495)
 

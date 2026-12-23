@@ -4,12 +4,12 @@
 |---|---|---|
 | full feature rethinking | rethinks | 30 |
 | new features | features | 204 |
-| bugfixes | bugfixes | 199 |
-| optimizations | optimizations | 163 |
+| bugfixes | bugfixes | 202 |
+| optimizations | optimizations | 164 |
 | QOL improvements | qol | 265 |
 | cleanups | cleanups | 486 |
 | security measures | security | 36 |
-| all improvements | total | 1383 |
+| all improvements | total | 1387 |
 
 ## How to count
 
@@ -39,3 +39,4 @@ The first row was counted by hand from the one-line summaries (`docs/SECTIONS.md
 | tweak/smarter-warp-timer | Warp timer: loops pause outside of their rounds | 0 | 0 | 1 | 1 | 0 | 0 | 0 |
 | tweak/run-order-tab | Run order as a tab | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | tweak/edge-hat-run-order | Edge-activated hats follow the run order | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| tweak/warp-timer-custom-blocks | Warp timer: custom blocks that call custom blocks stay fast | 0 | 0 | 3 | 1 | 0 | 0 | 0 |
