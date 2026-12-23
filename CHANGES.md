@@ -15,12 +15,11 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 505 — Two compiler steps without a speed gain removed (2026-12-23)
-- Asked: measure sections 244 and 247 (variable types kept across custom block calls / after extension blocks), remove what gains nothing.
-- Changed: both removed, section 487 (VM 7db3540): no measurable gain in 13 projects, ScratchBench or compile time. To reverse: revert the fork commit + upstream.json.
-- Verified: compiled code of 213 projects equals the old build with both switched off; fuzz test 5 runs nothing new; equality test 0 of 1,215 blocks differ; page test only the known unstable canvas border blocks · Not verified: gains or losses below about 3 to 10%
-- Test tools repaired (local): ScratchBench froze the app ("days since 2000" is gone); four checks meant for "warp timer off" ran with it on since 2026-12-10; My Blocks+ falsified later code comparisons.
-- Open: 2 regression projects fail against the old baseline since earlier sections (Music removed; `order-library-reverse`, probably section 485's run order, not looked into).
+### Session 506 — A project load that hangs no longer blocks later ones (2026-12-23)
+- Asked: a load that neither finishes nor fails blocked every later load until a restart (gap in section 227).
+- Changed: section 488 (VM 573071c, GUI 4307468): the newest load wins, the older one is cancelled and thrown away; no time limit. New button "Cancel and Open a New Project" on the loading screen after 5 s. To reverse: revert both fork commits + upstream.json.
+- Fixed on the way: a late-registering extension that fails made the load wait forever; a file that failed to open became the Save target of the project still open and cleared its "unsaved changes"; a load that failed late left an empty editor.
+- Verified: hang reproduced on the old build, gone now (picture, sound, font, extension, decoding); section 227 cases; start, restore point, 106 MB project, packaged game, equality test · Not verified: how often a real load hangs
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
