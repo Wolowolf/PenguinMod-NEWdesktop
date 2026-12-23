@@ -15,12 +15,13 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 506 — A project load that hangs no longer blocks later ones (2026-12-23)
-- Asked: a load that neither finishes nor fails blocked every later load until a restart (gap in section 227).
-- Changed: section 488 (VM 573071c, GUI 4307468): the newest load wins, the older one is cancelled and thrown away; no time limit. New button "Cancel and Open a New Project" on the loading screen after 5 s. To reverse: revert both fork commits + upstream.json.
-- Fixed on the way: a late-registering extension that fails made the load wait forever; a file that failed to open became the Save target of the project still open and cleared its "unsaved changes"; a load that failed late left an empty editor.
-- Verified: hang reproduced on the old build, gone now (picture, sound, font, extension, decoding); section 227 cases; start, restore point, 106 MB project, packaged game, equality test · Not verified: how often a real load hangs
-- Result after build: assumed working
+### Session 507 — Study: project-wide types are not worth building (2026-12-23)
+- Asked: could the compiler treat a variable as a number everywhere, also after a pause, when the whole project only ever gives it numbers? Study only.
+- Verdict: no, also for packaged games only. The agreed rule asked for clearly more than 10 %; the upper limit is 1.01 times on ordinary "forever" loops, 1.02 (warp timer on) to 1.06 times (off) on ScratchBench. The raycaster gains 1.11 times with the timer on, nothing with it off.
+- Most variables do qualify (saga 22 of 22), but only two real games were on this PC and none of the owner's: thin evidence, not what decides.
+- Changed: only docs (`docs/BENCH-BASELINE.md` "Project-wide types", one line in `docs/PROCEDURES.md`); new local tools `bench\project-types-*`. To reverse: revert the commit.
+- Verified: measured in the test app with types forced into the compiler · Not verified: a packaged game's speed, the owner's own projects
+- Result after build: nothing to build (only .md files)
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
 

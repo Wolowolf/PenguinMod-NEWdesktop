@@ -411,7 +411,7 @@ The sizes of costs are measured; every gain below is a guess until built.
 | done | Fewer GC pauses (section 173) | 27: the lost frame at 26.5 s gone; 25: garbage 2.3 → 0.8 MB per frame, GC 3.1 → 1.4 ms/s | measured |
 | done | Faster start (section 174, Session 187) | editor cold start 4.2 → 3.05 s; game 1.83 → about 1.6 s | measured, see "Start-up" |
 | done | Collision grid (section 190) | project 47: work 100.7 → 5.2 ms; earlier "1.0 ms" evidence could not show it (one candidate) | measured, see "Collision grid" |
-| 7 | Typed variables / number lists (speed) | raycaster scripts 1.1 ms | measured: small |
+| no | Typed variables / number lists (speed) | upper limit: ordinary "forever" loops 1.01 times, ScratchBench 1.02 to 1.06 times | measured, not worth it: see "Project-wide types" |
 | 8 | Custom block inlining | 27,000 calls 0.7 ms | measured: small |
 | done | A custom block calling itself calls its own function by name (section 248, Session 267) | ScratchBench algo_fib +22–29%, algo_ack +13–20% (3 pairs in the app); one call 4.2 → 3.5 ns (fib), 5.6 → 4.7 ns (ack). Not worth it, measured: leaving out the `thread.spoofing` check (±0) and remembering other custom blocks' functions (app_ast ±0) | measured |
 | 9 | Worker for rendering | at most draw's 2.1 ms in 25 | gain limit measured: small now; large change |
@@ -436,6 +436,49 @@ VM `0cc9f24`, same build, switch on (section off) against off (as shipped). Both
 - **247, projects** (ms per frame or work ms): timer off 120 54.72 → 55.15, 22 10.62 → 10.55, 52 26.00 → 26.47, 55 101.56 → 102.16, 58 29.54 → 29.36, 126 0.05 → 0.05: no real change (marked UNRELIABLE: 35% load before the second half, the load during the runs was equal). 121 and 24 repeated twice on an idle PC: 121 8.21 → 8.17 and 8.13 → 8.07, 24 5.98 → 5.96 and 5.74 → 6.07: no real change. Timer on, all but 126 between -2.6% and +3.9%: no real change (UNRELIABLE for the same reason).
 - With 3 runs the smallest change these projects can show is about 3 to 10%; a smaller gain or loss cannot be ruled out.
 - **Compile time** (every script, warp timer off, with the section → without): ScratchBench 92.7 → 91.0 ms (244), 92.7 → 93.2 (247); saga 367 → 367 and 369 ms; project 37 (264,005 blocks, pictures made tiny) 2,438 → 2,441 and 2,475 ms. Timer on: ScratchBench 61.1 → 58.4 ms (244), otherwise within the spread.
+
+## Project-wide types (Session 507, study only: verdict NO, nothing built)
+
+The idea: a variable that every block in the project only ever sets to a number counts as a number everywhere, also after a pause; the same for lists. The rule agreed beforehand: worth building only if most variables in real projects qualify and hand-edited projects gain clearly more than 10 %. The gain fails, so the answer is no, also for packaged games only. Code: VM `573071c` (sections 244 and 247 already removed).
+
+**How many qualify** (measured, `bench\project-types-scan.cjs`; strict = provable with little work, lenient = also items of number lists and custom block inputs that get a number in every call). Only two real games were on this PC and no project of the owner, so this half rests on thin evidence; it does not decide the verdict.
+
+| Project | Variables strict / lenient | Lists strict / lenient | Why the others do not |
+|---|---|---|---|
+| saga (real, 12,816 blocks) | 22 of 22 / 22 | 1 of 1 / 1 | - |
+| pen-dolphin-3d (real, small) | 13 of 13 / 13 | none | - |
+| Simple3D template (example file) | 5 of 5 / 5 | none | - |
+| ScratchBench | 91 / 101 of 108 | 14 / 21 of 22 | item of a list 11, starting value is text 7, text typed in 5, custom block input 5, text 4, set to another such variable 4 |
+| 27 raycaster | 11 / 12 of 12 | 2 of 2 / 2 | item of a list 1 |
+| 28 tile map | 9 / 11 of 11 | 1 of 1 / 1 | item of a list 2 |
+
+No project here had a disqualifying extension block, cloud variable, shown list, "set [property] of" or name worked out at run time (the scan finds them in a planted test project). Saga has only 60 data blocks and 4 variable reads inside "forever": its work is looks, motion and sound, so faster variables cannot help it much (reasoned from the block counts, not timed).
+
+**The gain, an upper limit** (measured; the compiler was made to write the code it could write if the lenient set always held numbers: NaN ruled out, a missing list item gives 0, nothing checked; normal and forced runs alternating, `bench\project-types-measure.mjs`, `project-types-force.js`). Script time, medians:
+
+| Project | Warp timer off | Warp timer on (the editor's setting) |
+|---|---|---|
+| 3,000 clones doing only arithmetic in "forever" (made as the best case) | 0.462 → 0.507 ms (3 runs) | 0.470 → 0.463 ms, 1.01 times (8 runs; 3 earlier runs said 1.13) |
+| 27 raycaster | 0.385 → 0.381 ms, 1.01 times (3 runs) | 1.073 → 0.966 ms, 1.11 times (3 runs) |
+| 28 tile map | 0.150 → 0.130 ms, 1.15 times (3 runs) | 0.142 → 0.142 ms (5 runs; 3 earlier runs said 1.01) |
+| pen-dolphin-3d | not run | 0.080 → 0.076 ms, 1.05 times (3 runs) |
+| ScratchBench, 39 tests (geometric mean, without `sched_*`) | 1.057 times (2 pairs: 1.054, 1.059) | 1.020 times (3 runs each, medians) |
+
+- The best case runs the same kind of code with both settings; single runs of it spread from 0.37 to 0.55 ms in both versions, so 0.91 and 1.13 are noise and the 8 runs count. The tile map's 1.15 (timer off) is within its spread too.
+- ScratchBench, over 1.10 in both pairs with the timer off: algo_sort 1.58 / 1.40, math_collatz 1.51 / 1.55, algo_ack 1.22 / 1.22, app_projection 1.21 / 1.21, loops_while 1.17 / 1.23, algo_matmul 1.18 / 1.17, algo_fib 1.17 / 1.18. Timer on, medians: algo_matmul 1.26, loops_repeat 1.25, algo_ack 1.22, algo_fib 1.16, loops_empty 1.12; slower: loops_while 0.75, loops_ifelse 0.86. Whole runs of the same code differed by up to 14 % with the timer on. The other tests did not move clearly.
+- algo_fib and algo_ack do nearly all their work on custom block inputs, so their gain probably comes from typed inputs, not variables (reasoned from their code, not measured apart).
+- Results stayed the same: every ScratchBench calculation checksum, and all variables of the three made projects after 60 steps. In pen-dolphin-3d two variables differ, also between two normal runs (it uses the timer).
+- Why so little (reasoned): the change is mostly `(pmNum = +x.value) === pmNum ? pmNum : 0` → `x.value`. Each variable already has a class of its own (section 226), so the JavaScript engine sees that it always holds numbers and makes the conversion nearly free, as sections 244 and 247 showed. JavaScript locals (section 245), the large gain, are not possible across a pause: other scripts must see the variable.
+
+**What a real version would need** (from reading the code):
+1. One place for every write from outside compiled code. Today there are many: `vm.setVariableValue`; the editor's own `setVariableValue` (`variable-utils.js`: sliders, list editor), the Variables tab and the variable manager addon; cloud updates (`io/cloud.js`); "set [property] of"; loading a project, sprite imports; and extensions. Recount: 41 of 1,582 extension blocks are marked as writing variables (46 of 2,196 in November); 18 of them write stores of their own (timers, More Events messages), so 23 really write project variables or lists: Variables & Lists 15, Clones+ 4, Simple3D 2, Tween 1, Scenes 1.
+2. Throwing compiled scripts away in every sprite when an edit or a written text breaks an assumption. Today an edit empties only the edited sprite's cache (`Blocks.resetCache`), and a running script keeps its old code until it ends, so running scripts would have to be restarted or switch in mid-run.
+3. Converting starting values kept as text ("5": 6 of saga's 23, 5 of pen-dolphin-3d's 13) at load, and another answer than "" for a missing list item, or a check at each one.
+4. A whole-project analysis before the first script is compiled, redone after edits, and a fuzz test that breaks the assumptions on purpose.
+
+**Packaged games only**: no edits, so point 2 falls away, and `compiled-table.js` already compiles the whole project at export. Points 1 (cloud, sliders, a shown list edited by the player, extensions), 3 and 4 stay. The gain is the same code's gain (about 1.06 times on ScratchBench with the timer off, nothing on ordinary "forever" loops): also no. A packaged game itself was not timed.
+
+Look again only if a real project shows script time dominated by number conversions. The scan runs on any project in seconds: `node bench\project-types-scan.cjs --list <file>`.
 
 ## Finer number facts in the compiler (Session 265, section 246)
 

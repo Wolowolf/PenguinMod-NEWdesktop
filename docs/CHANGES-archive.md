@@ -3,6 +3,16 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 507 — Study: project-wide types are not worth building (2026-12-23)
+- Asked (by the session that started this one): a scan of which variables and lists only ever hold numbers, the gain on two or three compute-heavy projects with hand-edited code, what a real version would need, packaged games judged apart; a plain yes or no.
+- Verdict: no. All numbers, reasons and needs: `docs/BENCH-BASELINE.md` "Project-wide types".
+- How the "hand-edited" code was made: not by editing text but by overriding the generator's `descendVariable` and `descendInputUnfolded` in the test app's page (`project-types-force.js`), so every script of a project changes consistently; the app's source was not touched.
+- Tools (outside the repo): `project-types-scan.cjs` (checked on a planted project holding each kind of reason), `-force.js`, `-measure.mjs`, `-make.cjs`, `-pre.cjs`; `scratch-bench.mjs` now takes `BENCH_PRE` like `bench.mjs`. Raw: `bench\results\project-types-lenient-*.json`, `bench\scratch-bench\results\s507-*.json`.
+- Went wrong on the way: the measuring script left the page's frame loop stopped, so four ScratchBench runs ended at their time limit without a result (about 9 minutes lost); it now reloads the page at its end.
+- First results of 3 runs misled in both directions (best case 0.91 and 1.13 times); 8 runs gave 1.01.
+- Real projects: the owner was asked, through the starting session, for three to five; none had arrived when the study ended. Because the gain fails the rule by itself, they cannot change the verdict.
+- Result after build: nothing to build (only .md files)
+
 ### Session 506 — A project load that hangs no longer blocks later ones (2026-12-23)
 - Asked (by the session that started this one): the reproduction, the plausible places of a real hang, a way out where the newest load wins without a time limit, editor state, packaged games.
 - Reproduced on the old build: one costume decode that never settles; the second load was still waiting after 8 s, the editor empty. In the editor the loading screen covered everything and the loading state refused another file, so a fix in the VM alone would not have helped: hence the button.
