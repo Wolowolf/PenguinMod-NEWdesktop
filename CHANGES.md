@@ -15,11 +15,11 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 511 — Docs: one roadmap (2026-12-23)
-- Asked: an overview of everything done and planned, then: bring the roadmap sheet up to date and delete the outdated pages and folders.
-- Changed: `docs/PROCEDURES.md` "Engine Roadmap" describes the sheet (the one list of ideas and planned work) instead of the deleted page; pointer in this file. Outside the repo: 19 open ideas moved into the sheet, statuses and section numbers filled in; 3 old claude.ai pages, the folder `PenguinMod-artifacts-offline` and 10 leftover folders in `PenguinMod-test` deleted. To reverse the docs: revert the pull request (the deletions are permanent).
-- Verified: the sheet read back after the changes; no doc names the deleted page's address any more · Not verified: nothing open
-- Result after build: `.md` only, builds nothing
+### Session 512 — Four compiler speedups from TurboWarp and MistWarp (2026-12-23)
+- Asked: build five compiler speedups those engines have, results identical; the risky fifth only if provably safe.
+- Changed (VM): 492 "repeat" with a whole count, 493 fixed text in =, <, >, 494 "letter of", 495 list search. Fifth (link a compiled script once per sprite) not built: stale variables without checks; with checks small scripts gain nothing and custom block calls get up to 13% slower. To reverse one: revert its VM commit.
+- Verified: ScratchBench in the app 1.10 and 1.24 times with the warp timer off, 1.07 with it on; old and new give the same results (fuzz against the old VM, VM regression set, block-eq 1,215 blocks); numbers in `docs/BENCH-BASELINE.md` · Not verified: nothing open
+- Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
 
