@@ -15,12 +15,11 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 508 — TurboWarp's failing test projects: causes found, custom block "return" fixed (2026-12-23)
-- Asked: why five of TurboWarp's test projects fail; fix the real bugs; check our own "return".
-- Of the five, two were one real bug (text of a list of typed digits had spaces), two are damaged files (a variable without id, which the editor never makes), one is on purpose (hexagon blocks always answer true or false). `order-library-reverse` fails since section 485, on purpose.
-- Checking "return" found five more real bugs, all fixed (section 489): "return" outside a custom block left the script running forever; a stacked custom block's answer ended the calling block; "stop this script" / "return" in a branch did not end the right script; no "return" reached gave "undefined"; a block calling itself inside another custom block's input did not compile.
-- Changed: VM only. To reverse: revert the commit (the fork commit stays).
-- Verified: 7 new self-checking projects pass (4 of them failed before), regression set with the timer on and off, 4 fuzz runs, equality test of all extension blocks · Not verified: a packaged game
+### Session 509 — Undo and redo of a custom block edit fixed (2026-12-23)
+- Asked: can users hit the redo error seen in Session 466 through the normal dialog; fix it if so.
+- Yes, with one edit: adding an input, then Ctrl+Z, Ctrl+Y stopped halfway; undoing the removal of an input disconnected the parameter and changed the script's result.
+- Changed (section 490, Blocks and VM): undo and redo restore the definition, every use and the blocks in the inputs; also fixed: a second undo after a redo tore blocks out, quick redos left the engine with the old block, the typed value under a block was lost, removed inputs left checkboxes in the saved project. To reverse: revert the commit (the fork commits stay).
+- Verified: 21 cases through the dialog, with and without My Blocks+ (0 of 19 passed before); once with real mouse and keys; saving 1,128 local projects: only leftovers differ · Not verified: the full equality test (only My Blocks+ was run: no change to how blocks run)
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
