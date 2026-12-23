@@ -63,12 +63,6 @@ jobs:
           }
           clone() { node "$REPO/scripts/clone-pinned.js" "$@"; }
 
-          echo "== extension galleries"
-          clone PenguinMod-ExtensionsGallery
-          (cd PenguinMod-ExtensionsGallery && bun_install)
-          clone TurboWarp-ExtensionsGallery
-          (cd TurboWarp-ExtensionsGallery && bun_install)
-
           echo "== GUI and its four libraries"
           clone penguinmod.github.io
           cd penguinmod.github.io

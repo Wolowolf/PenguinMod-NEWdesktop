@@ -14,11 +14,12 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 500 — More block texts and code made to agree (2026-12-21)
-- Asked: fix the 8 Lighting/MIDI mismatches of the second search and the useful "smaller differences" of the first one.
-- Changed: section 482 (VM 160cb7f, Blocks bf2a010): spot light touching (angle wrap, half cone), "center of [SPRITE] in light"; MIDI devices from 1, "device channels" deleted, pads = channel 10, notes by channel per channel, last 0 notes = none; text index/count ignore case and empty text; is number/is text with empty text; list "number of" uses "="; "[sin] [N] in radians"; "current [day of month]". To reverse: revert the PR.
-- Verified: test app: each block answered as expected (archive); proofs: fuzz ×3 ok, block-eq 471 identical, regress only the known Music failure · Not verified: a real MIDI device, the light seen on screen
+### Session 501 — Every extension in one place, no galleries (2026-12-23)
+- Asked: every shipped extension a built-in of the VM: one folder, one registry, no gallery, nothing loaded from an address, no user extensions; delete what only galleries used.
+- Changed: section 483 (VM, GUI, Packager, app, build): `src/extensions/<ID>.js`, one library list, 26 own pictures and own example files instead of GPL ones, 10 dead help buttons gone. The galleries' change history: branches `history/<gallery>` in the VM fork. To reverse: revert the PR.
+- Verified: test app and a copy of a release: all 85 load, no request to an extension address; equality test: 1215 + 471 blocks as before, the differences are the new example files, the clock and two known flaky blocks; packaged games same answers, example files work offline · Not verified: a real installer update that removes the old gallery folders
 - Result after build: assumed working
+- Open: the three gallery copies on GitHub can be deleted (needs the owner's sign-in with the right to delete)
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
 

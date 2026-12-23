@@ -472,3 +472,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 480 compacted blocks always use every symbol and picture of symbols mode, in words mode too (GUI)
 - 481 block texts and code made to agree: 13 texts reworded, 15 blocks fixed (bounce by hitbox, shift list, distance 0, seeded random…) (VM, Blocks)
 - 482 more text/code mismatches: Lighting spot cone, MIDI pads/devices/channels, text index/count case, is number/text, list count, radians (VM, Blocks)
+- 483 every extension in one folder, one registry, one library list; galleries, extension addresses and sandbox code removed (VM, GUI, Packager, app)
