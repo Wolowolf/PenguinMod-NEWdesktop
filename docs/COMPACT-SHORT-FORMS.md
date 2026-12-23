@@ -2,9 +2,9 @@
 
 Every block of the editor was looked at on 2026-12-17; texts brought up to date on 2026-12-20 (sections 473 and 477: shorter texts in the blocks themselves; blocks the app no longer has are left out). A block can be under several rules. Texts are the source form (before the Block wording setting); [NAME] is an input or menu, ⟦⟧ a C mouth. Done in section 466: "then" before a mouth, units glued to their value (s, ms, °), "repeat N" → "N×", Block wording symbols in every mode.
 
-Compact mode reads the words from the blocks, so a text shortened in a block is short here too. The rules for block texts (`docs/BLOCK-WORDING.md` "Short, but never less precise") ask for everyday words: they speak against the abbreviations below (character → char, width / height → w / h, minutes → min).
+Compact mode reads the words from the blocks, so a text shortened in a block is short here too. The rules for block texts (`docs/BLOCK-WORDING.md` "Short, but never less precise") ask for everyday words: the abbreviations below (char, min, h, #) are therefore only in compacted blocks (`compact` rules in `dictionary.js`, section 484).
 
-Since section 480 compacted blocks use every symbol and picture of symbols mode, in words mode too. The user's decisions page ("Compact short forms: decisions") lists every rule that is not in place, undecided and refused (No); only rules already in place were taken off it (width / height, "and wait" and list are pictures now).
+Since section 480 compacted blocks use every symbol and picture of symbols mode, in words mode too. All rules are decided (user, 2026-12-23): each heading below says Yes or No. Do not propose a No again.
 
 ## Symbol mode: more words as symbols (section 478)
 
@@ -45,11 +45,15 @@ Decided by the user on 2026-12-20. Yes = built (dictionary.js), No = stays a wor
 - **No** (16 blocks): file → page picture
 - **No** (49 blocks): reset / clear / restart → ↺ (looks like "turn left")
 - **No** (10 blocks): square → ■ (would be "stop")
-- **No** (5 blocks): angle → ∠
+- **Yes, compacted blocks only** (5 blocks): angle → ∠ (section 484)
 - **No** (10 blocks): next / previous → arrows
-- **No** (94 blocks): costume, backdrop, sprite, clone, effect, touching → pictures (nobody would guess them)
+- **No** (94 blocks): costume, backdrop, sprite, clone, effect, touching → pictures (nobody would guess them). Not now, kept for later: see "For later"
 
-Also No (listed below): set … to → =, change … by → +=, and / or / not, item of, length, join, create → +, contains. Below, "stop / start / play" and "show / hide" are built; "run" stays a word.
+Also No (listed below): set … to → =, change … by → +=, or / not, item of, length, join, create → +, contains. Below, "stop / start / play" and "show / hide" are built; "run" stays a word.
+
+## For later: pictures for sprite, costume, backdrop, clone, effect, touching
+
+Decided on 2026-12-23: not made now, but not forgotten (94 blocks). Look at it again when these symbols of the app are reworked, e.g. when the default penguin sprite becomes something else: a new default sprite could give the picture for "sprite".
 
 ## Logical (clear on their own)
 
@@ -57,7 +61,7 @@ Also No (listed below): set … to → =, change … by → +=, and / or / not, 
 - **pm_controlsExpansion**: ifElseIf: if [CONDITION1] then / else if [CONDITION2] then · ifElseIfElse: if [CONDITION1] then / else if [CONDITION2] then / else
 - **Extra-Controls**: doThenWhile: if [CON] then / while running / then
 
-### "do" before a C mouth: left out (1)
+### "do" before a C mouth: left out (1) — **Yes, built (section 484)**
 - **core**: control_run_as_sprite: as [RUN_AS_OPTION] do ⟦⟧
 
 ### seconds / secs / sec after an input → s (s already: unit glued, done) (28)
@@ -85,10 +89,10 @@ Also No (listed below): set … to → =, change … by → +=, and / or / not, 
 - **3D Math**: rotateAroundPointV2: V2: rotate [a] around [b] by [yaw] degrees · rotateAroundCenterV2: V2: rotate [a] around center by [yaw] degrees
 - **Simple 3D**: matRotate: rotate around [AXIS] by [ANGLE] degrees
 
-### pixels after an input → px (1)
+### pixels after an input → px (1) — **Yes, built (section 484)**
 - **Canvas Effects**: setBorder: set canvas border to [WIDTH] pixels [STYLE] with color [COLOR1] and background [COLOR2]
 
-### percent after an input → % (0)
+### percent after an input → % (0) — **Yes, built (section 484); no block uses it today**
 
 ### repeat [N] (times) loop → N× (1)
 - **core**: control_repeat: repeat [TIMES] ⟦⟧ <repeat>
@@ -96,7 +100,7 @@ Also No (listed below): set … to → =, change … by → +=, and / or / not, 
 ### forever loop → ∞ (1)
 - **core**: control_forever: forever ⟦⟧ <repeat>
 
-### arithmetic words → + − × ÷ ^ √ ² π ∞ (2)
+### arithmetic words → + − × ÷ ^ √ ² π ∞ (2) — **Yes, built (section 484): "squared magnitude" → "magnitude²"**
 - **3D Math**: magnitudeSqV3: V3: squared magnitude of [a] · magnitudeSqV2: V2: squared magnitude of [a]
 
 ### comparison words → = ≠ < > ≤ ≥ (1)
@@ -110,7 +114,7 @@ No reporter starts with "get" since section 473.
 
 ## Need a decision
 
-### set [X] to [V] → X = V (could read as the = comparison; decided in section 477 for the blocks: "set … to" stays) (217)
+### set [X] to [V] → X = V (could read as the = comparison; decided in section 477 for the blocks: "set … to" stays) (217) — **No**
 - **core**: data_arraylist: set [LIST] to array [VALUE] · looks_setStretch: set stretch to x [X] y [Y] · looks_setTintColor: set tint color to [color] · looks_seteffectto: set [EFFECT] effect to [VALUE] · looks_setsizeto: set size to [SIZE] % · motion_setx: set x to [X] · motion_sety: set y to [Y] · procedures_set: set [PARAM] to [VALUE] · sensing_set_of: set [PROPERTY] of [OBJECT] to [VALUE] · sound_set_stop_fadeout_to: set fade out to [VALUE] seconds on [SOUND_MENU] · sound_seteffectto: set [EFFECT] effect to [VALUE] · sound_setvolumeto: set volume to [VOLUME] %
 - **scratch3_pen**: setPenColorToColor: set pen color to [COLOR] · setPenColorParamTo: set pen [COLOR_PARAM] to [VALUE] · setPenSizeTo: set pen size to [SIZE] · setPrintFont: set print font to [FONT] · setPrintFontSize: set print font size to [SIZE] · setPrintFontColor: set print font color to [COLOR] · setPrintFontStrokeColor: set print stroke color to [COLOR] · setPrintFontStrokeWidth: set print stroke width to [WIDTH] · setPrintFontWeight: set print font weight to [WEIGHT]
 - **pm_operatorsExpansion**: setReplacer: set replacer [REPLACER] to [TEXT]
@@ -162,7 +166,7 @@ No reporter starts with "get" since section 473.
 - **Turbo-Skins**: setCostumeSkin: set skin of [TARGET] to [NAME] in [SCRAP] · setHitbox: set hitbox of skin [NAME] to [SCRAP]
 - **MIDI-Tools**: setPlaybackRate: set playback speed to [RATE]x · setActiveTrack: set active track to [INDEX]
 
-### change [X] by [V] → X += V (could read as a sum) (27)
+### change [X] by [V] → X += V (could read as a sum) (27) — **No**
 - **core**: looks_changeStretch: change stretch by x [X] y [Y] · looks_changeeffectby: change [EFFECT] effect by [CHANGE] · looks_changesizeby: change size by [CHANGE] · motion_changebyxy: change by x [DX] y [DY] · motion_changexby: change x by [DX] · motion_changeyby: change y by [DY] · sound_changeeffectby: change [EFFECT] effect by [VALUE] · sound_changevolumeby: change volume by [VOLUME]
 - **scratch3_pen**: changePenColorParamBy: change pen [COLOR_PARAM] by [VALUE] · changePenSizeBy: change pen size by [SIZE]
 - **pm_camera**: changeXpos: change camera x by [X] · changeYpos: change camera y by [Y] · changeSize: change camera zoom by [ZOOM] %
@@ -175,7 +179,7 @@ No reporter starts with "get" since section 473.
 - **Hyper-Sense**: changeScrollDist: change scroll distance [POS] by [AMT]
 - **Temporary-Variables**: changeVar: change [TYPE] var [NAME] by [VALUE]
 
-### when ⚑ clicked / other hats: "when" left out (the hat shape says it) (57)
+### when ⚑ clicked / other hats: "when" left out (the hat shape says it) (57) — **Yes, built (section 484)**
 - **core**: control_start_as_clone: when I start as clone · event_whenanything: when [ANYTHING] · event_whenbackdropswitchesto: when backdrop switches to [BACKDROP] · event_whenbroadcastreceived: when I receive [BROADCAST_OPTION] · event_whenflagclicked: when <blue-flag> clicked · event_whengreaterthan: when [WHENGREATERTHANMENU] > [VALUE] · event_whenmousescrolled: when mouse scrolled [KEY_OPTION] · event_whenstopclicked: when <control_stop> clicked · event_whenthisspriteclicked: when this sprite clicked
 - **pm_eventsExpansion**: whenSpriteClicked: when [SPRITE] clicked · receivedData: when I receive [BROADCAST] with data · whenTrueFalse: when [CONDITION] becomes [STATE] · whenValueChanged: when [INPUT] changed · whenScreenChanges: when [SCREEN] entered · whenSpriteDragDrop: when [SPRITE] [TYPE] · whenCostumeChanged: when costume switches to [COSTUME] · whenSpriteListChange: when [TARGET_TYPE] [TYPE] · whenAnyMsgReceived: when I receive any message · whenMsgReceived: when I receive [MSG]
 - **pm_inputMap**: whenAction: when action [ACTION] [EVENT]
@@ -202,25 +206,25 @@ Done in section 473 where the rest still reads as a condition, the value comes f
 - **core**: control_is_clone: is clone
 - **MIDI**: isDrumInstrument: is drum instrument
 
-### and / or / not → ∧ ∨ ¬ (or & | !) (1)
+### and / or / not → ∧ ∨ ¬ (or & | !) (1) — **"and" → "&" in every block that has it, built (section 484); or / not stay words**
 - **core**: operator_not: not [OPERAND]
 
-### item [I] of [L] → L[I] (3)
+### item [I] of [L] → L[I] (3) — **No**
 - **core**: data_itemoflist: item [INDEX] of [LIST] · data_replaceitemoflist: replace item [INDEX] of [LIST] with [ITEM]
 - **pm_operatorsExpansion**: split: item [ITEM] of [STRING] split by [SPLIT]
 
-### length of [X] → |X| or #X (4)
+### length of [X] → |X| or #X (4) — **No**
 - **core**: data_lengthoflist: length of [LIST] · operator_length: length of [STRING] · sound_getLength: length of [SOUND_MENU]
 - **pm_animation**: setFrameLength: set length of frame [FRAME] of animation [NAME] to [LENGTH] frames
 
-### minutes / hours / days after an input → min / h / d (0)
+### minutes / hours / days after an input → min / h / d (0) — **min and h yes, built (section 484), no block uses them today; days stays a word**
 
-### unit words after a value left out (steps, layers, times…) (4)
+### unit words after a value left out (steps, layers, times…) (4) — **No**
 - **core**: looks_goforwardbackwardlayers: go [FORWARD_BACKWARD] [NUM] layers · motion_movesteps: move [STEPS] steps
 - **pm_motionExpansion**: steptowards: move [STEPS] steps towards x [X] y [Y]
 - **pm_camera**: moveSteps: move camera [STEPS] steps
 
-### x position / y position → x / y (3)
+### x position / y position → x / y (3) — **No**
 - **core**: motion_xposition: x position · motion_yposition: y position
 - **Iris Text**: getCharY: y position of character [INDEX]
 
@@ -239,12 +243,12 @@ Done in section 477 wherever nothing is lost. Left on purpose (they add precisio
 - **Pen-Papers**: currentPaper: current paper
 - **MIDI-Tools**: getCurrentTime: MIDI current time (seconds) · getCurrentMeasure: MIDI current measure
 
-### "effect" after an effect menu left out (9)
+### "effect" after an effect menu left out (9) — **No**
 - **core**: looks_changeeffectby: change [EFFECT] effect by [CHANGE] · looks_getEffectValue: [EFFECT] effect · looks_seteffectto: set [EFFECT] effect to [VALUE] · sound_changeeffectby: change [EFFECT] effect by [VALUE] · sound_getEffectValue: [EFFECT] effect · sound_seteffectto: set [EFFECT] effect to [VALUE]
 - **pm_tilemap**: setEffect: set [EFFECT] effect of [MAP] to [VALUE] · changeEffect: change [EFFECT] effect of [MAP] by [VALUE]
 - **Looks Plus**: effectValue: [EFFECT] effect of [TARGET]
 
-### "list" / "variable" before its own menu left out (16)
+### "list" / "variable" before its own menu left out (16) — **No**
 - **core**: data_hidelist: hide list [LIST] · data_listarray: list [LIST] as an array · data_showlist: show list [LIST]
 - **jg_tween**: tweenVariable: tween variable [VAR] to [VALUE] over [SEC] seconds using [MODE] ease [DIRECTION] · tweenVariableCancel: stop tween for variable [VAR]
 - **pm_tilemap**: putList: put tiles from list [LIST] into [MAP] at column [COLUMN] row [ROW]
@@ -254,7 +258,7 @@ Done in section 477 wherever nothing is lost. Left on purpose (they add precisio
 - **CloudLink V4**: sendGDataAsVar: send variable [VAR] with data [DATA] · sendPDataAsVar: send variable [VAR] to [ID] with data [DATA]
 - **Variables-and-Lists**: setVis: [VIS] variable [VAR]
 
-### character → char (40)
+### character → char (40) — **Yes, built (section 484)**
 - **core**: operator_tabCharacter: tab character
 - **Iris Text**: setCustomTypingSpeed: set typing speed for custom characters [CHARS] to [SECONDS] seconds · onCharacterType: when character typed · repeatForEachChar: for each character [CHAR] · repeatForCharInLine: for each character [CHAR] in line [LINE] · setResetCharTransformsOnText: reset character transforms on show/type text [ENABLED] · setCharPos: set character [INDEX] position to x [X] y [Y] · changeCharPos: change character [INDEX] position by x [X] y [Y] · setCharAxisPos: set character [INDEX] [AXIS] to [VALUE] · setCharRotation: set character [INDEX] rotation to [DEG] degrees · changeCharRotation: change character [INDEX] rotation by [DEG] degrees · setCharScale: set character [INDEX] scale to [PCT] % · setCharOpacity: set character [INDEX] ghost to [PCT] % · setCharColor: set character [INDEX] color to [COLOR] · clearCharColor: clear character [INDEX] color override · animateCharNew: animate character [INDEX] [PROPERTY] to [VALUE] over [SECS] seconds easing [EASING] [DIRECTION] and [WAIT] · stopCharAnimations: stop animations for character [INDEX] · onCharAnimationFinished: when character animation finishes · resetCharTransform: reset character [INDEX] transform · resetAllCharTransforms: reset all character transforms · getCharacterStyle: style of character [INDEX] as JSON · setCharacterStyle: set style of character [INDEX] to JSON [STYLE] · resetCharacterStyle: reset style of character [INDEX] · setCharacterMask: set character [START] to [END] mask to costume [COSTUME] · setCharacterMaskCoverage: set character [START] to [END] mask coverage to [COVERAGE] % · setCharacterMaskDirection: set character [START] to [END] mask direction to [DIRECTION] · setCharacterMaskSeamless: set character [START] to [END] mask seamless [SEAMLESS] · setCharacterMaskOpacity: set character [START] to [END] mask ghost to [OPACITY] % · setCharacterMaskBlur: set character [START] to [END] mask blur to [BLUR] · setCharacterMaskPosition: set character [START] to [END] mask position to x [X] y [Y] · changeCharacterMaskPosition: change character [START] to [END] mask position by x [X] y [Y] · setCharacterMaskZoom: set character [START] to [END] mask zoom to [ZOOM] % · setCharacterMaskRotation: set character [START] to [END] mask rotation to [ROTATION] · clearCharacterMask: clear character [START] to [END] mask · clearAllCharacterMasks: clear all character masks · characterHasMask: character [INDEX] has mask · getCharY: y position of character [INDEX] · getCharAt: character [INDEX] of text · getCharDimension: character [INDEX] [DIMENSION] · getCharCount: number of characters
 
@@ -280,7 +284,7 @@ Done in section 477 where "named" follows the noun directly. Left on purpose (be
 - **Sharktilities**: genShape: make [TYPE] shape with points [POINTS] filled [COLOR] width [WIDTH] height [HEIGHT] x [X] y [Y] curve [LINE]
 - **Hyper-Sense**: setAskDisplay: set ask monitor x [x] y [y] width [width]
 
-### number → # (decided in section 477: "number of" stays words everywhere; only the costume/backdrop menu shows #) (13)
+### number → # (decided in section 477: "number of" stays words everywhere; only the costume/backdrop menu shows #) (13) — **Yes, built (section 484); "number of" (a count) stays words**
 - **core**: sensing_thing_is_number: [TEXT1] is number
 - **pm_operatorsExpansion**: isPrime: [NUM] is prime number · truncateNumber: truncate number [NUM] · is_safe_number_block: [A] is safe number
 - **Beat Sync**: getCurrentMeasure: measure number
@@ -301,7 +305,7 @@ Done in section 477 where "named" follows the noun directly. Left on purpose (be
 
 ## Far-fetched
 
-### between [A] and [B] → A…B (16)
+### between [A] and [B] → A…B (16) — **No**
 - **pm_operatorsExpansion**: betweenNumbers: [NUM] between [MIN] and [MAX]
 - **pm_tilemap**: setTilesetGaps: set tileset of [MAP] gap between tiles [SPACING] border [MARGIN]
 - **Boxed Physics**: createJointOfType: create joint [JOINTID] of type [JOINTTYPE] between [BODY1] at [X1] [Y1] and [BODY2] at [X2] [Y2] · distanceOfPoint: distance between x [a1] y [a2] and x [b1] y [b2]
@@ -310,7 +314,7 @@ Done in section 477 where "named" follows the noun directly. Left on purpose (be
 - **Pen Plus V7**: drawSolidTri: draw triangle between [x1] [y1], [x2] [y2] and [x3] [y3] · drawTexTri: draw textured triangle between [x1] [y1], [x2] [y2] and [x3] [y3] with texture [tex] · drawShaderTri: draw triangle using [shader] between [x1] [y1], [x2] [y2] and [x3] [y3]
 - **Time-Calculation**: calculatetimedurationfromdate: [TIME_MENU] between [DATE] and now · calculatetimedurationfromstamp: [TIME_MENU] between [START_TIME] and [END_TIME] · calculatetimedurationfromtime: [TIME_MENU] between [START_TIME] and now · calculatetimedifference: [TIME_MENU] between [START_TIME] and [END_TIME]
 
-### color → a swatch of its colour (58)
+### color → a swatch of its colour (58) — **Yes, built (section 484): the word is left out where a swatch stands beside it; it stays where no swatch is shown (a reporter in the input, "tint color", "color changed")**
 - **core**: looks_setTintColor: set tint color to [color] · looks_tintColor: tint color
 - **scratch3_pen**: setPenColorToColor: set pen color to [COLOR] · drawRect: draw [COLOR] rectangle at x [X] y [Y] width [WIDTH] height [HEIGHT] · drawArrayComplexShape: draw polygon from points [SHAPE] with fill [COLOR] · setPrintFontColor: set print font color to [COLOR] · setPrintFontStrokeColor: set print stroke color to [COLOR]
 - **Iris Text**: setTextShadowColor: set shadow color to [COLOR] · setTextBackgroundColor: set text background color to [COLOR] · setBackgroundBorder: set background border color to [COLOR] size to [SIZE] · setBackgroundBorderColor: set background border color to [COLOR] · setTextBorderColor: set text border color to [COLOR] · setCharColor: set character [INDEX] color to [COLOR] · clearCharColor: clear character [INDEX] color override · shadowMarkup: shadow [TEXT] with color [COLOR] ghost [OPACITY] % blur [BLUR] offset x [OFFSET_X] y [OFFSET_Y] · borderMarkup: border [TEXT] with color [COLOR] ghost [OPACITY] % size [SIZE]
@@ -331,13 +335,13 @@ Done in section 477 where "named" follows the noun directly. Left on purpose (be
 - **QR-Codes**: setColors: set QR [TYPE] to [COLOR]
 - **GIF-Manager**: setQuality: set color quality of GIF [NAME] to [NUM]
 
-### join → & or ‿ (clashes with & for "and") (1)
+### join → & or ‿ (clashes with & for "and") (1) — **No**
 - **core**: operator_expandablejoininputs: join [REMOVE] [ADD]
 
-### letter [N] of [S] → S[N] (1)
+### letter [N] of [S] → S[N] (1) — **No**
 - **core**: operator_letter_of: letter [LETTER] of [STRING]
 
-### go to x y / point / move → arrows (25)
+### go to x y / point / move → arrows (25) — **No**
 - **core**: looks_gotofrontback: go to [FRONT_BACK] layer · looks_layersSetLayer: go to layer [NUM] · motion_goto: go to [TO] · motion_gotoxy: go to x [X] y [Y] · motion_move_sprite_to_scene_side: move to stage [ALIGNMENT] · motion_movesteps: move [STEPS] steps · motion_pointindirection: point in direction [DIRECTION] · motion_pointtowards: point towards [TOWARDS] · motion_pointtowardsxy: point towards x [X] y [Y] · sensing_hitboxmoveout: move out of [SPRITE]
 - **pm_motionExpansion**: steptowards: move [STEPS] steps towards x [X] y [Y] · tweentowards: move [PERCENT]% of the way to x [X] y [Y] · gotoHome: go to home
 - **pm_camera**: moveSteps: move camera [STEPS] steps · pointTowards: point camera in direction [DIRECTION] · pointTowardsPoint: point camera towards x [X] y [Y]
@@ -349,12 +353,12 @@ Done in section 477 where "named" follows the noun directly. Left on purpose (be
 - **Window Controls**: moveTo: move window to x [X] y [Y] · moveToPresets: move window to [PRESETS]
 - **Zip**: goToDir: go to directory [DIR]
 
-### broadcast / when I receive → ⇒ / ⇐ (15)
+### broadcast / when I receive → ⇒ / ⇐ (15) — **No**
 - **core**: event_broadcast: broadcast [BROADCAST_INPUT] · event_broadcastandwait: broadcast [BROADCAST_INPUT] and wait · event_whenbroadcastreceived: when I receive [BROADCAST_OPTION]
 - **pm_eventsExpansion**: sendWithData: broadcast [BROADCAST] with data [DATA] · receivedData: when I receive [BROADCAST] with data · broadcastToSprite: broadcast [BROADCAST] to [SPRITE] · broadcastFunction: broadcast [BROADCAST] and wait · broadcastThreadCount: broadcast [BROADCAST] and get number of blocks started · broadcastFunctionArgs: broadcast [BROADCAST] with data [ARGS] and wait · broadcastToTargetAndWait: broadcast [BROADCAST] to [SPRITE] and wait · broadcastDataToTarget: broadcast [BROADCAST] to [SPRITE] with data [DATA] · broadcastDataToTargetAndWait: broadcast [BROADCAST] to [SPRITE] with data [DATA] and wait · whenAnyMsgReceived: when I receive any message · whenMsgReceived: when I receive [MSG]
 - **Sharktilities**: broadcastRun: broadcast [MSG] and repeat while waiting
 
-### x [X] y [Y] → (X, Y) (45)
+### x [X] y [Y] → (X, Y) (45) — **No**
 - **core**: looks_changeStretch: change stretch by x [X] y [Y] · looks_setStretch: set stretch to x [X] y [Y] · motion_changebyxy: change by x [DX] y [DY] · motion_gotoxy: go to x [X] y [Y] · motion_pointtowardsxy: point towards x [X] y [Y] · sensing_touchingrect: touching rectangle x1 [X1] y1 [Y1] x2 [X2] y2 [Y2] · sensing_touchingxy: touching x [X] y [Y]
 - **scratch3_pen**: drawRect: draw [COLOR] rectangle at x [X] y [Y] width [WIDTH] height [HEIGHT] · drawUriImage: draw image [URI] at x [X] y [Y] · drawUriImageWHR: draw image [URI] at x [X] y [Y] width [WIDTH] height [HEIGHT] pointed at [ROTATE] · drawUriImageWHCX1Y1X2Y2R: draw image [URI] at x [X] y [Y] width [WIDTH] height [HEIGHT] cropping from x [CROPX] y [CROPY] width [CROPW] height [CROPH] pointed at [ROTATE] · printText: print [TEXT] on x [X] y [Y]
 - **pm_motionExpansion**: steptowards: move [STEPS] steps towards x [X] y [Y] · tweentowards: move [PERCENT]% of the way to x [X] y [Y]
@@ -395,7 +399,7 @@ Done in section 477 where "named" follows the noun directly. Left on purpose (be
 - **Extra-Controls**: callFunc: run function [NAME] with data [ARG] · reportFunc: run function [NAME] with data [ARG]
 - **My-Blocks-Plus**: stopCallerScript: stop caller script
 
-### create … / clone … → + (26)
+### create … / clone … → + (26) — **No**
 - **core**: control_create_clone_of: create clone of [CLONE_OPTION]
 - **Boxed Physics**: placeBody: create object [NAME] at x [X] y [Y] direction [DIR] · createJointOfType: create joint [JOINTID] of type [JOINTTYPE] between [BODY1] at [X1] [Y1] and [BODY2] at [X2] [Y2] · CreateMouseJoint: create pin [JOINTID] with force [FORCE] for [BODY1] at [X1] [Y1]
 - **Lighting**: createPointLight: create point light [ID] at x [X] y [Y] radius [RADIUS] color [COLOR] · createSpotLight: create spot light [ID] at x [X] y [Y] direction [DIRECTION] angle [ANGLE]° radius [RADIUS] color [COLOR] softness [SOFTNESS] · createAreaLight: create area light [ID] at x [X] y [Y] width [WIDTH] height [HEIGHT] color [COLOR] softness [SOFTNESS]
@@ -410,7 +414,7 @@ Done in section 477 where "named" follows the noun directly. Left on purpose (be
 - **Turbo-Skins**: createSkin: create [TYPE] skin [IMG] named [NAME]
 - **Pen-Papers**: createPaper: create paper [NAME]
 
-### contains → ∋, in → ∈ (72)
+### contains → ∋, in → ∈ (72) — **No**
 - **core**: control_for_each: for each [VARIABLE] in [VALUE] ⟦⟧ <repeat> · data_amountinlist: number of [VALUE] in [LIST] · data_itemexistslist: item [INDEX] exists in [LIST] · data_itemnumoflist: item # of [ITEM] in [LIST] · data_listcontainsitem: [LIST] contains [ITEM] · data_listforeachitem: for each value [VARIABLE] in [LIST] ⟦⟧ <repeat> · data_listforeachnum: for each index [VARIABLE] in [LIST] ⟦⟧ <repeat> · operator_contains: [STRING1] contains [STRING2] · operator_getLettersFromIndexToIndexInTextFixed: letters from [INDEX1] to [INDEX2] in [TEXT] · operator_indexOfTextInText: index of [TEXT1] in [TEXT2] · operator_lastIndexOfTextInText: last index of [TEXT1] in [TEXT2]
 - **pm_operatorsExpansion**: textAfter: text after [TEXT] in [BASE] · textBefore: text before [TEXT] in [BASE] · exactly_cont_block: [A] exactly contains [B]
 - **pm_eventsExpansion**: forceRunEvent: force run [NAME] in [TARGET] [TYPE]

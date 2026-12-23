@@ -7,6 +7,7 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 - **Not verified yet:**
   - The updater's window and its downloads from a real release while installing a new offline library or packager Electron (its install steps are checked by the local `updater-check.cjs`, Session 116; an update itself worked end to end in Session 30).
   - Opening a `.2DC` by double-click (the test app cannot be started by Windows with a file; a second start of the test app with a file opens it in a new window, Session 235; a saved file's bytes loaded in a fresh app keep the category order, Session 116).
+- **For later:** pictures for sprite, costume, backdrop, clone, effect and touching in blocks, when these symbols are reworked (e.g. a new default sprite instead of the penguin): `docs/COMPACT-SHORT-FORMS.md` "For later".
 - **Ideas offered, not applied** (offer when relevant):
   - Make the stage's WebGL context after the rest of the first render: at most ~700 ms off the editor's start (`docs/BENCH-BASELINE.md` "Start-up").
   - Code area (Sessions 329, 349, `docs/BENCH-BASELINE.md` "Code-area drawing"): zooming lays out all visible text again. A Canvas 2D drawing of blocks was planned (Session 329 archive: inventory, architecture, 10 steps) and set aside for culling. Tried and dropped (Session 351, `docs/BENCH-BASELINE.md` "Round pills as rects, light fields"): round pills as `<rect rx>` (slower on the main thread), light number/text fields (about 5 % of load at most).
@@ -14,10 +15,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 501 — Every extension in one place, no galleries (2026-12-23)
-- Asked: every shipped extension a built-in of the VM: one folder, one registry, no gallery, nothing loaded from an address, no user extensions; delete what only galleries used.
-- Changed: section 483 (VM, GUI, Packager, app, build): `src/extensions/<ID>.js`, one library list, 26 own pictures and own example files instead of GPL ones, 10 dead help buttons gone. The galleries' change history: branches `history/<gallery>` in the VM fork. To reverse: revert the PR.
-- Verified: test app and a copy of a release: all 85 load, no request to an extension address; equality test: 1215 + 471 blocks as before, the differences are the new example files, the clock and two known flaky blocks; packaged games same answers, example files work offline · Not verified: a real installer update that removes the old gallery folders
+### Session 502 — Shorter forms in compacted blocks (2026-12-23)
+- Asked: build the short forms marked Yes on the "Compact short forms: decisions" page, keep pictures for sprite, costume… for later; then, from another conversation, release it.
+- Changed: section 484 (GUI 7db0aa1): and → &, character → char, number → # (not "number of"), angle → ∠, magnitude², px / % / min / h after an input; no "when" on hats, no "do" before a mouth, no "color" beside its swatch. Compacted blocks only, English only. Every rule in `docs/COMPACT-SHORT-FORMS.md` is now marked Yes or No. To reverse: revert the fork commit + upstream.json.
+- Verified: production build in the test app: all 1,814 blocks (85 extensions) compacted, only the intended words changed; custom block texts, variable and list names keep their words; "for each item in list" and unpacking right; not applied in German · Not verified: other languages one by one, "%", "min", "h" (no block uses them)
 - Result after build: assumed working
 - Open: the three gallery copies on GitHub can be deleted (needs the owner's sign-in with the right to delete)
 
