@@ -15,10 +15,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 513 — Warp timer: loops pause outside of their rounds (2026-12-23)
-- Asked (by the session that started this one): research and, if safe, build a better warp timer; results identical, never freeze, setting and 500 ms limit unchanged.
-- Changed (VM, section 496): with the timer on, loops of core blocks are written as fast as with it off and only count their work; the pause sits outside of the loop. Bug fixed: with the timer off, other scripts saw old variable values while a loop around a "repeat until" with the timer block paused. To reverse: revert its VM commit.
-- Verified: ScratchBench in the app 1.77 and 1.72 times with the timer on (0.53 → 0.91 of the speed without it), timer off the same code; same variables at every forced pause as the old code (about 30,000 random scripts); 25 endless scripts pause after 0.50 to 0.55 s and Stop ends them; regression set, block-eq 1,215 blocks the same · Not verified: nothing open; loops calling custom blocks with loops are not faster, compiling such loops takes 2 to 5 times as long (ms)
+### Session 514 — Run order as a tab (2026-12-23)
+- Asked: the "Run order" entry belongs next to the [x] Variables tab, not under the Variables block category (Session 503 had taken the other reading).
+- Changed: section 497 (GUI 5a24462): fifth tab "Run order" with the same panel; category list entry and its code deleted. To reverse: revert the GUI commit + upstream.json.
+- Verified: dragging, selecting a sprite, stage selected, quick tab switching, a tab switch during a drag, the Scenes tab next to it, light and dark theme · Not verified: lines at a display scale other than 1.4
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)

@@ -3,6 +3,14 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 514 — Run order as a tab (2026-12-23)
+- Asked: "i meant the [x] tab above it not the block category": Session 503 put the entry under the Variables block category; it belongs in the tab row next to the [x] Variables tab.
+- Changed: section 497, see SECTIONS-details. The grid, dragging, numbers and the saved order (VM) are unchanged. Colours: the panel's lines Lines, background Panels, text Ink; the icon follows the other tab icons (ink, Accent while selected). To reverse: revert the GUI commit + upstream.json.
+- Verified (test app, production build): tabs Code, Costumes, Sounds, Variables, Run order; no entry left in the category list; with 5 sprites a drag from place 1 to 4 shifts the others and renumbers, the sprite pane order stays; a click selects the sprite and stays on the tab; stage selected: grid still shown; 30 tab switches 30 ms apart; switching to Code during a drag leaves the order unchanged and no drag behind; find bar hidden on the tab as on Variables; Scenes extension: its tab comes after Run order, opens and closes correctly; border 1 screen pixel left and top at scale 1.4; light and dark theme.
+- Extension check: only the Scenes extension touches the tab row, tested; no VM change, so no equality test. Not verified: lines at another display scale or window zoom.
+- Not removed: `containers/files-tab.jsx` and `components/gui/organized-tabs.jsx`, unused before this change too.
+- Result after build: assumed working
+
 ### Session 513 — Warp timer: loops pause outside of their rounds (2026-12-23)
 - Asked (by the session that started this one): research, innovate and, if safe, build a better and smarter warp timer in the VM's compiler. Results identical in every case with and without a pause, never freeze, no change to default, setting, 500 ms limit or behaviour with the timer off; ship nothing if nothing is safe and clearly faster.
 - Found: a pause (`yield`) inside a loop keeps the JavaScript engine from holding variables in registers, and turned off sections 242, 245 and 246; the clock itself was a small part. Numbers: `docs/BENCH-BASELINE.md` "Warp timer with its pauses outside of the rounds".
