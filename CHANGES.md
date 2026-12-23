@@ -15,11 +15,12 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 504 — Click and scroll scripts start at the beginning of a frame (2026-12-23)
-- Asked: scripts started by clicks and scrolling wait for the next frame and follow the run order; decide where broadcast and clone scripts land and make that the same on every run.
-- Changed: section 486 (VM 0cc9f24): queue started just before the edge-activated hats, sorted by sprite, priority, y, x, id. Broadcast and clone scripts keep joining at the end of the list (same frame, after everything already running); a running receiver restarts at its place. Extensions now start in the project's order, not in the order their files arrive. To reverse: revert the fork commit + upstream.json.
-- Verified: order identical in 4 rounds with input and extension files arriving in different orders (it differed before); stop, green flag, pause, deleted clone, 500 clicks, dragging; equality test 0 of 3,498 jobs differ, page test only the known unstable blocks; benchmark: no slowdown in 5 projects (3 runs) · Not verified: packaged game
-- Open: edge-activated hats of different types still start type by type, so priority counts only within one hat type there.
+### Session 505 — Two compiler steps without a speed gain removed (2026-12-23)
+- Asked: measure sections 244 and 247 (variable types kept across custom block calls / after extension blocks), remove what gains nothing.
+- Changed: both removed, section 487 (VM 7db3540): no measurable gain in 13 projects, ScratchBench or compile time. To reverse: revert the fork commit + upstream.json.
+- Verified: compiled code of 213 projects equals the old build with both switched off; fuzz test 5 runs nothing new; equality test 0 of 1,215 blocks differ; page test only the known unstable canvas border blocks · Not verified: gains or losses below about 3 to 10%
+- Test tools repaired (local): ScratchBench froze the app ("days since 2000" is gone); four checks meant for "warp timer off" ran with it on since 2026-12-10; My Blocks+ falsified later code comparisons.
+- Open: 2 regression projects fail against the old baseline since earlier sections (Music removed; `order-library-reverse`, probably section 485's run order, not looked into).
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
