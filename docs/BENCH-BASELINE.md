@@ -437,6 +437,15 @@ VM `0cc9f24`, same build, switch on (section off) against off (as shipped). Both
 - With 3 runs the smallest change these projects can show is about 3 to 10%; a smaller gain or loss cannot be ruled out.
 - **Compile time** (every script, warp timer off, with the section → without): ScratchBench 92.7 → 91.0 ms (244), 92.7 → 93.2 (247); saga 367 → 367 and 369 ms; project 37 (264,005 blocks, pictures made tiny) 2,438 → 2,441 and 2,475 ms. Timer on: ScratchBench 61.1 → 58.4 ms (244), otherwise within the spread.
 
+## Warp timer with its pauses outside of the rounds (Session 513, section 496)
+
+- **In the test app, ScratchBench, warp timer on** (same build, old form with `runtime.pmNoPauseOutside`, two pairs in turn; raw: `bench\scratch-bench\results\s513-*.json`): 10,620 → 18,795 and 10,583 → 18,186 points, 1.77 and 1.72 times. By group (both pairs): loops 4.9 / 4.4, variables 2.7 / 2.4, math 1.6 / 1.6, text 1.4 / 1.5, lists 1.4 / 1.4, algorithms 1.7 / 1.8, apps 1.6 / 1.5, scheduler 1.0. Single tests: app_life 3.3, algo_matmul 2.7 to 2.9, algo_sieve 2.7, app_raycast 2.3, algo_primes 2.2, algo_sort 1.3 to 1.7, app_brainfuck 1.3; unchanged: app_ast, algo_fib, algo_ack, app_projection (0.93 / 1.06), str_contains, list_search, list_insdel. Every checksum the same.
+- **Warp timer off:** 19,952 → 20,315 (one run each, noise); the code written for all 39 tests is byte for byte the same. With the timer on the score is now 0.91 of the score with it off (before 0.53).
+- **What costs what** (loops written by hand, app's V8): a `yield` anywhere in a loop keeps the engine from holding variables in registers (222 → 500 million rounds/s once it is outside); a clock call in the loop costs too, even when it hardly ever runs, and 60 ns when it does; counting every round 0.3 to 0.6 ns.
+- **Tried and dropped:** guards inside the loops to jump back in (1.3 times only: they spoil the types); counting the length of every text that is converted to a number (list_read 0.35, matmul 0.65 of the speed without; replaced by measuring how long the work took); reading the clock every 30,000 instead of 100,000 units (about 0.92).
+- **Compiling** warp loops takes longer: ScratchBench, nearly only such loops, 85 scripts: 20 to 40 → 90 to 200 ms once per load, code 134 → 337 kB; loops nested 2 to 6 deep 3 to 7 ms instead of 1.
+- **Not sped up:** loops that call a custom block which has a loop of its own (app_ast, recursion), loops with extension blocks, broadcasts, clones or "exit loop".
+
 ## Four compiler speedups from TurboWarp / MistWarp, one left out (Session 512, sections 492 to 495)
 
 - **In the test app, ScratchBench, all four together** (raw: `bench\scratch-bench\results\s512-*.json`): warp timer off 16,605 → 18,208 and 20,635 points (1.10 and 1.24 times, one run before, two after), on 10,122 → 10,826 (1.07, one run each); every checksum the same. Single tests move by up to 20% between runs (list_append 0.80 in one run, 1.28 in the next).
