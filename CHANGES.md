@@ -15,12 +15,13 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 516 — Improvements counted for the trailer (2026-12-23)
-- Asked: categories for trailer numbers ("204 new features"), kept in a doc in 7 categories; from now on every tweak adds its own numbers.
-- Changed: new `docs/IMPROVEMENT-COUNTS.md` (totals, rules, one row per tweak); CLAUDE.md and PROCEDURES.md; `tweak.mjs finish` (outside the repo) has a `== counts` part, required, that adds the row and the totals. To reverse: revert this pull request (without the doc the script asks for nothing).
-- Counted: everything up to section 489 by hand from the one-line summaries (1,366 things, loosely), then sections 490 to 498 from their session entries: 1,383 in all.
-- Verified: the script in a throwaway repo (first run, second run, none, missing part, wrong name, zero, no doc) · Not verified: bugs named only in the detailed entries before section 490 are not counted
-- Result: docs only, no build
+### Session 517 — Warp timer: custom blocks that call custom blocks with loops (2026-12-23)
+- Asked (by the session that started this one, after your yes): with the warp timer on, make loops fast that call custom blocks with loops of their own; same results, pauses and Stop as before; check late pauses with growing numbers.
+- Changed: section 499 (VM 9fee248). To reverse: revert the VM commit and this pull request.
+- Result: such code runs 2.8 times as fast (average of 10 small cases in the app; about two thirds of the speed without the timer, before one quarter). Everything else about the same. Three mistakes of section 496 fixed: scripts whose loops always end by "return" never paused (frozen editor), a "repeat" after comparing very long texts could run too often, a number growing very long delayed the pause to 2.8 s.
+- Verified: pauses at chosen moments compared with the old engine in 62,500 random projects, 43 endless or heavy scripts in the app (longest frame 563 ms, Stop works), verify-compiler, the same code with the timer off · Not verified: a large real project with many nested custom blocks (none in the test folder)
+- Noticed, not changed: "add (custom block) to list" is lost when that custom block empties the same list (as before, timer on or off).
+- Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
 
