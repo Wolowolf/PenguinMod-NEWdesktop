@@ -481,3 +481,7 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 489 "return" / "stop this script" end the right script, also in branches; no answer = empty text; typed digits in a list's text without spaces (VM)
 - 490 undo/redo of a custom block edit no longer breaks the block; removed inputs leave nothing in the saved project (Blocks, VM)
 - 491 turbo mode: a frame whose work suddenly gets heavy ends sooner (the scheduler's clock is read at least every 8 ticks, not 64) (VM)
+- 492 "repeat" with a whole-number count runs its loop faster (VM)
+- 493 =, <, > with a fixed text: the text is lowered when the script is compiled (VM)
+- 494 "letter of" reads the letter with charAt (VM)
+- 495 "item # of" and "list contains" convert the searched value once; listContainsFastest removed (VM)
