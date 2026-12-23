@@ -40,7 +40,7 @@ Every block, built-in or extension, new or imported, follows these rules so that
 | width / height (section 478) | the word in a label or at the end of a menu item, not `border width` / `stroke width` | as written | ↔ / ↕ pictures |
 | key (sections 478, 479) | `key` of an encryption or translation (blocks in `DATA_KEY`) | key | key picture |
 
-Compacted blocks show the symbols form of everything in this table (labels, menu items, pictures), in words mode too (section 480, `symbolLabel` / `symbolOption` in `dictionary.js`, English only): a new concept needs no extra work there.
+Compacted blocks show the symbols form of everything in this table (labels, menu items, pictures), in words mode too (section 480, `symbolLabel` / `symbolOption` in `dictionary.js`, English only): a new concept needs no extra work there. They also use shorter forms no other block shows (section 484, the `compact` rules in `dictionary.js` and `shorten` in `pm-collapse.js`): and → &, character → char, number → # (not "number of"), angle → ∠, squared magnitude → magnitude², px / % / min / h right after an input, no "when" on hats, no "do" before a mouth, no "color" beside its swatch. Write the full words in the block.
 
 Never replaced (section 478): the words of custom blocks, and the user's own names in menus (sprites, costumes, variables…): only menus with a fixed list change, except reserved values such as `_mouse_` and `_random_`. Which words were proposed and refused: `docs/COMPACT-SHORT-FORMS.md` "Symbol mode".
 
