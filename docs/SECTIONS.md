@@ -485,3 +485,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 493 =, <, > with a fixed text: the text is lowered when the script is compiled (VM)
 - 494 "letter of" reads the letter with charAt (VM)
 - 495 "item # of" and "list contains" convert the searched value once; listContainsFastest removed (VM)
+- 496 warp timer: loops pause outside of their rounds, 1.7 times the speed with the timer on (VM)

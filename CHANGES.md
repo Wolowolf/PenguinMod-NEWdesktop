@@ -15,10 +15,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 512 — Four compiler speedups from TurboWarp and MistWarp (2026-12-23)
-- Asked: build five compiler speedups those engines have, results identical; the risky fifth only if provably safe.
-- Changed (VM): 492 "repeat" with a whole count, 493 fixed text in =, <, >, 494 "letter of", 495 list search. Fifth (link a compiled script once per sprite) not built: stale variables without checks; with checks small scripts gain nothing and custom block calls get up to 13% slower. To reverse one: revert its VM commit.
-- Verified: ScratchBench in the app 1.10 and 1.24 times with the warp timer off, 1.07 with it on; old and new give the same results (fuzz against the old VM, VM regression set, block-eq 1,215 blocks); numbers in `docs/BENCH-BASELINE.md` · Not verified: nothing open
+### Session 513 — Warp timer: loops pause outside of their rounds (2026-12-23)
+- Asked (by the session that started this one): research and, if safe, build a better warp timer; results identical, never freeze, setting and 500 ms limit unchanged.
+- Changed (VM, section 496): with the timer on, loops of core blocks are written as fast as with it off and only count their work; the pause sits outside of the loop. Bug fixed: with the timer off, other scripts saw old variable values while a loop around a "repeat until" with the timer block paused. To reverse: revert its VM commit.
+- Verified: ScratchBench in the app 1.77 and 1.72 times with the timer on (0.53 → 0.91 of the speed without it), timer off the same code; same variables at every forced pause as the old code (about 30,000 random scripts); 25 endless scripts pause after 0.50 to 0.55 s and Stop ends them; regression set, block-eq 1,215 blocks the same · Not verified: nothing open; loops calling custom blocks with loops are not faster, compiling such loops takes 2 to 5 times as long (ms)
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
