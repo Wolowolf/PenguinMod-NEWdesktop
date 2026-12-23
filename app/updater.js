@@ -6,7 +6,7 @@
 // file sits under `builds/win-unpacked/`, which is exactly the layout of the install folder:
 //   PenguinMod Desktop.exe, *.dll, *.pak, locales/...     (Electron itself)
 //   resources/app/package.json, resources/app/node_modules/...   (dependencies)
-//   resources/app/app/...                                  (main.js, preload, editor, extension galleries)
+//   resources/app/app/...                                  (main.js, preload, editor)
 //
 // What happens to each file:
 //   - different in the zip  -> replaced

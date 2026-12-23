@@ -55,9 +55,6 @@ const PACKAGER_PATH = "/PenguinMod-Packager";
 const folders = {
   editor: path.join(__dirname, "build"),
   packager: path.join(__dirname, "PenguinMod-Packager"),
-  turbowarp: path.join(__dirname, "TurboWarp-ExtensionsGallery"),
-  penguinmod: path.join(__dirname, "PenguinMod-ExtensionsGallery"),
-  sharkpools: path.join(__dirname, "SharkPools-Extensions"),
 };
 
 function getNodeJSSetting() {
@@ -70,30 +67,6 @@ function getNodeJSSetting() {
     console.error("[Settings] Load error:", err);
   }
   return false;
-}
-
-function getLocalFile(url) {
-  const parsed = new URL(url);
-  const pathClean = parsed.pathname.replace(/^\/+/, "");
-
-  if (/^https:\/\/extensions\.turbowarp\.org\//.test(url)) {
-    return path.join(folders.turbowarp, pathClean);
-  }
-  if (/^https:\/\/extensions\.penguinmod\.com\//.test(url)) {
-    return path.join(folders.penguinmod, pathClean);
-  }
-  if (/^https:\/\/sharkpool-sp\.github\.io\/SharkPools-Extensions/.test(url)) {
-    const localPath = parsed.pathname.replace(/^\/SharkPools-Extensions\/?/, "");
-    return path.join(folders.sharkpools, localPath);
-  }
-  if (/^https:\/\/sharkpools-extensions\.vercel\.app\//.test(url)) {
-    return path.join(folders.sharkpools, pathClean);
-  }
-  if (/^https:\/\/raw\.githubusercontent\.com\/SharkPool-SP\/SharkPools-Extensions\/refs\/heads\/main\//.test(url)) {
-    const localPath = parsed.pathname.replace(/^\/SharkPools-Extensions\/refs\/heads\/main\/?/, "");
-    return path.join(folders.sharkpools, localPath);
-  }
-  return null;
 }
 
 // ---- in-app updater ------------------------------------------------------------------------
@@ -724,14 +697,6 @@ function exposeLimitHeaders(res) {
   return new Response(noBody ? null : res.body, { status: res.status, statusText: res.statusText, headers });
 }
 
-// The editor's Extensions tab reads the offline galleries' extension lists (section 46), which come
-// from other addresses than the editor's: their files say every page may read them.
-function allowAnyReader(res) {
-  const headers = new Headers(res.headers);
-  headers.set("access-control-allow-origin", "*");
-  return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
-}
-
 // A file of the offline library, the packager or its Electron, or 404 (never the internet). Paths
 // can't leave `dir`.
 function serveFolderFile(dir, encodedPath) {
@@ -778,9 +743,8 @@ function isPackagerPage(url) {
 
 // ---- upstream servers ----------------------------------------------------------------------------
 // The app never contacts the servers of the projects it is built from (PenguinMod, TurboWarp,
-// SharkPool) or Scratch's. The addresses it serves itself (the editor at studio.penguinmod.com, the
-// extension galleries) come from its own folders above; anything missing there is answered "blocked"
-// instead of being fetched online. Online sources of the asset libraries (Openverse, Pixabay, ...) and
+// SharkPool) or Scratch's. The address it serves itself (the editor at studio.penguinmod.com) comes
+// from its own folders above; anything missing there is answered "blocked" instead of being fetched online. Online sources of the asset libraries (Openverse, Pixabay, ...) and
 // other third parties are not affected. (The packager and its Electron zip are served by the app too.)
 // To reverse: delete this block, its check in setupProtocol() and setupUpstreamBlock().
 const UPSTREAM_DOMAINS = ["penguinmod.com", "turbowarp.org", "turbowarp.xyz", "scratch.mit.edu"];
@@ -788,8 +752,8 @@ const UPSTREAM_HOSTS = [
   "sharkpool-sp.github.io", "sharkpools-extensions.vercel.app",
   "penguinmod-extensions-gallery.vercel.app", "pm-bapi.vercel.app",
 ];
-// raw.githubusercontent.com/<owner>/ and api.github.com/repos/<owner>/ (the SharkPool gallery asked
-// GitHub for SharkPool's newest commits); api.github.com/repos/Wolowolf/ (the updater) is not affected.
+// raw.githubusercontent.com/<owner>/ and api.github.com/repos/<owner>/;
+// api.github.com/repos/Wolowolf/ (the updater) is not affected.
 const UPSTREAM_GITHUB_OWNERS = ["penguinmod", "turbowarp", "sharkpool-sp"];
 function isUpstreamUrl(url) {
   let parsed;
@@ -880,51 +844,14 @@ function setupProtocol() {
       if (url.host === "studio.penguinmod.com" && url.pathname.startsWith(SPEECH_PREFIX)) {
         return serveFolderFile(SPEECH_DIR, url.pathname.slice(SPEECH_PREFIX.length));
       }
-      const hostMap = {
-        "studio.penguinmod.com": { dir: folders.editor, def: "editor.html" },
-        "extensions.penguinmod.com": { dir: folders.penguinmod, def: "index.html" },
-        "extensions.turbowarp.org": { dir: folders.turbowarp, def: "index.html" }
-      };
-
-      if (hostMap[url.host]) {
-        const cfg = hostMap[url.host];
-        let filename = url.pathname.replace(/^\/+/, "");
-        if (!filename || filename === cfg.def) filename = cfg.def;
-
-        const filePath = path.join(cfg.dir, filename);
+      if (url.host === "studio.penguinmod.com") {
+        const filePath = path.join(folders.editor, url.pathname.replace(/^\/+/, "") || "editor.html");
         if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
           const fileUrl = new URL('file://' + filePath);
           fileUrl.search = url.search;
           fileUrl.hash = url.hash;
-          if (url.host === "studio.penguinmod.com") return net.fetch(fileUrl.href);
-          return net.fetch(fileUrl.href).then(allowAnyReader);
+          return net.fetch(fileUrl.href);
         }
-      }
-
-      if (["sharkpools-extensions.vercel.app", "sharkpool-sp.github.io"].includes(url.host)) {
-        let filename = url.pathname.replace(/^\/+/, "");
-        if (filename.startsWith("SharkPools-Extensions")) {
-          filename = filename.replace("SharkPools-Extensions", "");
-        }
-        filename = filename.replace(/^\/+/, "");
-        if (!filename) filename = "index.html";
-
-        const filePath = path.join(folders.sharkpools, filename);
-        const decoded = decodeURIComponent(filePath);
-        if (fs.existsSync(decoded) && fs.statSync(decoded).isFile()) {
-          const fileUrl = new URL('file://' + filePath);
-          fileUrl.search = url.search;
-          fileUrl.hash = url.hash;
-          return net.fetch(fileUrl.href).then(allowAnyReader);
-        }
-      }
-
-      const filePath = getLocalFile(request.url);
-      if (filePath && fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
-        const fileUrl = new URL('file://' + filePath);
-        fileUrl.search = url.search;
-        fileUrl.hash = url.hash;
-        return net.fetch(fileUrl.href);
       }
       if (isUpstreamUrl(request.url)) {
         return new Response("Blocked: this app does not contact this server.", { status: 403 });
@@ -1018,8 +945,8 @@ app.whenReady().then(() => {
 });
 
 // This build is for packaged projects, not for the PenguinMod sharing website: links to the
-// website and to Discord do nothing. (studio.penguinmod.com and extensions.penguinmod.com are
-// the offline editor and extension gallery and keep working.)
+// website and to Discord do nothing. (studio.penguinmod.com is
+// the offline editor and keeps working.)
 const BLOCKED_HOSTS = [
   "penguinmod.com", "www.penguinmod.com", "projects.penguinmod.com", "docs.penguinmod.com",
   "discord.gg", "discord.com", "www.discord.com"

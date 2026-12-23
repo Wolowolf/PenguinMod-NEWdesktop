@@ -7,7 +7,7 @@ Get `PenguinMod.Desktop.Setup.1.0.0.exe` (installer) or `win-unpacked.zip` (port
 
 ## What is inside, offline
 - The PenguinMod editor (no home page), built from forks of [penguinmod.github.io](https://github.com/PenguinMod/penguinmod.github.io) and its libraries, with this fork's editor changes.
-- The [PenguinMod](https://github.com/PenguinMod/PenguinMod-ExtensionsGallery), [TurboWarp](https://github.com/TurboWarp/extensions) and [SharkPool](https://github.com/SharkPool-SP/SharkPools-Extensions) extension galleries, listed inside the Extensions tab.
+- Extensions made by PenguinMod, [TurboWarp](https://github.com/TurboWarp/extensions), [SharkPool](https://github.com/SharkPool-SP/SharkPools-Extensions) and others, all part of the editor and listed in its Extensions tab.
 - An offline asset library (Kenney, game-icons.net, sound generators) and the TurboWarp packager (File → Package project).
 
 The app never contacts the PenguinMod, TurboWarp or Scratch servers.

@@ -83,38 +83,6 @@ jobs:
       # Every upstream project is downloaded at the exact commit listed in upstream.json
       # (scripts/clone-pinned.js), so upstream changes only reach the app when that file is changed.
 
-      # PenguinMod Extension Gallery
-      - name: Clone PenguinMod Extension Gallery
-        run: node scripts/clone-pinned.js PenguinMod-ExtensionsGallery
-
-      - name: Install PenguinMod ext gallery deps
-        run: |
-          cd PenguinMod-ExtensionsGallery
-          bun i --frozen-lockfile
-          bun run build
-
-      # TurboWarp Extension Gallery
-      - name: Clone TurboWarp Extension Gallery
-        run: node scripts/clone-pinned.js TurboWarp-ExtensionsGallery
-
-      - name: Cache TurboWarp node_modules
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: TurboWarp-ExtensionsGallery/node_modules
-          key: node-modules-turbowarp-${{ env.WEEK_STAMP }}
-          restore-keys: |
-            node-modules-turbowarp-
-
-      - name: Install TurboWarp deps
-        run: |
-          cd TurboWarp-ExtensionsGallery
-          bun i --frozen-lockfile
-          bun run build
-
-      # SharkPool Extension Gallery
-      - name: Clone SharkPool Extension Gallery
-        run: node scripts/clone-pinned.js SharkPools-Extensions
-
       # --- Clone PenguinMod GUI Main Repository ---
       - name: Clone PenguinMod GUI
         run: node scripts/clone-pinned.js penguinmod.github.io
@@ -180,11 +148,6 @@ jobs:
           cp -R build ../app
           cd ..
           rm -rf app/package.json app/node_modules
-          cp -R SharkPools-Extensions app/
-          cp -R TurboWarp-ExtensionsGallery/build app/TurboWarp-ExtensionsGallery
-          cp -R PenguinMod-ExtensionsGallery/public app/PenguinMod-ExtensionsGallery
-          # Every gallery extension is built into the VM: the galleries keep only pages, listings and tiles.
-          node scripts/remove-moved-gallery-files.js penguinmod.github.io/node_modules/scratch-vm/src/extension-support/moved-gallery-extensions.json app
 
       # --- PenguinMod Packager (served offline at studio.penguinmod.com/PenguinMod-Packager/) ---
       # Built with the editor's own VM and Render (the upstream.json commits installed above, copied
