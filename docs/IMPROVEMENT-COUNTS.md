@@ -4,12 +4,12 @@
 |---|---|---|
 | full feature rethinking | rethinks | 30 |
 | new features | features | 204 |
-| bugfixes | bugfixes | 202 |
+| bugfixes | bugfixes | 205 |
 | optimizations | optimizations | 164 |
 | QOL improvements | qol | 265 |
 | cleanups | cleanups | 486 |
 | security measures | security | 36 |
-| all improvements | total | 1387 |
+| all improvements | total | 1390 |
 
 ## How to count
 
@@ -40,3 +40,4 @@ The first row was counted by hand from the one-line summaries (`docs/SECTIONS.md
 | tweak/run-order-tab | Run order as a tab | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | tweak/edge-hat-run-order | Edge-activated hats follow the run order | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | tweak/warp-timer-custom-blocks | Warp timer: custom blocks that call custom blocks stay fast | 0 | 0 | 3 | 1 | 0 | 0 | 0 |
+| tweak/list-item-lost | List blocks: items are no longer lost when a custom block empties the list | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
