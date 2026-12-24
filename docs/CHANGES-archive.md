@@ -3,6 +3,19 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 524 — Protected games decrypted with AES-GCM (2026-12-24)
+- Asked: roadmap idea "Protected exports decrypted with AES-GCM": SubtleCrypto instead of ChaCha20 in JavaScript, assets decrypted when first used and in a worker where possible, start time of a protected game with many assets before and after.
+- Changed (section 505, Packager 8c6b77a): see `docs/SECTIONS-details.md`. To reverse: revert that commit.
+- Notes checked: ChaCha20 is section 407 alone (397, 398, 401-403 are other things). The built-in crypto is missing on plain-http pages, so a JavaScript AES stays for them. SubtleCrypto needs no worker. The engine asks for every file while loading (it needs sizes and file kinds; skins are then made synchronously on first use, which an asynchronous decryption cannot serve), so "first used" means "when the engine asks". The cipher was not the main cost, unpacking with JSZip was.
+- Parts alone (Edge, 47 MB zip, 2402 files): ChaCha20 205 ms, AES-GCM 46 ms whole or 40-45 ms per file, JSZip open 38 + read all 417 ms, the browser's unpacker once per file 736 ms (so small files share parts).
+- Load times: `docs/BENCH-BASELINE.md` "Start-up". Size of that game: zip 57.8 → 58.2 MB, HTML 74.0 → 74.5 MB; small game 3.36 → 3.35 MB. JS heap after loading varies with garbage collection (zip 80 → 169 MB, HTML 156 → 79 MB): no conclusion.
+- `bench\aes-check.mjs`: 24 files of 0 bytes to 3 MB read twice at once, identical with built-in crypto, JavaScript AES, JSZip, and both replacements; a changed byte is refused; missing file, project that is not a zip, new key per export, no names or file starts readable in the file.
+- Plain http in Edge (no built-in crypto): all three games load, nothing broken. `protect-check.mjs`: nothing recovered, no plain assets.
+- `packaged-eq.mjs`, 300 frames, protected against unprotected: 25-bouncing-clones, 28-tile-map, 125-monitors-changing the same. `opus-games.mjs`: 8 sounds (one damaged, one empty, one shared) same length, loudness and playing time.
+- Windows game (test copy without the debugging guard): 36 of 37 starts opened, about 0.8 s from page to loaded; no old Windows game was timed. The one that did not open was during heavy load; Session 523 saw the same once without this change; 22 starts made to provoke it all worked.
+- Extensions: not affected, the engine and extensions get the same bytes through the same storage.
+- Not verified: Safari, Firefox, Android, Mac, Linux; a browser without its own unpacker was only simulated outside a page.
+
 ### Session 523 — Sounds in exported games compressed as Opus (2026-12-24)
 - Asked: roadmap idea "Opus compression for sounds in exports": at packaging sounds become Opus when smaller, option to turn it off, encoder licensed for commercial use, decoding checked in Electron 44 and the future targets, size and load time of the 30-WAV bench game, one music and one effect sound checked by ear.
 - Changed (section 504, Packager 61cf6c4): see `docs/SECTIONS-details.md`. To reverse: revert that commit.
