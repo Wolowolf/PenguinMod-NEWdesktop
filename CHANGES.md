@@ -15,12 +15,13 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 523 — Sounds in exported games compressed as Opus (2026-12-24)
-- Asked: roadmap idea "Opus compression for sounds in exports", with an option to turn it off; measure size and load time.
-- Changed (section 504, Packager 61cf6c4): `docs/SECTIONS-details.md`. To reverse: revert that commit.
-- Result: bench game with 30 WAV sounds, one HTML file 12.7 → 4.5 MB, loads in about 270 instead of 380 ms; Windows zip 170.5 → 163.9 MB, start without a clear change.
-- Verified: exact length for 300 random sounds and four 10-minute ones; a game with 14 sounds of all kinds plays the same times with and without, also protected; ffmpeg reads the files · Not verified: heard by a person (comparison page made for the user), Android, Linux, Mac, Safari
-- HTML games in Safari need a version that decodes Ogg Opus; which one could not be confirmed.
+### Session 524 — Protected games decrypted with AES-GCM (2026-12-24)
+- Asked: roadmap idea "Protected exports decrypted with AES-GCM": built-in crypto, decrypt on first use, in a worker; measure the start.
+- Changed (section 505, Packager 8c6b77a): `docs/SECTIONS-details.md`. To reverse: revert that commit.
+- Result: game with 2201 costumes and 200 sounds loads in 767 instead of 2179 ms (zip), 1021 instead of 2394 ms (HTML), in Edge. Most of it comes from no longer unpacking with JSZip, about 0.15 s from the cipher.
+- Not built: a worker of our own (the built-in crypto already works beside the main thread) and decrypting at first show or play (at most 45 ms of 57 MB).
+- Verified: files byte for byte (3 ways of reading), plain http, 3 bench games frame by frame against unprotected ones, sounds, Windows game starts · Not verified: Safari, Firefox, Android, Mac, Linux; Windows start time before and after
+- One Windows start of 37 did not open its page, as 1 of 16 in Session 523 without this change; 22 further starts to provoke it all worked. Cause unknown.
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
