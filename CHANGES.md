@@ -15,12 +15,12 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 517 — Warp timer: custom blocks that call custom blocks with loops (2026-12-23)
-- Asked (by the session that started this one, after your yes): with the warp timer on, make loops fast that call custom blocks with loops of their own; same results, pauses and Stop as before; check late pauses with growing numbers.
-- Changed: section 499 (VM 9fee248). To reverse: revert the VM commit and this pull request.
-- Result: such code runs 2.8 times as fast (average of 10 small cases in the app; about two thirds of the speed without the timer, before one quarter). Everything else about the same. Three mistakes of section 496 fixed: scripts whose loops always end by "return" never paused (frozen editor), a "repeat" after comparing very long texts could run too often, a number growing very long delayed the pause to 2.8 s.
-- Verified: pauses at chosen moments compared with the old engine in 62,500 random projects, 43 endless or heavy scripts in the app (longest frame 563 ms, Stop works), verify-compiler, the same code with the timer off · Not verified: a large real project with many nested custom blocks (none in the test folder)
-- Noticed, not changed: "add (custom block) to list" is lost when that custom block empties the same list (as before, timer on or off).
+### Session 518 — List blocks: an item is no longer lost when a custom block empties the list (2026-12-24)
+- Asked (by the session that started this one): "add (custom block) to list", "insert at 1" and "item of" use the old list when that custom block empties it; fix it, timer on and off, and check the other list blocks.
+- Changed: section 500 (VM db57956). To reverse: revert the VM commit and this pull request.
+- Result: these blocks now use the list as it is after the custom block. "amount of (…) in list" had the same mistake, and a custom block that pauses in it broke the script: fixed too. The other list blocks were right.
+- Verified: 26 cases with known results in 702 runs (before 297 wrong, now 0), fuzz tests, verify-compiler, other list code compiled exactly as before; "item (custom block)" is 5 to 9 % slower, "amount of" 2.7 times as fast · Not verified: a real project that has this case (none in the test folder)
+- Noticed, not changed: "change x by (custom block)" adds to the old x when the custom block sets x (gives 6, in Scratch 105).
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
