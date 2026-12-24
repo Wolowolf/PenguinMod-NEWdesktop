@@ -15,11 +15,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 519 — "Change by" and "turn" use the value a custom block in their input has set (2026-12-24)
-- Asked (by the session that started this one): "change x by (custom block)" reads x before the custom block runs (6, in Scratch 105); confirm, fix, check the other blocks that read a value and write it again.
-- Changed: section 501 (VM ac6b6c9). To reverse: revert the VM commit and this pull request.
-- Result: right with the warp timer on and off, with and without a pause. "Turn right / left", "change x", "change y", "change size" and "set y" had the same mistake: fixed too. Effect, stretch, volume, pen and layer blocks were right.
-- Verified: 24 cases with known results in 648 runs (before 324 wrong, now 0), fuzz tests, verify-compiler, 4,166 other scripts compiled exactly as before, speed the same within about 5 % · Not verified: a real project that has this case
+### Session 520 — A note when the warp timer pauses a script that takes very long (2026-12-24)
+- Asked: does the warp timer warn when it steps in? It did not; add the warning.
+- Changed: section 502 (VM 4c8ac08, GUI f5402dd): "A script in “Sprite1” is taking very long (warp timer active)." with "Show script"; once per script and green flag, at most three at a time, not in packaged games. To reverse: revert both commits and this pull request.
+- Verified: 15 cases in the test app (`bench\warp-pause-check.mjs`), fuzz 3 times nothing new, VM regression and block-eq unchanged · Not verified: other display scales than 140 %
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)

@@ -3,13 +3,13 @@
 | On screen | Name in `== counts` | Total |
 |---|---|---|
 | full feature rethinking | rethinks | 30 |
-| new features | features | 204 |
+| new features | features | 205 |
 | bugfixes | bugfixes | 212 |
 | optimizations | optimizations | 164 |
 | QOL improvements | qol | 265 |
 | cleanups | cleanups | 486 |
 | security measures | security | 36 |
-| all improvements | total | 1397 |
+| all improvements | total | 1398 |
 
 ## How to count
 
@@ -42,3 +42,4 @@ The first row was counted by hand from the one-line summaries (`docs/SECTIONS.md
 | tweak/warp-timer-custom-blocks | Warp timer: custom blocks that call custom blocks stay fast | 0 | 0 | 3 | 1 | 0 | 0 | 0 |
 | tweak/list-item-lost | List blocks: items are no longer lost when a custom block empties the list | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
 | tweak/change-var-order | "Change by" and "turn" blocks use the value a custom block in their input has set | 0 | 0 | 7 | 0 | 0 | 0 | 0 |
+| tweak/warp-timer-warning | A note when the warp timer pauses a script that takes very long | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
