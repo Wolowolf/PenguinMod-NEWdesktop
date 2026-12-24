@@ -3,6 +3,20 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 523 — Sounds in exported games compressed as Opus (2026-12-24)
+- Asked: roadmap idea "Opus compression for sounds in exports": at packaging sounds become Opus when smaller, option to turn it off, encoder licensed for commercial use, decoding checked in Electron 44 and the future targets, size and load time of the 30-WAV bench game, one music and one effect sound checked by ear.
+- Changed (section 504, Packager 61cf6c4): see `docs/SECTIONS-details.md`. To reverse: revert that commit.
+- Notes checked: no WebAssembly encoder needed, Chromium in Electron holds libopus (BSD) and gives it to pages through WebCodecs; only the Ogg container is ours. The gain is size, hardly start-up: sounds are decoded on first use (section 162).
+- Sizes and load times: `docs/BENCH-BASELINE.md` "Start-up". One Windows start of the game WITHOUT compression did not open its page (1 of 16 starts); not looked into.
+- Lengths: 300 encodings (lengths 1 to 200,000 samples, mono and stereo) and four 10-minute stereo sounds at once (20 s) decode to exactly the length that went in. ffmpeg reads the files without a warning and to the same length.
+- Game with 14 sounds (WAV 8/16/24 bit, 11-96 kHz, ADPCM, 6 channels, FLAC, MP3 192 and 96 kbps, silence, 10 ms, damaged, empty, one shared by two sprites) in Edge 159: with, without and protected play every sound for the same time (within 0.07 s), same lengths, loudness within 3 %, no errors. Left as they were: ADPCM, 96 kbps MP3, silence and an 8-bit square wave (zip smaller), 6 channels, damaged, empty.
+- Quality: not heard. A rough masking model (`opus-audible.mjs`) puts 2 % (music) and 4 % (glass hit) of the band-frames above the hearing threshold; it counts every change of the waveform as noise, which is unfair to Opus. Comparison page made for the user.
+- Future targets: Linux and Mac exports use the same Electron; Edge plays the files; Android web view is Chromium too, but no source or test confirmed it. Safari (an HTML game opened there): not confirmed from which version Web Audio decodes Ogg Opus; an older one would play silence.
+- Packager unit tests: 26 pass, 5 fail, the same with and without the change.
+- Extension check: engine unchanged, extensions get decoded audio of the same length and rate as before.
+- Shared: `sha256.js`; no duplicates made.
+- Result after build: assumed working
+
 ### Session 522 — Every exported game ships compiled and without the compiler (2026-12-24)
 - Asked: roadmap idea "Games ship already compiled": every export, protected or not, carries compiled scripts; the exported game leaves out the compiler, compile-only block data and the loader's block reading; measure size and cold start; bench games run the same.
 - Changed (section 503, VM 38fb5ea, Packager fd48e60): see `docs/SECTIONS-details.md`. To reverse: revert both commits.
