@@ -3,6 +3,21 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 525 — Sprite names replaced too in protected exports (2026-12-24)
+- Asked: roadmap idea "Rename sprites, costumes, sounds, backdrops and broadcasts in protected exports": extend the renaming to them, behaviour identical, proof editor = protected game; names that players see or that calculations depend on must stay.
+- Changed (section 506, Packager b189c2b): see `docs/SECTIONS-details.md`. To reverse: revert that commit.
+- Notes checked: section 406 already renamed costumes, backdrops, sounds and broadcasts; only sprite names were left out. `block-eq.mjs` compares editor blocks after a VM or Render change and never runs the packager's renaming, so the proof is `protect-study.mjs --table` (editor against protected export) and `packaged-eq.mjs` (real packaged games). block-eq was not run; no VM, Render or GUI file changed.
+- 24 projects made for this (`bench\make-asset-name-projects.mjs`): names replaced and kept as expected; editor against protected, 60 frames: 0 differ. The same with the renaming of section 406: 5 differ, its faults: messages differing only in case no longer started each other's scripts; a computed message through a More Events block and a computed sound name in "length of sound" found nothing; the "message" reporter showed the new name; a typed text equal to a new name started a script.
+- `bench\name-slots-check.mjs`: 85 extensions, 112 inputs offering names, 152 slots: none missing, none gone.
+- `bench/projects` (118) and `vm-regress/projects` (111), 60 frames: 15 reported. 11 of them use removed extensions and cannot be loaded (218 really compared). 69-timers-read differs by itself (real clock). The two tw- projects only list other unused variables, the same with the old renaming. 54-answers-in-vars differed once in the batch and not in 7 further runs: cause not found, nothing in it looks up a replaced name.
+- Packaged HTML games (core, extensions), protected and not: same variables, sprites and monitors; sprite names in the protected game are "return", "this". One of the first comparisons of core differed from frame 1: "length of sound" waits until the sound is decoded. Delaying the decoding on purpose makes the unprotected game differ from itself in the same way; 38 further protected runs were the same.
+- Renaming run alone over 252 projects: no error; at least one name replaced (before / now): sprites 0 / 213, costumes 233 / 239, sounds 18 / 22, broadcasts 45 / 50 (counted before the last narrowing for Pen+ textures). Time on the biggest bench project 1.6-2.0 s (before 1.7-2.3 s). Jest: 4 new tests pass.
+- Local tools: protect-study.mjs got `--jobs`, `--wait`, `LOG=1`, `RENAME_FILE`, a summary line.
+- Extensions: a block that looks up a name missing from NAME_SLOTS would fail in protected games only; the check above covers those with menus.
+- Shared: one function for all four kinds instead of three; no duplicates kept.
+- Not verified: Windows, Android, Mac and Linux games, Safari, Firefox.
+- Result after build: assumed working
+
 ### Session 524 — Protected games decrypted with AES-GCM (2026-12-24)
 - Asked: roadmap idea "Protected exports decrypted with AES-GCM": SubtleCrypto instead of ChaCha20 in JavaScript, assets decrypted when first used and in a worker where possible, start time of a protected game with many assets before and after.
 - Changed (section 505, Packager 8c6b77a): see `docs/SECTIONS-details.md`. To reverse: revert that commit.

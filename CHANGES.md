@@ -15,13 +15,13 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 524 — Protected games decrypted with AES-GCM (2026-12-24)
-- Asked: roadmap idea "Protected exports decrypted with AES-GCM": built-in crypto, decrypt on first use, in a worker; measure the start.
-- Changed (section 505, Packager 8c6b77a): `docs/SECTIONS-details.md`. To reverse: revert that commit.
-- Result: game with 2201 costumes and 200 sounds loads in 767 instead of 2179 ms (zip), 1021 instead of 2394 ms (HTML), in Edge. Most of it comes from no longer unpacking with JSZip, about 0.15 s from the cipher.
-- Not built: a worker of our own (the built-in crypto already works beside the main thread) and decrypting at first show or play (at most 45 ms of 57 MB).
-- Verified: files byte for byte (3 ways of reading), plain http, 3 bench games frame by frame against unprotected ones, sounds, Windows game starts · Not verified: Safari, Firefox, Android, Mac, Linux; Windows start time before and after
-- One Windows start of 37 did not open its page, as 1 of 16 in Session 523 without this change; 22 further starts to provoke it all worked. Cause unknown.
+### Session 525 — Sprite names replaced too in protected exports (2026-12-24)
+- Asked: roadmap idea "Rename sprites, costumes, sounds, backdrops and broadcasts in protected exports", with every lookup still working and no change to names players see or the project calculates with.
+- Changed (section 506, Packager b189c2b): `docs/SECTIONS-details.md`. To reverse: revert that commit.
+- Notes checked: section 406 already replaced costumes, backdrops, sounds and broadcasts; only sprite names were missing. 406 had 5 faults (messages differing only in upper/lower case, two computed names, a "message" block showing the new name, a typed text equal to a new name): all fixed.
+- Verified: 24 test projects made for this and 218 bench projects, editor against protected: no difference caused by the renaming; 2 real packaged HTML games with and without protection play the same · Not verified: Windows, Android, Mac, Linux games, Safari, Firefox
+- Now replaced in at least one place: sprites in 213 of 252 projects (before 0), costumes 239, sounds 22, broadcasts 50.
+- New extension blocks that take or answer a name need a line in `NAME_SLOTS` / `NAME_ANSWERS` (`docs/EXTENSION-INTEGRATION.md`).
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
