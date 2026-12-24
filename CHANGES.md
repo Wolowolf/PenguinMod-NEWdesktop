@@ -15,11 +15,13 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 521 — Named list of all improvements for the trailer and a website (2026-12-24)
-- Asked: complete the improvement counts from the detailed notes; then count by whole things (a feature or idea once, different bugs separately, no bugs we caused ourselves) and give every entry a name and a short description.
-- Changed: `docs/IMPROVEMENT-COUNTS.md` (387 named lines in 7 lists instead of a table of numbers), its rule in CLAUDE.md, `docs/PROCEDURES.md`; `== counts` in `PenguinMod-test\tweak.mjs` now takes `<category>: <Name> | <short description>`. To reverse: revert this pull request and put the old `== counts` code back.
-- Verified: every section and session with a count is in a line or under "Not counted"; the script on a copy (add, second run, `none`, wrong form, name already listed) · Not verified: who caused each older bug was taken from the notes, not tested again
-- Result after build: notes only, nothing built
+### Session 522 — Every exported game ships compiled and without the compiler (2026-12-24)
+- Asked: roadmap idea "Games ship already compiled": all exports carry compiled scripts, the game leaves out the compiler and block reading; measure size and start.
+- Changed (section 503, VM 38fb5ea, Packager fd48e60): `docs/SECTIONS-details.md`. To reverse: revert both commits.
+- Result: unprotected big game 6.95 → 3.00 MB, first frame 2460 → 1124 ms; small game 3.22 → 2.98 MB, start about the same; every game about 234 KB smaller.
+- Verified: 15 projects exported before and after play the same over 300 frames (7 also protected); a game whose compiling fails keeps its blocks and gets the compiler; all three zip kinds and the Windows game start; 1,215 extension blocks unchanged · Not verified: a Windows game beyond its first frame
+- Unprotected exports no longer hold blocks, so a project can't be recovered from one.
+- Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
 

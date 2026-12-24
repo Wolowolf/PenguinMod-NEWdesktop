@@ -5,11 +5,11 @@
 | Full feature rethinking | rethinks | 24 |
 | New features | features | 45 |
 | Bugfixes | bugfixes | 142 |
-| Optimizations | optimizations | 66 |
+| Optimizations | optimizations | 67 |
 | QOL improvements | qol | 49 |
 | Cleanups | cleanups | 48 |
 | Security measures | security | 13 |
-| all improvements | total | 387 |
+| all improvements | total | 388 |
 
 Big numbers behind single entries (for the trailer): about 200 extensions, more than 170 duplicate blocks and 35 languages removed; more than 1,500 extension blocks called directly.
 
@@ -316,6 +316,7 @@ In brackets: a plain number is the section (`docs/SECTIONS.md`), `S<n>` the entr
 - **Cheaper zooming** (343): Zooming the code no longer walks through the whole palette.
 - **Editor areas separated** (330): Changes in one area no longer recalculate the others.
 - **Lighter drawing** (309, 328, 329, 333): Flat colours and straight lines instead of shadows, glows and curves.
+- **Exported games ready to run** (games-ship-compiled): Exports carry finished code instead of blocks: big games open about twice as fast and files are smaller.
 
 ## QOL improvements
 
