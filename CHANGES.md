@@ -15,12 +15,11 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 518 — List blocks: an item is no longer lost when a custom block empties the list (2026-12-24)
-- Asked (by the session that started this one): "add (custom block) to list", "insert at 1" and "item of" use the old list when that custom block empties it; fix it, timer on and off, and check the other list blocks.
-- Changed: section 500 (VM db57956). To reverse: revert the VM commit and this pull request.
-- Result: these blocks now use the list as it is after the custom block. "amount of (…) in list" had the same mistake, and a custom block that pauses in it broke the script: fixed too. The other list blocks were right.
-- Verified: 26 cases with known results in 702 runs (before 297 wrong, now 0), fuzz tests, verify-compiler, other list code compiled exactly as before; "item (custom block)" is 5 to 9 % slower, "amount of" 2.7 times as fast · Not verified: a real project that has this case (none in the test folder)
-- Noticed, not changed: "change x by (custom block)" adds to the old x when the custom block sets x (gives 6, in Scratch 105).
+### Session 519 — "Change by" and "turn" use the value a custom block in their input has set (2026-12-24)
+- Asked (by the session that started this one): "change x by (custom block)" reads x before the custom block runs (6, in Scratch 105); confirm, fix, check the other blocks that read a value and write it again.
+- Changed: section 501 (VM ac6b6c9). To reverse: revert the VM commit and this pull request.
+- Result: right with the warp timer on and off, with and without a pause. "Turn right / left", "change x", "change y", "change size" and "set y" had the same mistake: fixed too. Effect, stretch, volume, pen and layer blocks were right.
+- Verified: 24 cases with known results in 648 runs (before 324 wrong, now 0), fuzz tests, verify-compiler, 4,166 other scripts compiled exactly as before, speed the same within about 5 % · Not verified: a real project that has this case
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
