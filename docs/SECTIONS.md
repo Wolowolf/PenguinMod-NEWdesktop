@@ -492,3 +492,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 500 list blocks work on the list as it is after a custom block in their input changed it (VM)
 - 501 "change by", "turn" and "set y" start from the value as it is after a custom block in their input (VM)
 - 502 a note names the sprite whose script the warp timer had to pause, with a "Show script" button (VM, GUI)
+- 503 every exported game carries compiled scripts and no longer holds the compiler (VM, Packager)

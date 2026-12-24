@@ -2296,14 +2296,14 @@ swapID | swap layers of ID [TARGET] with ID [ORDER] | command | VM src/extension
 reset | reset special layers | command | VM src/extensions/SPlayering.js:79
 
 ## SPmbpCST — Custom Blocks Plus (8)
-menu:procedureParamMenu | <list made by code: method "getProcedureParamMenu"> | menu | VM src/extensions/SPmbpCST.js:1681
-(button) | Make a Block+ | button hidden | VM src/extensions/SPmbpCST.js:1629
-(button) | Remove This Extension | button hidden | VM src/extensions/SPmbpCST.js:1635
-setParam | set [PARAM] to [VALUE] ⟨menus: PARAM→procedureParamMenu⟩ | command hidden | VM src/extensions/SPmbpCST.js:1641
-currentValue | value of [PARAM] ⟨menus: PARAM→procedureParamMenu⟩ | reporter hidden | VM src/extensions/SPmbpCST.js:1652
-stopCallerScript | stop caller script | command hidden | VM src/extensions/SPmbpCST.js:1664
-(xml) | <xml palette: blocks procedures_return, text> | xml hidden | VM src/extensions/SPmbpCST.js:1672
-(xml) | <xml palette: blocks (built by code)> | xml hidden | VM src/extensions/SPmbpCST.js:1678
+menu:procedureParamMenu | <list made by code: method "getProcedureParamMenu"> | menu | VM src/extensions/SPmbpCST.js:1683
+(button) | Make a Block+ | button hidden | VM src/extensions/SPmbpCST.js:1631
+(button) | Remove This Extension | button hidden | VM src/extensions/SPmbpCST.js:1637
+setParam | set [PARAM] to [VALUE] ⟨menus: PARAM→procedureParamMenu⟩ | command hidden | VM src/extensions/SPmbpCST.js:1643
+currentValue | value of [PARAM] ⟨menus: PARAM→procedureParamMenu⟩ | reporter hidden | VM src/extensions/SPmbpCST.js:1654
+stopCallerScript | stop caller script | command hidden | VM src/extensions/SPmbpCST.js:1666
+(xml) | <xml palette: blocks procedures_return, text> | xml hidden | VM src/extensions/SPmbpCST.js:1674
+(xml) | <xml palette: blocks (built by code)> | xml hidden | VM src/extensions/SPmbpCST.js:1680
 
 ## SPpartEngine — Particles (38)
 menu:TARGETS | <list made by code: method "getTargets"> | menu | VM src/extensions/SPpartEngine.js:939
