@@ -15,12 +15,12 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 522 — Every exported game ships compiled and without the compiler (2026-12-24)
-- Asked: roadmap idea "Games ship already compiled": all exports carry compiled scripts, the game leaves out the compiler and block reading; measure size and start.
-- Changed (section 503, VM 38fb5ea, Packager fd48e60): `docs/SECTIONS-details.md`. To reverse: revert both commits.
-- Result: unprotected big game 6.95 → 3.00 MB, first frame 2460 → 1124 ms; small game 3.22 → 2.98 MB, start about the same; every game about 234 KB smaller.
-- Verified: 15 projects exported before and after play the same over 300 frames (7 also protected); a game whose compiling fails keeps its blocks and gets the compiler; all three zip kinds and the Windows game start; 1,215 extension blocks unchanged · Not verified: a Windows game beyond its first frame
-- Unprotected exports no longer hold blocks, so a project can't be recovered from one.
+### Session 523 — Sounds in exported games compressed as Opus (2026-12-24)
+- Asked: roadmap idea "Opus compression for sounds in exports", with an option to turn it off; measure size and load time.
+- Changed (section 504, Packager 61cf6c4): `docs/SECTIONS-details.md`. To reverse: revert that commit.
+- Result: bench game with 30 WAV sounds, one HTML file 12.7 → 4.5 MB, loads in about 270 instead of 380 ms; Windows zip 170.5 → 163.9 MB, start without a clear change.
+- Verified: exact length for 300 random sounds and four 10-minute ones; a game with 14 sounds of all kinds plays the same times with and without, also protected; ffmpeg reads the files · Not verified: heard by a person (comparison page made for the user), Android, Linux, Mac, Safari
+- HTML games in Safari need a version that decodes Ogg Opus; which one could not be confirmed.
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)

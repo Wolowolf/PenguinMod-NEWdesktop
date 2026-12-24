@@ -28,7 +28,7 @@
   "PenguinMod-Packager": {
     "repo": "https://github.com/Wolowolf/PenguinMod-Packager.git",
     "branch": "desktop",
-    "commit": "fd48e60bd9a352598bc05a1f3c3f895a6a46d21f"
+    "commit": "61cf6c4a2ded722250c5977a62a4e960d93d6f4d"
   },
   "game-icons": {
     "repo": "https://github.com/Wolowolf/game-icons.git",
