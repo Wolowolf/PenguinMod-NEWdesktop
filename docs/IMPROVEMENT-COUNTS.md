@@ -26,15 +26,15 @@ Each total is the number of lines in its list below. A tweak adds its lines with
 - Not counted (`none`): something undone again, tests, studies, notes and docs.
 - Names and descriptions are for users: everyday words, no code names, at most 60 and 160 characters.
 
-The number in brackets is the section (`docs/SECTIONS.md`) or session, for lines added later the tweak.
+In brackets: a plain number is the section (`docs/SECTIONS.md`), `S<n>` the entry `### Session <n>` in `docs/CHANGES-archive.md`, a name the tweak that added the line.
 
 ## Full feature rethinking
 
-- **Asset libraries** (16, Session 18, Session 19, Session 20, Session 21, Session 22): Costumes, backdrops and sounds come from big free libraries inside the editor, with search, previews and automatic credits.
+- **Asset libraries** (16, S18, S19, S20, S21, S22): Costumes, backdrops and sounds come from big free libraries inside the editor, with search, previews and automatic credits.
 - **Extension library** (54, 55, 56, 57, 58, 59, 60, 61, 64, 74, 76, 78, 79, 264, 276): One long list sorted by topic, with a side bar, a column slider and favourites, instead of a wall of filters.
 - **Offline text to speech** (95): Voices are made on the player's own computer, without an online service: several voices, languages, speed, pitch and voice cloning.
 - **Offline dictation** (111): Speech is turned into text on the player's own computer instead of an online service.
-- **Compact editor layout** (1-7, 8, 201, 216, 289, 344, Session 215, Session 216, Session 220, Session 33, 33-34): Stage, sprites, tabs and window buttons rearranged so that almost no space is wasted.
+- **Compact editor layout** (1-7, 8, 201, 216, 289, 344, S215, S216, S220, S33, 33-34): Stage, sprites, tabs and window buttons rearranged so that almost no space is wasted.
 - **Theme colours** (205, 217, 218, 219, 220, 221, 222, 225): Choose 7 colours and the whole editor follows, always with readable contrast.
 - **Block shapes that show the value type** (315, 317, 318, 319, 321, 322): Hexagon for true/false, round for numbers, square for text: a block only fits where its value makes sense.
 - **Slim blocks with edge notches** (432, 434, 436, 437, 438, 439, 441): Lower blocks with their notches at the left edge, so more code fits on the screen.
@@ -53,12 +53,12 @@ The number in brackets is the section (`docs/SECTIONS.md`) or session, for lines
 - **Run order** (468, 485, 497, 498): Scripts and sprites run in a fixed, visible order that you can change by dragging.
 - **Built-in extensions** (108, 109, 110, 483): All extensions are part of the app, in one place, instead of being loaded from galleries.
 - **Own project format** (326): Projects are .2DC files that open with a double click.
-- **Editor-only app with its own updates** (Session 5): A pure editor without a home page, which updates itself.
+- **Editor-only app with its own updates** (S5): A pure editor without a home page, which updates itself.
 
 ## New features
 
-- **Icon studio** (Session 18): Make and colour icons for a game inside the editor.
-- **Automatic credits screen** (Session 17, 47, 48, Session 23): The creators of all used pictures and sounds are credited on a ready-made screen.
+- **Icon studio** (S18): Make and colour icons for a game inside the editor.
+- **Automatic credits screen** (S17, 47, 48, S23): The creators of all used pictures and sounds are credited on a ready-made screen.
 - **Resizable stage** (1-7): Drag a handle to make the stage bigger or smaller.
 - **Category order by dragging** (13): Put the block categories in your own order, saved with the project.
 - **Waveform in the sound editor** (20): A detailed picture of the sound while editing.
@@ -244,9 +244,9 @@ The number in brackets is the section (`docs/SECTIONS.md`) or session, for lines
 - **Lost list items** (500): When a custom block emptied the list in between.
 - **Counting items with a custom block** (500): The script did not start.
 - **Old values in "change by"** (501): When a custom block changed the variable or position in between.
-- **Updates into the wrong folder** (Session 5): The old updater did not find the installed app.
-- **Failed updates** (Session 5): Ended without a message or stayed stuck on the screen.
-- **Closed question window froze the editor** (Session 234): Closing it without an answer blocked everything.
+- **Updates into the wrong folder** (S5): The old updater did not find the installed app.
+- **Failed updates** (S5): Ended without a message or stayed stuck on the screen.
+- **Closed question window froze the editor** (S234): Closing it without an answer blocked everything.
 
 ## Optimizations
 
@@ -301,12 +301,12 @@ The number in brackets is the section (`docs/SECTIONS.md`) or session, for lines
 - **Picture compression on all processor cores** (358): Exporting uses the whole computer, biggest pictures first.
 - **Smarter compression levels** (359): Tries only the levels that are worth it.
 - **Speech on several cores** (99): Voices are calculated in parallel.
-- **Full speed in the background** (37-38, 170, Session 181): Games keep running at full speed behind other windows and with the screen off.
+- **Full speed in the background** (37-38, 170, S181): Games keep running at full speed behind other windows and with the screen off.
 - **Strong graphics chip** (37-38): Laptops use their faster graphics chip.
 - **Audio ready at the start** (174): The sound system starts while the game loads.
 - **Smoother adding of files** (83): Shorter pauses for big pictures and long sounds.
-- **Faster app start** (Session 187): The editor is on the screen sooner.
-- **One app for all windows** (Session 235): Several windows share one app and its memory.
+- **Faster app start** (S187): The editor is on the screen sooner.
+- **One app for all windows** (S235): Several windows share one app and its memory.
 - **Extensions loaded only when used** (110): Exported games hold only the extensions they need.
 - **One graphics context** (303): Text effects and 3D share the stage's graphics system.
 - **One sound engine** (308): Recording uses the editor's sound engine instead of a second one.
@@ -323,9 +323,9 @@ The number in brackets is the section (`docs/SECTIONS.md`) or session, for lines
 - **Settings that are always right** (21): Options everybody wants are simply on, and the settings window is short.
 - **Stage settings** (21): Frames per second and stage size at hand.
 - **Icon tabs** (33-34): Code, costumes and sounds as small icons.
-- **Easier library search** (Session 19, Session 21, 60): Search all libraries at once, with related words and an endless list.
-- **Sound tiles** (Session 22): Sounds are shown with their waveform.
-- **Coloured category menu** (11, Session 25): Bigger colour boxes and names that fit.
+- **Easier library search** (S19, S21, 60): Search all libraries at once, with related words and an endless list.
+- **Sound tiles** (S22): Sounds are shown with their waveform.
+- **Coloured category menu** (11, S25): Bigger colour boxes and names that fit.
 - **Square, clean corners** (10, 204): No rings and no round frames.
 - **Clear extension texts** (77, 78, 103, 258): A short summary first, details below.
 - **Tidy addon page** (82, 200, 256): Sorted by area of the editor, without clutter.
@@ -333,7 +333,7 @@ The number in brackets is the section (`docs/SECTIONS.md`) or session, for lines
 - **Shorter export window** (68, 26-31, 35): Only options that matter.
 - **Text to speech in one block** (101, 102): Voice and language are chosen together.
 - **Clear run buttons** (208, 209, 210): Simple shapes that show what is running.
-- **Update question at the start** (Session 215): Instead of in the middle of the work.
+- **Update question at the start** (S215): Instead of in the middle of the work.
 - **Window buttons in every window** (353): One matching bar in the whole app.
 - **Status colours** (223): Go, pause, stop and warning are always easy to see.
 - **Icons that follow the theme** (222, 225): Single-colour icons in the text colour.
@@ -424,23 +424,23 @@ The number in brackets is the section (`docs/SECTIONS.md`) or session, for lines
 
 - **Protected exports** (399, 400, 404, 405, 406, 407, 408): Exported games are encrypted, with names removed and no blocks inside.
 - **No developer tools in protected games** (399): Nor open debug connections.
-- **Own copies of everything** (Session 16, Session 29): The app is built only from own, fixed copies of all its parts.
-- **Fixed build tools** (Session 1, Session 13): Every tool that builds the app has a fixed, checked version.
-- **No contact with outside servers** (Session 29, Session 234, 22, 23): Blocked, also after redirects.
-- **Checked updates** (Session 5): Every downloaded file is checked, and a failed update puts everything back.
+- **Own copies of everything** (S16, S29): The app is built only from own, fixed copies of all its parts.
+- **Fixed build tools** (S1, S13): Every tool that builds the app has a fixed, checked version.
+- **No contact with outside servers** (S29, S234, 22, 23): Blocked, also after redirects.
+- **Checked updates** (S5): Every downloaded file is checked, and a failed update puts everything back.
 - **No analytics** (15): Nothing about the user is measured or sent.
 - **Only built-in extensions** (71, 105): No project can load foreign code.
 - **One door to the web page** (159): Extensions reach dialogs and storage only through one controlled place.
 - **Privacy notice before a login** (92): Players know what happens before they sign in.
 - **No outside connection servers** (91): Games use only servers their maker chose.
-- **Current browser engine** (Session 34, Session 376, 364): With all security fixes, in the app and in exported games.
-- **Checked download names** (Session 234): Speech packs can only come from the known list.
+- **Current browser engine** (S34, S376, 364): With all security fixes, in the app and in exported games.
+- **Checked download names** (S234): Speech packs can only come from the known list.
 
 ## Not counted
 
-Sections and sessions without a line of their own, or with a part that was left out:
+Changes without a line of their own, or with a part that was left out:
 
-- Caused by an earlier change of ours: Session 81, 32, 40, 41, 89, 109, Session 33, 102, 139, 148, 180, 197, 203, 213, 273, 288, 290, 331, 337, 339, 340, 342, 352, 384, 386, 420, 424, 425, 429, 437, 438, 439, 440, 442, 448, 449, 465, 471, 472, 474, 475, 498, 499
+- Caused by an earlier change of ours: S81, 32, 40, 41, 89, 109, S33, 102, 139, 148, 180, 197, 203, 213, 273, 288, 290, 331, 337, 339, 340, 342, 352, 384, 386, 420, 424, 425, 429, 437, 438, 439, 440, 442, 448, 449, 465, 471, 472, 474, 475, 498, 499
 - Undone or removed again: 73, 175, 176, 244, 247
-- Notes, tests and tools only: 153, Session 7, Session 38, Session 131, Session 253, Session 255, Session 256, Session 498
+- Notes, tests and tools only: 153, S7, S38, S131, S253, S255, S256, S498
 - Too small on its own: 24, 46, 50, 316b, 479b
