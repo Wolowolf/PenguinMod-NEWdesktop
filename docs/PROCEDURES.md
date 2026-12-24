@@ -4,7 +4,7 @@ Not read by default: CLAUDE.md points here; Grep for the heading you need and re
 
 ## Shipping by hand (when `tweak.mjs` can't be used)
 Commit, push, `gh pr create`, `gh pr merge --merge` (signed in as Wolowolf; if `gh` is not found use `C:\Program Files\GitHub CLI\gh.exe`).
-- By hand, also add the tweak's row to the log in `docs/IMPROVEMENT-COUNTS.md` and raise its totals (normally the `== counts` part does both).
+- By hand, also add the tweak's lines to the lists in `docs/IMPROVEMENT-COUNTS.md` and raise its totals (normally the `== counts` part does both).
 - PowerShell 5.1 drops double quotes inside arguments: write commit and PR texts to files in the scratchpad and use `git commit -F <file>` / `gh pr create --body-file <file>`. Never append `2>&1` to `gh pr …` (it is passed to `gh` as an argument).
 - No global git identity: commit with `git -c user.name=Wolowolf -c user.email=98824418+Wolowolf@users.noreply.github.com commit …` and end the message with the Co-Authored-By line.
 - Fork commits by hand: commit, `git -C <checkout> push https://github.com/Wolowolf/<name>.git HEAD:refs/heads/desktop`, edit `upstream.json` (commit and `"branch": "desktop"`).

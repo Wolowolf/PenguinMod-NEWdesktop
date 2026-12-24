@@ -3,6 +3,12 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 521 — Named list of all improvements for the trailer and a website (2026-12-24)
+- Asked: complete the improvement counts from the detailed notes; then count by whole things (a feature or idea once, different bugs separately, no bugs we caused ourselves) and give every entry a name and a short description.
+- Changed: `docs/IMPROVEMENT-COUNTS.md` (387 named lines in 7 lists instead of a table of numbers), its rule in CLAUDE.md, `docs/PROCEDURES.md`; `== counts` in `PenguinMod-test\tweak.mjs` now takes `<category>: <Name> | <short description>`. To reverse: revert this pull request and put the old `== counts` code back.
+- Verified: every section and session with a count is in a line or under "Not counted"; the script on a copy (add, second run, `none`, wrong form, name already listed) · Not verified: who caused each older bug was taken from the notes, not tested again
+- Result after build: notes only, nothing built
+
 ### Session 520 — A note when the warp timer pauses a script that takes very long (2026-12-24)
 - Asked: does the warp timer have any warning when it steps in? It did not (no message, log or mark). Offered a note naming the script; "Add the warning".
 - Changed (section 502, VM 4c8ac08, GUI f5402dd): see `docs/SECTIONS-details.md`. To reverse: revert both commits.

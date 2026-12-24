@@ -15,11 +15,11 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 520 — A note when the warp timer pauses a script that takes very long (2026-12-24)
-- Asked: does the warp timer warn when it steps in? It did not; add the warning.
-- Changed: section 502 (VM 4c8ac08, GUI f5402dd): "A script in “Sprite1” is taking very long (warp timer active)." with "Show script"; once per script and green flag, at most three at a time, not in packaged games. To reverse: revert both commits and this pull request.
-- Verified: 15 cases in the test app (`bench\warp-pause-check.mjs`), fuzz 3 times nothing new, VM regression and block-eq unchanged · Not verified: other display scales than 140 %
-- Result after build: assumed working
+### Session 521 — Named list of all improvements for the trailer and a website (2026-12-24)
+- Asked: complete the improvement counts from the detailed notes; then count by whole things (a feature or idea once, different bugs separately, no bugs we caused ourselves) and give every entry a name and a short description.
+- Changed: `docs/IMPROVEMENT-COUNTS.md` (387 named lines in 7 lists instead of a table of numbers), its rule in CLAUDE.md, `docs/PROCEDURES.md`; `== counts` in `PenguinMod-test\tweak.mjs` now takes `<category>: <Name> | <short description>`. To reverse: revert this pull request and put the old `== counts` code back.
+- Verified: every section and session with a count is in a line or under "Not counted"; the script on a copy (add, second run, `none`, wrong form, name already listed) · Not verified: who caused each older bug was taken from the notes, not tested again
+- Result after build: notes only, nothing built
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
 
