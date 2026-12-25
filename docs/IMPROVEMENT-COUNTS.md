@@ -4,12 +4,12 @@
 |---|---|---|
 | Full feature rethinking | rethinks | 25 |
 | New features | features | 46 |
-| Bugfixes | bugfixes | 146 |
+| Bugfixes | bugfixes | 147 |
 | Optimizations | optimizations | 69 |
 | QOL improvements | qol | 49 |
-| Cleanups | cleanups | 50 |
+| Cleanups | cleanups | 51 |
 | Security measures | security | 13 |
-| all improvements | total | 398 |
+| all improvements | total | 400 |
 
 Big numbers behind single entries (for the trailer): about 200 extensions, more than 170 duplicate blocks and 35 languages removed; more than 1,500 extension blocks called directly.
 
@@ -253,6 +253,7 @@ In brackets: a plain number is the section (`docs/SECTIONS.md`), `S<n>` the entr
 - **Unsaved changes after only looking at settings** (settings-in-project-json): Closing the settings window marked the project as changed even when nothing was changed.
 - **Front layer above tile maps** (bounce-by-hitbox): "Go to front layer" put a sprite above tile maps that belong in front of all sprites.
 - **Projects opened from Explorer keep their speed and size** (remove-online-parts): A project without own settings opened by double click ran at 60 FPS in 1920x1080; it now keeps its own
+- **Games with a missing picture start** (old-formats-and-targets): A game whose project lacked a picture or sound file stopped with an error page; the picture now shows as a question mark, as in the editor
 
 ## Optimizations
 
@@ -430,6 +431,7 @@ In brackets: a plain number is the section (`docs/SECTIONS.md`), `S<n>` the entr
 - **One player for exported games** (458): Instead of two versions.
 - **Project settings without hidden notes** (settings-in-project-json): Settings and category order are stored as proper entries of the project file instead of hidden notes on the stage.
 - **Online and website parts** (remove-online-parts): Accounts, sharing, cloud variables, website pages, telemetry and empty tutorials are gone from the app
+- **Old project formats and export types** (old-formats-and-targets): Conversions for TurboWarp projects and old extensions, and the NW.js and WebView export types nobody could choose, are gone
 
 ## Security measures
 

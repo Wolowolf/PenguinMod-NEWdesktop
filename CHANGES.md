@@ -15,13 +15,12 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 530 (section 510): online and website parts removed
-- Step 2 of 5 of the leftovers request. Removed: cloud variables, accounts, sharing, remixing, telemetry, username window, player/embed/playground/fullscreen/contact/privacy/terms/wait/rating/vote pages, service worker, the empty tutorials. "☁ name" is an ordinary variable. CloudLink stays.
-- New: Settings menu > Credits; the credits page has no internet pictures any more and follows the theme.
-- Fixed: a project opened from Explorer got 60 FPS and 1920x1080 when it had no own settings (Scratch defaults now).
-- Notes that were wrong: there is no username block; the username window could not be opened; the online saving code never ran.
-- New check: `bench\ui-smoke.mjs` (19 everyday actions, 30 s).
-- Next: step 3 (old formats, packager targets), 4 (name "2D Cure"), 5 (search and docs).
+### Session 531 (section 511): old formats and unused export types removed
+- Step 3 of 5 of the leftovers request. Removed: TurboWarp conversion, Better Comments import, old extension patches, the "is compiled?" family of argument names, VM playground, NW.js and WebView Mac targets, privacy link, loading by ID, website files of the packager.
+- Kept: Electron code for Linux and Mac; the licence texts.
+- Fixed: a game whose project lacked a picture file stopped with an error page; it now shows "?" as the editor does.
+- The app answers "not found" for its own missing files; before, they went on to the block list of upstream servers.
+- Next: step 4 (name "2D Cure"), 5 (search and docs).
 Result after build: assumed working.
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
