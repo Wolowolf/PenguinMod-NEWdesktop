@@ -3,6 +3,13 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 533 (section 513): last leftovers and the documents
+- Step 5 of 5 of the leftovers request. Search over the tracked files of app, GUI, VM, Render, Blocks, Paint, packager for turbowarp, penguinmod, scratch.mit.edu, cloud, _twconfig_ (0 left).
+- What stays and why: licence texts, credits, author lines and "from TurboWarp" source comments; package names (@turbowarp/paper, @turbowarp/json, @turbowarp/scratch-l10n, @turbowarp/sbdl) and fork addresses in lock files; Scratch.extensions.isPenguinMod (16 extensions choose their code by it); CloudLink (own extension, its protocol name "TurboWarp"); localstorage's internal key prefix; the cloud code inside the ready-made block library (scratch-blocks dist, minified, no sources in the fork; nothing sets a variable to cloud); search words "cloud" of pictures; blocked host list in electron-main.js; Render's own playground page (not built); addon.json match lists; upstream's workflow files in the forks (never run there).
+- Extension check: only Toast Notifications and Pen+ changed: 256 jobs give the same as s511; no extension used the removed VM functions.
+- Proof: ui-smoke 19 of 19; surprise sprite, backdrop, costume and empty backdrop, costume add one each; extension library 252 pictures, none broken; example picture answers 200; normal and protected HTML game = editor; looplocals-check all ok (its cloud cases removed: they tested a removed feature).
+- Not tested: Pen+'s shader editor itself (an online page), the crash page, the GitHub build.
+
 ### Session 532 (section 512): the new name "2D Cure"
 - Step 4 of 5 of the leftovers request. Wrong in the notes: the extension library has no PenguinMod or TurboWarp tags any more (only unused texts for them).
 - Address: names ending in ".invalid" are reserved (RFC 2606). Before, it was a real address of PenguinMod's website, answered by the app itself. Every kind of own file answers at it (library, speech packs, packager Electron, packager: 200; missing: 404); penguinmod.com, studio.penguinmod.com, turbowarp.org, scratch.mit.edu: blocked (403). A YouTube embed plays with the new Origin / Referer.

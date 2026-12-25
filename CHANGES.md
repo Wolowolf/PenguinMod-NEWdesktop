@@ -15,12 +15,12 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 532 (section 512): the new name "2D Cure"
-- Step 4 of 5 of the leftovers request. App, windows, installer, shortcuts, packager, addon settings, saved projects and exported games say "2D Cure"; licences and credits of Scratch, TurboWarp, PenguinMod stay.
-- The app's own address is https://app.invalid (can never be a real website). Consequence: editor settings, addon settings, API keys and restore points start fresh once.
-- Updates: old copies ask for win-unpacked.zip with "PenguinMod Desktop.exe": each release has it next to 2D.Cure.Windows.zip. At its first start the app makes "2D Cure.exe" and renames its shortcuts; the old program name stays as a second name of the same file. The install folder keeps its name.
-- Open: when no old copy is left, drop win-unpacked.zip (main.yml) and OLD_EXE / adoptNewName (updater.js).
-- Next: step 5 (search and docs).
+### Session 533 (section 513): last leftovers and the documents
+- Step 5 of 5 of the leftovers request (sections 508, 510-513). Removed what the last search found: lists of the original sprites and sounds, loading from PenguinMod's online library, website scripts, npm instructions, the WebView Mac source, a Discord mention in the crash message.
+- Fixed: the image toast block's default picture came from a blocked website.
+- CLAUDE.md, STATE.md (new bullet "Name"), PROCEDURES.md say 2D Cure, https://app.invalid and the new file names.
+- Stays on purpose: STATE.md "Name (section 512)".
+- Open: drop win-unpacked.zip, OLD_EXE and adoptNewName when no copy installed as "PenguinMod Desktop" is left.
 Result after build: assumed working.
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
