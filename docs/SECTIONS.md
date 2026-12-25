@@ -497,3 +497,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 505 protected exports decrypted with the browser's own AES-GCM, file by file (Packager)
 - 506 protected exports: sprite names replaced too; names players see or the project uses as text stay, one by one (Packager)
 - 507 exports keep the project's settings and gamepad mapping (lost in protected ones), but no notes, folds or folder colours (Packager)
+- 508 project settings and palette order as entries of project.json instead of stage comments; dead limit switches removed (VM, GUI, Packager)

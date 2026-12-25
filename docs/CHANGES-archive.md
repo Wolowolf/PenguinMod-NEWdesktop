@@ -3,6 +3,16 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 528 — Project settings in project.json instead of a comment (2026-12-25)
+- Asked: step 1 of 5 of "remove or replace the remaining TurboWarp / PenguinMod / Scratch leftovers" (all five in one conversation, the user's explicit exception).
+- Notes that were wrong or incomplete: "Store settings in project" was already not shown (but the window still ran it on closing); the order of the palette categories sat in a second stage comment ("--Category_Order_ADDON-config"); the setting `hq` does nothing since section 21 and is not stored any more.
+- Changed (section 508): see SECTIONS-details. Test projects converted with bench\convert-settings-comments.mjs: 405-controls-events, 405-extra-controls, 405-mbp-face, s294 (originals in bench\before-s508).
+- Bugs fixed: (1) opening a project without stored settings kept smooth movement and turbo mode of the project before and saved them into it; (2) the packager's turbo choice was overruled by the project's setting; (3) closing the settings window always marked the project as changed.
+- Proof: export-strip-check (45 fps, smoothing, turbo, 600x400, off-screen drawing on, no clamping, warp timer off): editor = after save and reload = normal game = protected game; the games hold no comment, no palette order. compiled-snapshot old/new: 227 of 229 projects same code (429 scripts); one uses a random variable id, one depended on My Blocks+ having been loaded before. verify-compiler: regress with and without warp timer 0 verdicts changed; block-eq auto equal; fuzz base, random, timer-on nothing new. Editor: new project, settings window, save, reload, next project does not inherit; odd "settings" values are ignored.
+- Extension check: pen, Sharktilities, SPscenes, sound, mouse and touch read the removed options; they always had the forced values, so nothing changes for them.
+- Not verified: a real gamepad. VM unit test tw_stored_settings.js is rewritten but cannot run locally (it needs the bundler, as before).
+- Result after build: assumed working
+
 ### Session 527 — Exports: editor data stripped, project settings kept in protected games (2026-12-25)
 - Asked: roadmap idea "Strip comments and editor metadata from protected exports" (block and workspace comments; for projects that keep blocks, x/y and collapsed state), proof editor = protected game.
 - Notes checked: outdated. Block-reader extensions keep no blocks since section 405, every export is without blocks since 503, x/y were already deleted by minify/sb3.js, protected exports had no comments since 406. "The runtime never uses comments" is wrong: the stage comments with " // _twconfig_" (settings) and " // _gamepad_" (mapping), and "tw stuck" on a script, are read by the engine.
