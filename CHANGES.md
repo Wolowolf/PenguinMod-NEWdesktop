@@ -15,13 +15,14 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 529 — Bounce off sprites, tile maps and the camera's edge (2026-12-25)
-- Asked: roadmap idea 46 "Bounce by hitbox".
-- Wrong in the idea: the edge bounce already followed the camera (section 427), and the sprite / x y bounces never used the stage edge; only "move to stage" did.
-- Changed (section 509, VM, Render, Blocks, GUI): "bounce off [sprite]", "bounce off camera edge", "bounce off x y", new "bounce off tilemap [map]", "move to camera [side]". They move the hitbox out and mirror the direction on the touched surface. "random direction" left the menu. To reverse: revert the four commits.
-- Bug fixed: "go to front layer" put a sprite above tile maps that are in front of all sprites, and a deleted map stayed in the draw list.
-- Verified: 67 bounce checks (camera moved, zoomed, turned; odd inputs), all block tests equal · Not verified: frame rate of big projects (the PC was busy)
-- Result after build: assumed working
+### Session 530 (section 510): online and website parts removed
+- Step 2 of 5 of the leftovers request. Removed: cloud variables, accounts, sharing, remixing, telemetry, username window, player/embed/playground/fullscreen/contact/privacy/terms/wait/rating/vote pages, service worker, the empty tutorials. "☁ name" is an ordinary variable. CloudLink stays.
+- New: Settings menu > Credits; the credits page has no internet pictures any more and follows the theme.
+- Fixed: a project opened from Explorer got 60 FPS and 1920x1080 when it had no own settings (Scratch defaults now).
+- Notes that were wrong: there is no username block; the username window could not be opened; the online saving code never ran.
+- New check: `bench\ui-smoke.mjs` (19 everyday actions, 30 s).
+- Next: step 3 (old formats, packager targets), 4 (name "2D Cure"), 5 (search and docs).
+Result after build: assumed working.
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
 

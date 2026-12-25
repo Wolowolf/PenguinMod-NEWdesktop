@@ -101,9 +101,9 @@ window.addEventListener("DOMContentLoaded", async () => {
 
   // The app's pages have no title bar (electron-main.js: isAppPage): minimise, full screen and close are drawn here.
   // Editor: at the far right of its menu bar, which drags the window; hidden while the stage is full screen (it has its own buttons).
-  // Addon settings: in its header, which drags the window. Any other page (packager): a thin bar of its own above the page.
+  // Addon settings: in its header, which drags the window. The packager and the credits: a thin bar of its own above the page.
   if (location.host === "studio.penguinmod.com") {
-    const page = location.pathname.startsWith("/addons") ? "addons" : location.pathname.startsWith("/PenguinMod-Packager") ? "bar" : "editor";
+    const page = location.pathname.startsWith("/addons") ? "addons" : /^\/(PenguinMod-Packager|credits)/.test(location.pathname) ? "bar" : "editor";
     const barStyle = document.createElement("style");
     barStyle.textContent =
       '[class*="menu-bar_menu-bar_"],[class*="settings_header_"],#pm-window-bar{-webkit-app-region:drag}' +

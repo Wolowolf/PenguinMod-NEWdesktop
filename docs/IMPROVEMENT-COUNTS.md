@@ -3,13 +3,13 @@
 | On screen | Name in `== counts` | Total |
 |---|---|---|
 | Full feature rethinking | rethinks | 25 |
-| New features | features | 45 |
-| Bugfixes | bugfixes | 145 |
+| New features | features | 46 |
+| Bugfixes | bugfixes | 146 |
 | Optimizations | optimizations | 69 |
 | QOL improvements | qol | 49 |
-| Cleanups | cleanups | 49 |
+| Cleanups | cleanups | 50 |
 | Security measures | security | 13 |
-| all improvements | total | 395 |
+| all improvements | total | 398 |
 
 Big numbers behind single entries (for the trailer): about 200 extensions, more than 170 duplicate blocks and 35 languages removed; more than 1,500 extension blocks called directly.
 
@@ -103,6 +103,7 @@ In brackets: a plain number is the section (`docs/SECTIONS.md`), `S<n>` the entr
 - **Cancel loading** (488): A loading project can be cancelled, and the newest one always wins.
 - **Frame time blocks** (371): The time since the last frame and the frames per second as ready values.
 - **Note about slow scripts** (502): Names the sprite whose script takes very long, with a button that shows the script.
+- **Credits page in the app** (remove-online-parts): Settings menu > Credits lists everyone whose work is in the app
 
 ## Bugfixes
 
@@ -251,6 +252,7 @@ In brackets: a plain number is the section (`docs/SECTIONS.md`), `S<n>` the entr
 - **Settings leaking into the next project** (settings-in-project-json): Opening a project without settings of its own kept smooth movement and turbo mode of the project opened before it.
 - **Unsaved changes after only looking at settings** (settings-in-project-json): Closing the settings window marked the project as changed even when nothing was changed.
 - **Front layer above tile maps** (bounce-by-hitbox): "Go to front layer" put a sprite above tile maps that belong in front of all sprites.
+- **Projects opened from Explorer keep their speed and size** (remove-online-parts): A project without own settings opened by double click ran at 60 FPS in 1920x1080; it now keeps its own
 
 ## Optimizations
 
@@ -427,6 +429,7 @@ In brackets: a plain number is the section (`docs/SECTIONS.md`), `S<n>` the entr
 - **One set of symbols** (443): Doubled pictures merged.
 - **One player for exported games** (458): Instead of two versions.
 - **Project settings without hidden notes** (settings-in-project-json): Settings and category order are stored as proper entries of the project file instead of hidden notes on the stage.
+- **Online and website parts** (remove-online-parts): Accounts, sharing, cloud variables, website pages, telemetry and empty tutorials are gone from the app
 
 ## Security measures
 
