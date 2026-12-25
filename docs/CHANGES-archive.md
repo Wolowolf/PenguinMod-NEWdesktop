@@ -3,6 +3,16 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 527 — Exports: editor data stripped, project settings kept in protected games (2026-12-25)
+- Asked: roadmap idea "Strip comments and editor metadata from protected exports" (block and workspace comments; for projects that keep blocks, x/y and collapsed state), proof editor = protected game.
+- Notes checked: outdated. Block-reader extensions keep no blocks since section 405, every export is without blocks since 503, x/y were already deleted by minify/sb3.js, protected exports had no comments since 406. "The runtime never uses comments" is wrong: the stage comments with " // _twconfig_" (settings) and " // _gamepad_" (mapping), and "tw stuck" on a script, are read by the engine.
+- Before (real packaged HTML games of `bench\export-strip-test.sb3`, `bench\export-strip-check.mjs`): editor and plain game 45 fps, smoothing, fencing off, 600x400, mapping present; protected game 30 fps, no smoothing, fencing unset, 480x360, no mapping. Caused by section 406 (Session 423). Left over: folder colours (both), notes around the gamepad line and "tw stuck" lost (plain).
+- After: plain and protected both the same as the editor in settings and results, no "SECRETNOTE" anywhere in project.json, 1 script compiled as stuck. The fallback that keeps blocks and the compiler (forced by making the hidden frame fail): 16 blocks, no positions, folds or notes, same as the editor.
+- `packaged-eq.mjs` 60 frames, plain against protected: asset-names core and extensions, projects 18: same. projects 13 could not be packed: it uses a removed extension. `protect-study.mjs asset-names --table --frames 60`: 24 of 24, 0 differ.
+- Jest: same 5 failing tests as before the change (old upstream tests: sb2, custom extensions …), the new and changed ones pass.
+- Not touched: pmCredit on costumes and sounds (author and licence; the game does not show it, but some licences ask that credits stay). No VM, Render or GUI change, so no block-eq run.
+- Not tested: a real gamepad, desktop (exe) exports (same project data).
+
 ### Session 526 — Why a Windows game sometimes "did not open its page" (2026-12-25)
 - Asked: find and fix the reason for the oddity of Sessions 523 and 524 (1 of 16 and 1 of 37 starts of a Windows game showed no page).
 - Cause: `game-start.ps1` stopped the last game and waited a fixed 0.8 s. On a busy PC the stopped Electron processes stay longer (up to 6.5 s measured after the fix, once over 30 s before it) and keep port 9334. The new game then logs "bind() returned an error" and "Cannot start http server for devtools", runs normally (its page process is there), but nothing can look into it: "no page". Players have no debug port, so they are not affected.

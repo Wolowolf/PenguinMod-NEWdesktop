@@ -496,3 +496,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 504 exports: sounds as Opus files where that is smaller, packager option "Compress sounds", on by default (Packager)
 - 505 protected exports decrypted with the browser's own AES-GCM, file by file (Packager)
 - 506 protected exports: sprite names replaced too; names players see or the project uses as text stay, one by one (Packager)
+- 507 exports keep the project's settings and gamepad mapping (lost in protected ones), but no notes, folds or folder colours (Packager)
