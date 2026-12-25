@@ -1,10 +1,10 @@
 "use strict";
-// Update engine for PenguinMod Desktop (my fork).
+// Update engine of 2D Cure.
 // It knows nothing about Electron, so it can be tested on its own.
 //
-// An update is the `win-unpacked.zip` of a release of the fork. Inside the zip every
+// An update is the `2D.Cure.Windows.zip` of a release of the fork. Inside the zip every
 // file sits under `builds/win-unpacked/`, which is exactly the layout of the install folder:
-//   PenguinMod Desktop.exe, *.dll, *.pak, locales/...     (Electron itself)
+//   2D Cure.exe, *.dll, *.pak, locales/...                (Electron itself)
 //   resources/app/package.json, resources/app/node_modules/...   (dependencies)
 //   resources/app/app/...                                  (main.js, preload, editor)
 //
@@ -16,6 +16,11 @@
 //   - only on disk, anywhere else (for example the installer's "Uninstall ....exe") -> never touched
 //     (this includes resources/offline-library and resources/packager-electron, which have their own
 //     downloads: see the end of this file)
+// The app was called "PenguinMod Desktop" before section 512, and so were its program and the shortcuts. Those copies ask
+// for `win-unpacked.zip` with a "PenguinMod Desktop.exe" inside, so each release also has that zip (main.yml), with the
+// same content. At its first start after that update the app makes "2D Cure.exe" and shortcuts to it (adoptNewName).
+// The program of the old name stays, as a second name of the same file: pinned taskbar buttons and .2DC files that were
+// set up with it keep working, and every update renews it too.
 // Nothing in the install folder is changed until the whole zip has been checked and every
 // new file has been written next to its old one. If a step then fails, everything is rolled back.
 
@@ -26,6 +31,8 @@ const crypto = require("crypto");
 
 const ZIP_PREFIX = "builds/win-unpacked/";
 const APP_DIR = "resources/app"; // stale files are only removed below this folder
+const APP_EXE = "2D Cure.exe";
+const OLD_EXE = "PenguinMod Desktop.exe";
 const OLD = ".old"; // the previous version of a file, kept until the update is finished
 const NEW = ".new"; // the new version of a file, written before anything is swapped
 
@@ -61,6 +68,11 @@ function listFiles(dir) {
 
 function removeIfExists(p) {
   try { fs.unlinkSync(p); } catch (err) { if (err.code !== "ENOENT") throw err; }
+}
+
+// A second name for a file that takes no extra space, or a copy on disks that cannot do that (FAT, exFAT).
+function linkOrCopy(file, second) {
+  try { fs.linkSync(file, second); } catch { fs.copyFileSync(file, second); }
 }
 
 function pruneEmptyDirs(dir, stopDir) {
@@ -208,7 +220,7 @@ function sameAsEntry(target, entry) {
   return null; // can't tell from the checksum, caller compares the content
 }
 
-async function planUpdate(zipPath, installDir, requiredEntries, onProgress) {
+async function planUpdate(zipPath, installDir, requiredEntries, aliases, onProgress) {
   const directory = await openZip(zipPath);
   const inZip = new Map(); // lowercase relative path -> { entry, rel, target }
   for (const entry of directory.files) {
@@ -235,6 +247,16 @@ async function planUpdate(zipPath, installDir, requiredEntries, onProgress) {
     else writes.push({ ...item, existed: fs.existsSync(item.target) });
   }
 
+  // other names of the program that are in this folder become the new program too
+  const main = inZip.get(key(requiredEntries[0]));
+  for (const name of aliases) {
+    const target = path.join(installDir, name);
+    if (inZip.has(key(name)) || !fs.existsSync(target)) continue;
+    let same = sameAsEntry(target, main.entry);
+    if (same === null) same = Buffer.compare(fs.readFileSync(target), await main.entry.buffer()) === 0;
+    if (!same) writes.push({ entry: main.entry, rel: name, target, existed: true, sameAs: main.target });
+  }
+
   const appRoot = path.join(installDir, ...APP_DIR.split("/"));
   const stale = [];
   const junk = []; // .old / .new files that earlier runs left behind
@@ -247,13 +269,15 @@ async function planUpdate(zipPath, installDir, requiredEntries, onProgress) {
 }
 
 // Applies the zip to installDir. Options:
-//   exeName        file name of the running .exe (must be in the zip)
+//   exeName        file name of the program (must be in the zip)
+//   runningExe     the file name this copy runs under, when that is another one
 //   leftoversFile  where to remember .old files that are still locked
 //   onProgress     (phase, percent, text)
 // Returns { added, changed, removed, unchanged }.
-async function applyUpdateFromZip(zipPath, installDir, { exeName, leftoversFile, onProgress = noop }) {
+async function applyUpdateFromZip(zipPath, installDir, { exeName, runningExe, leftoversFile, onProgress = noop }) {
   const required = [exeName, "resources/app/package.json", "resources/app/app/electron-main.js", "resources/app/app/build/editor.html"];
-  const plan = await planUpdate(zipPath, installDir, required, onProgress);
+  const aliases = [...new Set([OLD_EXE, runningExe].filter((name) => name && key(name) !== key(exeName)))];
+  const plan = await planUpdate(zipPath, installDir, required, aliases, onProgress);
 
   // 1. Stage: write every new file next to its target as <name>.new. The install is not touched yet.
   const staged = [];
@@ -263,6 +287,12 @@ async function applyUpdateFromZip(zipPath, installDir, { exeName, leftoversFile,
       i++;
       onProgress("write", Math.round((i / Math.max(plan.writes.length, 1)) * 100), w.rel);
       fs.mkdirSync(path.dirname(w.target), { recursive: true });
+      if (w.sameAs) {
+        removeIfExists(w.target + NEW);
+        linkOrCopy(fs.existsSync(w.sameAs + NEW) ? w.sameAs + NEW : w.sameAs, w.target + NEW);
+        staged.push(w.target + NEW);
+        continue;
+      }
       const data = await w.entry.buffer();
       fs.writeFileSync(w.target + NEW, data);
       staged.push(w.target + NEW);
@@ -341,6 +371,29 @@ async function applyUpdateFromZip(zipPath, installDir, { exeName, leftoversFile,
     removed: plan.stale.length,
     unchanged: plan.unchanged,
   };
+}
+
+// For a copy that was installed as "PenguinMod Desktop": makes the program's new name and turns the shortcuts the
+// installer made (in shortcutDirs) into ones of the new name. A shortcut that leads elsewhere is left alone. Returns
+// the shortcuts made. Doing it again changes nothing.
+function adoptNewName(installDir, { shortcutDirs, readLink, writeLink }) {
+  const oldExe = path.join(installDir, OLD_EXE);
+  const newExe = path.join(installDir, APP_EXE);
+  if (!fs.existsSync(newExe)) linkOrCopy(oldExe, newExe);
+  const made = [];
+  for (const dir of shortcutDirs) {
+    const oldLink = path.join(dir, "PenguinMod Desktop.lnk");
+    const newLink = path.join(dir, "2D Cure.lnk");
+    if (!fs.existsSync(oldLink)) continue;
+    const details = readLink(oldLink);
+    if (path.resolve(details.target).toLowerCase() !== path.resolve(oldExe).toLowerCase()) continue;
+    if (!fs.existsSync(newLink)) {
+      if (!writeLink(newLink, { ...details, target: newExe, icon: newExe, iconIndex: 0, description: "2D Cure" })) continue;
+      made.push(newLink);
+    }
+    fs.unlinkSync(oldLink);
+  }
+  return made;
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -536,6 +589,7 @@ async function installSpeechPack(fetchFn, repo, tag, speechDir, name, pack, onPr
 }
 
 module.exports = {
+  APP_EXE, OLD_EXE, adoptNewName,
   pickRelease, downloadFile, assertWritable, cleanupLeftovers, applyUpdateFromZip, ZIP_PREFIX,
   installedLibraryVersion, readLibraryPin, libraryPinFromZip, libraryNeeded, libraryUrl,
   installLibraryFromZip, cleanupLibraryLeftovers,

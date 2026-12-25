@@ -17,33 +17,44 @@ const os = require("os");
 const { pathToFileURL } = require("url");
 const updater = require("./updater");
 
+// The name in message windows. The folder of the app's settings keeps its place.
+const userDataDir = app.getPath("userData");
+app.setName("2D Cure");
+app.setPath("userData", userDataDir);
+
 let mainWindow = null;
 let isQuitting = false;
+
+// The address the app serves its own pages and files at (setupProtocol). Names ending in ".invalid" are reserved for
+// never being a real website, so nothing asked of it can reach the internet. Also in preload.js, and in the engine
+// (scratch-vm/src/util/app-address.js).
+const APP_HOST = "app.invalid";
+const APP_ORIGIN = `https://${APP_HOST}`;
 
 const PRELOAD_PATH = path.join(__dirname, "preload.js");
 const SETTINGS_FILE = path.join(app.getPath("userData"), "app-settings.json");
 
 // The in-app updater installs releases of MY fork (see app/updater.js for what it does to the files).
 const UPDATE_REPO = "Wolowolf/PenguinMod-NEWdesktop";
-const UPDATE_ASSET = "win-unpacked.zip";
+const UPDATE_ASSET = "2D.Cure.Windows.zip";
 const LEFTOVERS_FILE = path.join(app.getPath("userData"), "update-leftovers.json");
 let updateInProgress = false;
 
 // The offline library (Kenney, game-icons.net, sound generators), served at
-// https://studio.penguinmod.com/__library__/. It sits next to the app in resources/offline-library,
+// APP_ORIGIN/__library__/. It sits next to the app in resources/offline-library,
 // outside resources/app, so app updates don't download it again; app/offline-library.json says which
 // version this app needs. PMDESKTOP_LIBRARY_DIR points elsewhere (the local test uses it).
 const LIBRARY_DIR = process.env.PMDESKTOP_LIBRARY_DIR || path.join(process.resourcesPath, "offline-library");
 const LIBRARY_PREFIX = "/__library__/";
 
 // The Electron zip the packager makes Windows programs with, served at
-// https://studio.penguinmod.com/__packager-electron__/. Like the offline library it sits in
+// APP_ORIGIN/__packager-electron__/. Like the offline library it sits in
 // resources/packager-electron, has its own release (app/packager-electron.json) and is downloaded once.
 // PMDESKTOP_PACKAGER_ELECTRON_DIR points elsewhere (the local test uses it).
 const ELECTRON_DIR = process.env.PMDESKTOP_PACKAGER_ELECTRON_DIR || path.join(process.resourcesPath, "packager-electron");
 const ELECTRON_PREFIX = "/__packager-electron__/";
 // Offline text to speech (onnxruntime-web, voices, models), served at
-// https://studio.penguinmod.com/__speech__/<pack>/. Each pack is downloaded on its own the first
+// APP_ORIGIN/__speech__/<pack>/. Each pack is downloaded on its own the first
 // time a project needs it (app/speech-models.json). PMDESKTOP_SPEECH_DIR points elsewhere (the local test uses it).
 const SPEECH_DIR = process.env.PMDESKTOP_SPEECH_DIR || path.join(process.resourcesPath, "speech-models");
 const SPEECH_PREFIX = "/__speech__/";
@@ -71,7 +82,7 @@ function getNodeJSSetting() {
 
 // ---- in-app updater ------------------------------------------------------------------------
 
-// The folder the app is installed in (where "PenguinMod Desktop.exe" is), or null if this copy
+// The folder the app is installed in (where the .exe is), or null if this copy
 // can't be updated in place (running from source, not Windows, unexpected layout).
 function getInstallDir() {
   if (!app.isPackaged || process.platform !== "win32") return null;
@@ -113,7 +124,7 @@ async function runUpdateCheck(win, quiet) {
   }
 
   updateInProgress = true;
-  const tmpZip = path.join(os.tmpdir(), `penguinmod-update-${process.pid}.zip`);
+  const tmpZip = path.join(os.tmpdir(), `2d-cure-update-${process.pid}.zip`);
   try {
     const res = await net.fetch(`https://api.github.com/repos/${UPDATE_REPO}/releases?per_page=30`, {
       headers: { Accept: "application/vnd.github+json" },
@@ -170,7 +181,8 @@ async function runUpdateCheck(win, quiet) {
     if (updater.electronNeeded(installDir, electronPin)) await installElectron(installDir, electronPin);
     updater.cleanupLeftovers(LEFTOVERS_FILE, installDir);
     const result = await updater.applyUpdateFromZip(tmpZip, installDir, {
-      exeName: path.basename(process.execPath),
+      exeName: updater.APP_EXE,
+      runningExe: path.basename(process.execPath),
       leftoversFile: LEFTOVERS_FILE,
       onProgress: sendUpdateProgress,
     });
@@ -179,7 +191,7 @@ async function runUpdateCheck(win, quiet) {
     say("info", "Update installed.",
       `${result.changed} file(s) replaced, ${result.added} added, ${result.removed} removed.\nThe app will restart now.`);
     isQuitting = true;
-    app.relaunch();
+    app.relaunch({ execPath: path.join(installDir, updater.APP_EXE) });
     app.exit(0);
   } catch (err) {
     console.error("[updater] failed", err);
@@ -196,11 +208,23 @@ function cleanupOldUpdateFiles() {
   if (!installDir) return;
   try { updater.cleanupLeftovers(LEFTOVERS_FILE, installDir); } catch { }
   try { updater.cleanupLibraryLeftovers(installDir); } catch { }
+  // A copy installed before the app was called 2D Cure: give it the new program name and shortcuts (once).
+  if (path.basename(process.execPath).toLowerCase() === updater.OLD_EXE.toLowerCase()) {
+    try {
+      updater.adoptNewName(installDir, {
+        shortcutDirs: [app.getPath("desktop"), path.join(app.getPath("appData"), "Microsoft", "Windows", "Start Menu", "Programs")],
+        readLink: (file) => shell.readShortcutLink(file),
+        writeLink: (file, details) => shell.writeShortcutLink(file, "create", details),
+      });
+    } catch (err) {
+      console.error("[updater] the new name could not be taken over", err);
+    }
+  }
 }
 
 // Downloads the offline library this app needs from the fork's release and puts it in place.
 async function installLibrary(installDir, pin) {
-  const tmpZip = path.join(os.tmpdir(), `penguinmod-library-${process.pid}.zip`);
+  const tmpZip = path.join(os.tmpdir(), `2d-cure-library-${process.pid}.zip`);
   try {
     await updater.downloadFile(net.fetch.bind(net), updater.libraryUrl(UPDATE_REPO, pin), tmpZip, {
       expectedSize: pin.size || 0,
@@ -239,7 +263,7 @@ async function offerLibrary(win, installDir) {
 
 // Downloads the packager's Electron zip this app needs from the fork's release and puts it in place.
 async function installElectron(installDir, pin) {
-  const tmpFile = path.join(os.tmpdir(), `penguinmod-electron-${process.pid}.zip`);
+  const tmpFile = path.join(os.tmpdir(), `2d-cure-electron-${process.pid}.zip`);
   try {
     await updater.downloadFile(net.fetch.bind(net), updater.libraryUrl(UPDATE_REPO, pin), tmpFile, {
       expectedSize: pin.size || 0,
@@ -400,7 +424,7 @@ function storeLocalFile(filePath) {
   const id = `localfile-${Date.now()}-${localFileCount++}`;
   pendingLocalFiles.set(id, buf);
   localFilePaths.set(id, filePath);
-  return `https://studio.penguinmod.com/__localfile__/${id}`;
+  return `${APP_ORIGIN}/__localfile__/${id}`;
 }
 
 // ---- saving back to a project opened from Explorer ------------------------------------
@@ -735,7 +759,7 @@ function isolatePackager(res) {
 function isPackagerPage(url) {
   try {
     const parsed = new URL(url);
-    return parsed.host === "studio.penguinmod.com" && parsed.pathname.startsWith(PACKAGER_PATH);
+    return parsed.host === APP_HOST && parsed.pathname.startsWith(PACKAGER_PATH);
   } catch (_) {
     return false;
   }
@@ -743,8 +767,8 @@ function isPackagerPage(url) {
 
 // ---- upstream servers ----------------------------------------------------------------------------
 // The app never contacts the servers of the projects it is built from (PenguinMod, TurboWarp,
-// SharkPool) or Scratch's. The address it serves itself (the editor at studio.penguinmod.com) comes
-// from its own folders above; anything missing there is answered "blocked" instead of being fetched online. Online sources of the asset libraries (Openverse, Pixabay, ...) and
+// SharkPool) or Scratch's. The app's own address (APP_ORIGIN) comes
+// from its own folders above; anything missing there is answered "not found". Online sources of the asset libraries (Openverse, Pixabay, ...) and
 // other third parties are not affected. (The packager and its Electron zip are served by the app too.)
 // To reverse: delete this block, its check in setupProtocol() and setupUpstreamBlock().
 const UPSTREAM_DOMAINS = ["penguinmod.com", "turbowarp.org", "turbowarp.xyz", "scratch.mit.edu"];
@@ -788,7 +812,7 @@ function setupProtocol() {
     try {
       const url = new URL(request.url);
 
-      if (url.host === "studio.penguinmod.com" && url.pathname.startsWith("/__localfile__/")) {
+      if (url.host === APP_HOST && url.pathname.startsWith("/__localfile__/")) {
         const id = url.pathname.replace("/__localfile__/", "");
         const buf = pendingLocalFiles.get(id);
         if (buf) {
@@ -799,25 +823,25 @@ function setupProtocol() {
         }
         return new Response("Not found", { status: 404 });
       }
-      if (url.host === "studio.penguinmod.com" && url.pathname.startsWith(LIBRARY_PREFIX)) {
+      if (url.host === APP_HOST && url.pathname.startsWith(LIBRARY_PREFIX)) {
         return serveFolderFile(LIBRARY_DIR, url.pathname.slice(LIBRARY_PREFIX.length));
       }
-      if (url.host === "studio.penguinmod.com" &&
+      if (url.host === APP_HOST &&
         (url.pathname === PACKAGER_PATH || url.pathname.startsWith(PACKAGER_PATH + "/"))) {
         return servePackagerFile(url);
       }
-      if (url.host === "studio.penguinmod.com" && url.pathname.startsWith(ELECTRON_PREFIX)) {
+      if (url.host === APP_HOST && url.pathname.startsWith(ELECTRON_PREFIX)) {
         const res = serveFolderFile(ELECTRON_DIR, url.pathname.slice(ELECTRON_PREFIX.length));
         if (res instanceof Response && res.status === 404) offerElectronOnRequest();
         return res;
       }
       // The pack list (files, sizes) for the packager, which copies the files a project uses
-      if (url.host === "studio.penguinmod.com" && url.pathname === SPEECH_PREFIX + "packs.json") {
+      if (url.host === APP_HOST && url.pathname === SPEECH_PREFIX + "packs.json") {
         return new Response(fs.readFileSync(path.join(__dirname, "speech-models.json")), {
           headers: { "Content-Type": "application/json", "Cache-Control": "no-store" }
         });
       }
-      if (url.host === "studio.penguinmod.com" && url.pathname === SPEECH_PREFIX + "install") {
+      if (url.host === APP_HOST && url.pathname === SPEECH_PREFIX + "install") {
         const names = (url.searchParams.get("packs") || "").split(",").filter(Boolean);
         return installSpeechPacksOnRequest(names).then((result) => new Response(JSON.stringify(result), {
           headers: { "Content-Type": "application/json", "Cache-Control": "no-store" }
@@ -825,7 +849,7 @@ function setupProtocol() {
       }
       // Loudkit speech (POST {text, model, voice or clone: {key, sampleRate, samples: base64 float32}, language, speed}):
       // answers the samples as float32 with X-Sample-Rate
-      if (url.host === "studio.penguinmod.com" && url.pathname === SPEECH_PREFIX + "loudkit" && request.method === "POST") {
+      if (url.host === APP_HOST && url.pathname === SPEECH_PREFIX + "loudkit" && request.method === "POST") {
         return request.json()
           .then((job) => loudkitSpeak({ text: String(job.text).slice(0, 2000), voice: String(job.voice),
             model: job.model === "loudkit-natural" ? "loudkit-natural" : "loudkit-turbo",
@@ -841,10 +865,10 @@ function setupProtocol() {
             status: 500, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" }
           }));
       }
-      if (url.host === "studio.penguinmod.com" && url.pathname.startsWith(SPEECH_PREFIX)) {
+      if (url.host === APP_HOST && url.pathname.startsWith(SPEECH_PREFIX)) {
         return serveFolderFile(SPEECH_DIR, url.pathname.slice(SPEECH_PREFIX.length));
       }
-      if (url.host === "studio.penguinmod.com") {
+      if (url.host === APP_HOST) {
         const filePath = path.join(folders.editor, url.pathname.replace(/^\/+/, "") || "editor.html");
         if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
           const fileUrl = new URL('file://' + filePath);
@@ -881,8 +905,8 @@ function setupHeaderSpoofing() {
     try {
       const parsedUrl = new URL(url);
       if (parsedUrl.host === "www.youtube.com" || parsedUrl.host === "www.youtube-nocookie.com") {
-        requestHeaders["Origin"] = "https://penguinmod.com";
-        requestHeaders["Referer"] = "https://penguinmod.com/";
+        requestHeaders["Origin"] = APP_ORIGIN;
+        requestHeaders["Referer"] = `${APP_ORIGIN}/`;
       }
     } catch (_) { }
     callback({ requestHeaders });
@@ -947,8 +971,7 @@ app.whenReady().then(() => {
 });
 
 // This build is for packaged projects, not for the PenguinMod sharing website: links to the
-// website and to Discord do nothing. (studio.penguinmod.com is
-// the offline editor and keeps working.)
+// website and to Discord do nothing.
 const BLOCKED_HOSTS = [
   "penguinmod.com", "www.penguinmod.com", "projects.penguinmod.com", "docs.penguinmod.com",
   "discord.gg", "discord.com", "www.discord.com"
@@ -964,7 +987,7 @@ function isBlockedWebsite(url) {
 // A page of the app itself, which gets no title bar (the same test is in preload.js). Not "about:blank" (the stage pop-out).
 function isAppPage(url) {
   try {
-    return new URL(url).host === "studio.penguinmod.com";
+    return new URL(url).host === APP_HOST;
   } catch (_) {
     return false;
   }
@@ -1020,12 +1043,12 @@ function createWindow(fileToOpen) {
   if (fileToOpen && fs.statSync(fileToOpen, { throwIfNoEntry: false })?.isFile()) {
     try {
       const projectUrl = storeLocalFile(fileToOpen);
-      startUrl = `https://studio.penguinmod.com/editor.html?project_url=${encodeURIComponent(projectUrl)}`;
+      startUrl = `${APP_ORIGIN}/editor.html?project_url=${encodeURIComponent(projectUrl)}`;
     } catch (err) {
       console.error("[main] Failed to load local project file:", err);
     }
   }
-  win.loadURL(startUrl.length > 0 ? startUrl : "https://studio.penguinmod.com/editor.html");
+  win.loadURL(startUrl.length > 0 ? startUrl : `${APP_ORIGIN}/editor.html`);
   // Once the first editor (and a project given on the command line) has loaded: the update question first, then the offline library offer.
   if (first) {
     win.webContents.once("did-finish-load", () => setTimeout(async () => {

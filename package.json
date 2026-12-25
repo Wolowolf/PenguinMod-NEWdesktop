@@ -1,7 +1,7 @@
 {
   "name": "penguinmod-desktop",
-  "author": "FreshPenguin112 <freshpenguin112@gmail.com>",
-  "description": "A Windows desktop app for the PenguinMod editor",
+  "author": "Wolowolf",
+  "description": "An app for making 2D games with blocks",
   "version": "1.0.0",
   "main": "app/electron-main.js",
   "scripts": {
@@ -10,9 +10,9 @@
     "build:fast": "electron-builder --config.compression=store --publish never --dir"
   },
   "build": {
-    "appId": "com.penguinmod.desktop",
+    "appId": "twodcure.desktop",
     "electronLanguages": ["af", "am", "bg", "bn", "ca", "cs", "da", "de", "el", "en-GB", "en-US", "es-419", "es", "et", "fi", "fil", "fr", "gu", "hi", "hr", "hu", "id", "it", "ja", "kn", "ko", "lt", "lv", "ml", "mr", "ms", "nb", "nl", "pl", "pt-BR", "pt-PT", "ro", "ru", "sk", "sl", "sr", "sv", "sw", "ta", "te", "th", "tr", "uk", "vi", "zh-CN", "zh-TW"],
-    "productName": "PenguinMod Desktop",
+    "productName": "2D Cure",
     "fileAssociations": [
       {
         "ext": "2DC",
@@ -61,7 +61,8 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "PenguinMod Desktop"
+      "shortcutName": "2D Cure",
+      "guid": "667a38cd-1ad3-55fd-9e19-ae47b1a345f8"
     }
   },
   "devDependencies": {

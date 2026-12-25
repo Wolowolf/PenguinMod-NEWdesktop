@@ -120,7 +120,7 @@ looks_changeVisibilityOfSprite_menu | [VISIBLE_OPTION: this sprite ¦ Sprite2 (l
 looks_changeVisibilityOfSpriteHide | hide (VISIBLE_OPTION) | stack | built by code in dist/vertical.js
 looks_changeVisibilityOfSpriteShow | show (VISIBLE_OPTION) | stack | built by code in dist/vertical.js
 looks_cleargraphiceffects | clear graphic effects | stack | dist/vertical.js Msg.LOOKS_CLEARGRAPHICEFFECTS
-looks_costume | [COSTUME: dot ¦ dot2 ¦ picture ¦ 7 ¦ 7 2 ¦ picture2 ¦ 7 3 ¦ next costume ¦ previous costume ¦ random costume (list made by code)] | reporter round | built by code in dist/vertical.js
+looks_costume | [COSTUME: dot ¦ dot2 ¦ next costume ¦ previous costume ¦ random costume (list made by code)] | reporter round | built by code in dist/vertical.js
 looks_costumenumbername | costume [NUMBER_NAME: # ¦ name] | reporter round | dist/vertical.js Msg.LOOKS_COSTUMENUMBERNAME
 looks_getEffectValue | [EFFECT: color ¦ fisheye ¦ whirl ¦ pixelate ¦ mosaic ¦ brightness ¦ ghost ¦ saturation ¦ red ¦ green ¦ blue ¦ opaque ¦ horizontal shear ¦ vertical shear ¦ repeat X ¦ repeat Y] effect | reporter round | built by code in dist/vertical.js
 looks_getinputofcostume | [INPUT: width ¦ height ¦ rotation center x ¦ rotation center y ¦ drawing mode ¦ file format] of (COSTUME) | reporter round | dist/vertical.js Msg.OPERATORS_MATHOP/SENSING_OF
@@ -340,7 +340,7 @@ sound_playuntildone | play sound (SOUND_MENU) and wait | stack | dist/vertical.j
 sound_set_stop_fadeout_to | set fade out to (VALUE) seconds on (SOUND_MENU) | stack | built by code in dist/vertical.js
 sound_seteffectto | set [EFFECT: pitch ¦ pan left/right] effect to (VALUE) | stack | dist/vertical.js Msg.LOOKS_SETEFFECTTO/SOUND_SETEFFECTO
 sound_setvolumeto | set volume to (VOLUME) % | stack | dist/vertical.js Msg.SOUND_SETVOLUMETO
-sound_sounds_menu | [SOUND_MENU: sound ¦ abc ¦ abc2 ¦ sound2 ¦ abc3 ¦ record... (list made by code)] | reporter round | built by code in dist/vertical.js
+sound_sounds_menu | [SOUND_MENU: ¦ record... (list made by code)] | reporter round | built by code in dist/vertical.js
 sound_stop | stop sound (SOUND_MENU) | stack | built by code in dist/vertical.js
 sound_stopallsounds | stop all sounds | stack | dist/vertical.js Msg.SOUND_STOPALLSOUNDS
 sound_volume | volume | reporter round | dist/vertical.js Msg.SENSING_OF_VOLUME/SOUND_VOLUME

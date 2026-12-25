@@ -501,3 +501,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 509 bounce off sprite / tilemap / camera edge / x y by hitbox, direction mirrored on the surface; move to camera side (VM, Render, Blocks, GUI)
 - 510 online parts removed: cloud variables, accounts, sharing, website pages, tutorials; "Credits" in the settings menu (GUI, VM, Render, Packager)
 - 511 old formats (TurboWarp reporters, Better Comments, jwUnite), NW.js / WebView Mac targets and website files removed (VM, Packager)
+- 512 new name "2D Cure" everywhere users see it; own address https://app.invalid; old installs update to it (app, GUI, VM, Packager)
