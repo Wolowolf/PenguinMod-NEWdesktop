@@ -15,12 +15,12 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 526 — Why a Windows game sometimes "did not open its page" (2026-12-25)
-- Asked: find and fix the reason for the oddity of Sessions 523 and 524 (1 of 16 and 1 of 37 starts).
-- Cause: the test scripts, not the games. A stopped game can take several seconds to end on a busy PC, the script waited only 0.8 s. The next game ran, but its debug port was still taken, so the script could not see its page.
-- Changed (test folder only, no app change): `Stop-PMPrograms` in `hidden-desktop.ps1` waits until the program is gone and the port free; used by the five game and release start scripts and `run-local-test.ps1`. New `bench\game-start-check.ps1`. `pack-game.mjs` no longer stops when a file in `saved\` disappears while it looks.
-- Verified: 8 failed starts provoked, all with the old game still there; same load after the fix 60 of 60 opened; 24 of 24 opened with a port of their own while the last game was still ending · Not verified: `rel-start.ps1`, `game-variant.ps1`, `pkgwin-check.ps1` were only checked for syntax
-- Result after build: nothing to build
+### Session 527 — Exports: editor data stripped, project settings kept in protected games (2026-12-25)
+- Asked: roadmap idea "Strip comments and editor metadata from protected exports".
+- Found: mostly done already (sections 405, 406, 503: no blocks, no comments). But section 406 also dropped the comment that stores the project's settings: protected games (the default) ran at 30 fps, without smoothing, 480x360 and without the gamepad mapping, whatever the project said.
+- Changed (section 507, Packager): every export keeps only the settings and gamepad lines; notes around them, block folds and sprite folder colours are left out; "tw stuck" comments work in games. To reverse: revert the Packager commit.
+- Verified: editor = plain game = protected game (settings and results) with a project unlike every default; before the change the protected one differed · Not verified: a real gamepad, desktop (exe) exports
+- Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
 
