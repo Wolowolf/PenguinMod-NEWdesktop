@@ -149,7 +149,7 @@ jobs:
           cd ..
           rm -rf app/package.json app/node_modules
 
-      # --- PenguinMod Packager (served offline at studio.penguinmod.com/PenguinMod-Packager/) ---
+      # --- PenguinMod Packager (served offline at the app's own address) ---
       # Built with the editor's own VM and Render (the upstream.json commits installed above, copied
       # over the ones in its bun.lock), so packaged projects run the same engine as the editor.
       - name: Clone PenguinMod Packager
@@ -203,7 +203,7 @@ jobs:
       # --- Offline library (Kenney, game-icons.net, sound generators) ---
       # Built once with scripts/make-offline-library.mjs and published as its own release;
       # app/offline-library.json says which one. It goes into the installer (resources/offline-library)
-      # but not into win-unpacked.zip: the updater downloads it only when its version changes.
+      # but not into the update zips: the updater downloads it only when its version changes.
       - name: Download offline library
         run: |
           TAG=$(jq -r .tag app/offline-library.json)
@@ -216,7 +216,7 @@ jobs:
 
       # --- Electron for the packager's Windows target (release packager-electron-<n>) ---
       # app/packager-electron.json says which. Like the offline library it goes into the installer
-      # (resources/packager-electron, the zip as it is + version.json) but not into win-unpacked.zip:
+      # (resources/packager-electron, the zip as it is + version.json) but not into the update zips:
       # the app downloads it only when its version changes or it is missing.
       - name: Download packager Electron
         run: |
@@ -232,20 +232,35 @@ jobs:
         run: '"$RUNNER_TEMP/electron-builder/node_modules/.bin/electron-builder" --win nsis --publish never'
 
       # --- Zip artifacts ---
-      - name: Zip win-unpacked
+      # 2D.Cure.Windows.zip is what the app's updater (and a portable copy) uses. win-unpacked.zip is the same with the
+      # program under its name before section 512: copies installed as "PenguinMod Desktop" only know that zip and that
+      # name (app/updater.js). It can go once no such copy is left.
+      - name: Zip the app
         run: |
-          zip -r builds/win-unpacked.zip builds/win-unpacked -x 'builds/win-unpacked/resources/offline-library/*' 'builds/win-unpacked/resources/packager-electron/*'
-          # The installer has the offline library and the packager's Electron; the update zip must not
+          zip -r builds/2D.Cure.Windows.zip builds/win-unpacked -x 'builds/win-unpacked/resources/offline-library/*' 'builds/win-unpacked/resources/packager-electron/*'
+          # The installer has the offline library and the packager's Electron; the update zips must not
           # (the updater downloads them separately).
           test -f builds/win-unpacked/resources/offline-library/index.json
           test -f "builds/win-unpacked/resources/packager-electron/$(jq -r .asset app/packager-electron.json)"
-          if unzip -Z1 builds/win-unpacked.zip | grep -q '^builds/win-unpacked/resources/\(offline-library\|packager-electron\)/'; then
-            echo "The offline library or the packager's Electron ended up in win-unpacked.zip"; exit 1
+          if unzip -Z1 builds/2D.Cure.Windows.zip | grep -q '^builds/win-unpacked/resources/\(offline-library\|packager-electron\)/'; then
+            echo "The offline library or the packager's Electron ended up in the update zip"; exit 1
           fi
+          cp builds/2D.Cure.Windows.zip builds/win-unpacked.zip
+          zip -q -d builds/win-unpacked.zip 'builds/win-unpacked/2D Cure.exe'
+          mv 'builds/win-unpacked/2D Cure.exe' 'builds/win-unpacked/PenguinMod Desktop.exe'
+          zip -q builds/win-unpacked.zip 'builds/win-unpacked/PenguinMod Desktop.exe'
+          mv 'builds/win-unpacked/PenguinMod Desktop.exe' 'builds/win-unpacked/2D Cure.exe'
+          # each zip has exactly its own program, and otherwise the same files
+          unzip -Z1 builds/2D.Cure.Windows.zip | sort > new.txt
+          unzip -Z1 builds/win-unpacked.zip | sort > old.txt
+          grep -qx 'builds/win-unpacked/2D Cure.exe' new.txt
+          grep -qx 'builds/win-unpacked/PenguinMod Desktop.exe' old.txt
+          sed 's|/PenguinMod Desktop.exe$|/2D Cure.exe|' old.txt | sort | diff - new.txt
+          rm new.txt old.txt
 
       # --- Create GitHub Release (the old create-release / upload-release-asset actions are deprecated) ---
       # GitHub turns spaces in file names into dots, so the installer is renamed here to be explicit:
-      # "PenguinMod Desktop Setup 1.0.0.exe" -> "PenguinMod.Desktop.Setup.1.0.0.exe"
+      # "2D Cure Setup 1.0.0.exe" -> "2D.Cure.Setup.1.0.0.exe"
       - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -275,4 +290,5 @@ jobs:
             --notes-file release-notes.md \
             --prerelease \
             "builds/${EXE_NAME// /.}" \
+            builds/2D.Cure.Windows.zip \
             builds/win-unpacked.zip

@@ -6,10 +6,10 @@
 | New features | features | 46 |
 | Bugfixes | bugfixes | 147 |
 | Optimizations | optimizations | 69 |
-| QOL improvements | qol | 49 |
+| QOL improvements | qol | 50 |
 | Cleanups | cleanups | 51 |
 | Security measures | security | 13 |
-| all improvements | total | 400 |
+| all improvements | total | 401 |
 
 Big numbers behind single entries (for the trailer): about 200 extensions, more than 170 duplicate blocks and 35 languages removed; more than 1,500 extension blocks called directly.
 
@@ -378,6 +378,7 @@ In brackets: a plain number is the section (`docs/SECTIONS.md`), `S<n>` the entr
 - **Question in its own box** (456, 269): "ask" looks the same everywhere.
 - **Big files without a warning** (19): No message about upload limits.
 - **Extension blocks without a repeated icon** (417): Shorter blocks.
+- **The app is called 2D Cure** (name-2d-cure): New name in the app, its windows, shortcuts, installer, packager and exported games; installed copies update to it by themselves
 
 ## Cleanups
 

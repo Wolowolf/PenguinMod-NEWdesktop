@@ -124,7 +124,7 @@ async function downloadKenney() {
         const file = path.join(zipsDir, `${slug}.zip`);
         if (fs.existsSync(file) && fs.statSync(file).size === p.bytes) continue;
         console.log(`downloading ${slug}`);
-        const res = await fetch(p.zip, { headers: { 'User-Agent': 'PenguinMod Desktop fork (offline library build)' } });
+        const res = await fetch(p.zip, { headers: { 'User-Agent': '2D Cure (offline library build)' } });
         if (!res.ok) throw new Error(`${slug}: HTTP ${res.status}`);
         fs.writeFileSync(file, Buffer.from(await res.arrayBuffer()));
         await wait(500);

@@ -15,12 +15,12 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 531 (section 511): old formats and unused export types removed
-- Step 3 of 5 of the leftovers request. Removed: TurboWarp conversion, Better Comments import, old extension patches, the "is compiled?" family of argument names, VM playground, NW.js and WebView Mac targets, privacy link, loading by ID, website files of the packager.
-- Kept: Electron code for Linux and Mac; the licence texts.
-- Fixed: a game whose project lacked a picture file stopped with an error page; it now shows "?" as the editor does.
-- The app answers "not found" for its own missing files; before, they went on to the block list of upstream servers.
-- Next: step 4 (name "2D Cure"), 5 (search and docs).
+### Session 532 (section 512): the new name "2D Cure"
+- Step 4 of 5 of the leftovers request. App, windows, installer, shortcuts, packager, addon settings, saved projects and exported games say "2D Cure"; licences and credits of Scratch, TurboWarp, PenguinMod stay.
+- The app's own address is https://app.invalid (can never be a real website). Consequence: editor settings, addon settings, API keys and restore points start fresh once.
+- Updates: old copies ask for win-unpacked.zip with "PenguinMod Desktop.exe": each release has it next to 2D.Cure.Windows.zip. At its first start the app makes "2D Cure.exe" and renames its shortcuts; the old program name stays as a second name of the same file. The install folder keeps its name.
+- Open: when no old copy is left, drop win-unpacked.zip (main.yml) and OLD_EXE / adoptNewName (updater.js).
+- Next: step 5 (search and docs).
 Result after build: assumed working.
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)

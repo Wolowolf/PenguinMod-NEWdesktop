@@ -1,5 +1,8 @@
 const { contextBridge, ipcRenderer, webFrame } = require("electron");
 
+// The address of the app's own pages, as in electron-main.js (this file cannot load others: it runs sandboxed).
+const APP_HOST = "app.invalid";
+
 // Starts the audio service while the page loads, so the editor's first AudioContext doesn't wait for it (370 ms).
 navigator.mediaDevices?.enumerateDevices().catch(() => { });
 
@@ -58,7 +61,7 @@ window.addEventListener("DOMContentLoaded", async () => {
   const fixLink = a => {
     try {
       const url = new URL(a.href, window.location.href);
-      const isEditor = url.host === "studio.penguinmod.com" || url.protocol === "editor:";
+      const isEditor = url.host === APP_HOST || url.protocol === "editor:";
       if (isEditor && a.getAttribute("target") !== "_self") {
         a.setAttribute("target", "_self");
       }
@@ -102,7 +105,7 @@ window.addEventListener("DOMContentLoaded", async () => {
   // The app's pages have no title bar (electron-main.js: isAppPage): minimise, full screen and close are drawn here.
   // Editor: at the far right of its menu bar, which drags the window; hidden while the stage is full screen (it has its own buttons).
   // Addon settings: in its header, which drags the window. The packager and the credits: a thin bar of its own above the page.
-  if (location.host === "studio.penguinmod.com") {
+  if (location.host === APP_HOST) {
     const page = location.pathname.startsWith("/addons") ? "addons" : /^\/(PenguinMod-Packager|credits)/.test(location.pathname) ? "bar" : "editor";
     const barStyle = document.createElement("style");
     barStyle.textContent =

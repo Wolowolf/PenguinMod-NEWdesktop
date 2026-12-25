@@ -14,7 +14,7 @@ const out = path.join(gui, 'src', 'lib', 'pm-game-icons-meta.json');
 const SITE = 'https://game-icons.net';
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const get = async url => {
-    const res = await fetch(url, { headers: { 'User-Agent': 'PenguinMod Desktop fork (tag list for its offline icon browser)' } });
+    const res = await fetch(url, { headers: { 'User-Agent': '2D Cure (tag list for its offline icon browser)' } });
     if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
     return res.text();
 };
