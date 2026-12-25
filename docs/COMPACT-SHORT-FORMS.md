@@ -342,10 +342,10 @@ Done in section 477 where "named" follows the noun directly. Left on purpose (be
 - **core**: operator_letter_of: letter [LETTER] of [STRING]
 
 ### go to x y / point / move → arrows (25) — **No**
-- **core**: looks_gotofrontback: go to [FRONT_BACK] layer · looks_layersSetLayer: go to layer [NUM] · motion_goto: go to [TO] · motion_gotoxy: go to x [X] y [Y] · motion_move_sprite_to_scene_side: move to stage [ALIGNMENT] · motion_movesteps: move [STEPS] steps · motion_pointindirection: point in direction [DIRECTION] · motion_pointtowards: point towards [TOWARDS] · motion_pointtowardsxy: point towards x [X] y [Y] · sensing_hitboxmoveout: move out of [SPRITE]
+- **core**: looks_gotofrontback: go to [FRONT_BACK] layer · looks_layersSetLayer: go to layer [NUM] · motion_goto: go to [TO] · motion_gotoxy: go to x [X] y [Y] · motion_ifonspritebounce: bounce off [SPRITE] · motion_ifonedgebounce: bounce off camera edge · motion_ifonxybounce: bounce off x [X] y [Y] · motion_move_sprite_to_scene_side: move to camera [ALIGNMENT] · motion_movesteps: move [STEPS] steps · motion_pointindirection: point in direction [DIRECTION] · motion_pointtowards: point towards [TOWARDS] · motion_pointtowardsxy: point towards x [X] y [Y] · sensing_hitboxmoveout: move out of [SPRITE]
 - **pm_motionExpansion**: steptowards: move [STEPS] steps towards x [X] y [Y] · tweentowards: move [PERCENT]% of the way to x [X] y [Y] · gotoHome: go to home
 - **pm_camera**: moveSteps: move camera [STEPS] steps · pointTowards: point camera in direction [DIRECTION] · pointTowardsPoint: point camera towards x [X] y [Y]
-- **pm_tilemap**: moveOut: move out of tilemap [MAP]
+- **pm_tilemap**: moveOut: move out of tilemap [MAP] · bounceOff: bounce off tilemap [MAP]
 - **pm_inputMap**: moveMouse: move mouse to x [X] y [Y]
 - **Boxed Physics**: moveto: move object [NAME] to x [X] y [Y]
 - **Camera Sensing**: goToPart: go to [PART] · pointInFaceTiltDirection: point in direction of face tilt

@@ -2,14 +2,14 @@
 
 | On screen | Name in `== counts` | Total |
 |---|---|---|
-| Full feature rethinking | rethinks | 24 |
+| Full feature rethinking | rethinks | 25 |
 | New features | features | 45 |
-| Bugfixes | bugfixes | 144 |
+| Bugfixes | bugfixes | 145 |
 | Optimizations | optimizations | 69 |
 | QOL improvements | qol | 49 |
 | Cleanups | cleanups | 49 |
 | Security measures | security | 13 |
-| all improvements | total | 393 |
+| all improvements | total | 395 |
 
 Big numbers behind single entries (for the trailer): about 200 extensions, more than 170 duplicate blocks and 35 languages removed; more than 1,500 extension blocks called directly.
 
@@ -54,6 +54,7 @@ In brackets: a plain number is the section (`docs/SECTIONS.md`), `S<n>` the entr
 - **Built-in extensions** (108, 109, 110, 483): All extensions are part of the app, in one place, instead of being loaded from galleries.
 - **Own project format** (326): Projects are .2DC files that open with a double click.
 - **Editor-only app with its own updates** (S5): A pure editor without a home page, which updates itself.
+- **Bouncing by hitbox** (bounce-by-hitbox): Sprites bounce off other sprites, tile maps, slopes and the camera's edge at the right angle, anywhere in a big world.
 
 ## New features
 
@@ -249,6 +250,7 @@ In brackets: a plain number is the section (`docs/SECTIONS.md`), `S<n>` the entr
 - **Closed question window froze the editor** (S234): Closing it without an answer blocked everything.
 - **Settings leaking into the next project** (settings-in-project-json): Opening a project without settings of its own kept smooth movement and turbo mode of the project opened before it.
 - **Unsaved changes after only looking at settings** (settings-in-project-json): Closing the settings window marked the project as changed even when nothing was changed.
+- **Front layer above tile maps** (bounce-by-hitbox): "Go to front layer" put a sprite above tile maps that belong in front of all sprites.
 
 ## Optimizations
 

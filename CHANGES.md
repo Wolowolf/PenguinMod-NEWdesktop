@@ -15,11 +15,12 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 528 — Project settings in project.json instead of a comment (2026-12-25)
-- Asked: step 1 of 5 of "remove TurboWarp / PenguinMod / Scratch leftovers".
-- Changed (section 508, VM, GUI, Packager): settings are "settings" in project.json; the palette order was in a second hidden comment, now "categoryOrder". Gamepad and "tw stuck" comments, the clone / misc limits / dangerous optimisation switches and their dead branches are gone; exports drop every comment. To reverse: revert the three commits.
-- Bugs fixed: a project without own settings kept smooth movement and turbo of the project before it; the packager's turbo choice was overruled by the project; closing the settings window always marked the project as changed.
-- Verified: settings unlike every default are the same in the editor, after save and reload, in a normal and a protected game; 227 of 229 projects compile to the same code (the other 2 explained); all block tests equal · Not verified: a real gamepad
+### Session 529 — Bounce off sprites, tile maps and the camera's edge (2026-12-25)
+- Asked: roadmap idea 46 "Bounce by hitbox".
+- Wrong in the idea: the edge bounce already followed the camera (section 427), and the sprite / x y bounces never used the stage edge; only "move to stage" did.
+- Changed (section 509, VM, Render, Blocks, GUI): "bounce off [sprite]", "bounce off camera edge", "bounce off x y", new "bounce off tilemap [map]", "move to camera [side]". They move the hitbox out and mirror the direction on the touched surface. "random direction" left the menu. To reverse: revert the four commits.
+- Bug fixed: "go to front layer" put a sprite above tile maps that are in front of all sprites, and a deleted map stayed in the draw list.
+- Verified: 67 bounce checks (camera moved, zoomed, turned; odd inputs), all block tests equal · Not verified: frame rate of big projects (the PC was busy)
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)

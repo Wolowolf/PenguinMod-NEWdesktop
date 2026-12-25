@@ -3,22 +3,22 @@
   "penguinmod.github.io": {
     "repo": "https://github.com/Wolowolf/penguinmod.github.io.git",
     "branch": "desktop",
-    "commit": "46e7e8f83c14e84d596cd9020c0d35c08911543d"
+    "commit": "f748c0a8bc7569f394712f9197b09ac4cf36ad2f"
   },
   "PenguinMod-Vm": {
     "repo": "https://github.com/Wolowolf/PenguinMod-Vm.git",
     "branch": "desktop",
-    "commit": "965fce2e617f2b022fd5e3612b1b073b4d5e5573"
+    "commit": "c5cf6701085c199ca7554f746e4b9e59aa914691"
   },
   "PenguinMod-Blocks": {
     "repo": "https://github.com/Wolowolf/PenguinMod-Blocks.git",
     "branch": "desktop",
-    "commit": "9b01d22da41ad61a5e009870a6fe15d9f0435323"
+    "commit": "3faa62bd3b839e5c17c5142d950e5cfd7c84934c"
   },
   "PenguinMod-Render": {
     "repo": "https://github.com/Wolowolf/PenguinMod-Render.git",
     "branch": "desktop",
-    "commit": "8d5aa74f1868db78399f3aae5c013d9729347cbe"
+    "commit": "8aa03bfd8fbec88906e1982b631b1e4c9e4d5ce5"
   },
   "PenguinMod-Paint": {
     "repo": "https://github.com/Wolowolf/PenguinMod-Paint.git",
