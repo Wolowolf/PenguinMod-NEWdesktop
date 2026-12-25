@@ -4,12 +4,12 @@
 |---|---|---|
 | Full feature rethinking | rethinks | 25 |
 | New features | features | 46 |
-| Bugfixes | bugfixes | 147 |
+| Bugfixes | bugfixes | 148 |
 | Optimizations | optimizations | 69 |
 | QOL improvements | qol | 50 |
-| Cleanups | cleanups | 51 |
+| Cleanups | cleanups | 52 |
 | Security measures | security | 13 |
-| all improvements | total | 401 |
+| all improvements | total | 403 |
 
 Big numbers behind single entries (for the trailer): about 200 extensions, more than 170 duplicate blocks and 35 languages removed; more than 1,500 extension blocks called directly.
 
@@ -254,6 +254,7 @@ In brackets: a plain number is the section (`docs/SECTIONS.md`), `S<n>` the entr
 - **Front layer above tile maps** (bounce-by-hitbox): "Go to front layer" put a sprite above tile maps that belong in front of all sprites.
 - **Projects opened from Explorer keep their speed and size** (remove-online-parts): A project without own settings opened by double click ran at 60 FPS in 1920x1080; it now keeps its own
 - **Games with a missing picture start** (old-formats-and-targets): A game whose project lacked a picture or sound file stopped with an error page; the picture now shows as a question mark, as in the editor
+- **Image toasts show a picture from the start** (leftovers-search): The block's default picture came from a website the app blocks; it now uses the built-in example picture
 
 ## Optimizations
 
@@ -433,6 +434,7 @@ In brackets: a plain number is the section (`docs/SECTIONS.md`), `S<n>` the entr
 - **Project settings without hidden notes** (settings-in-project-json): Settings and category order are stored as proper entries of the project file instead of hidden notes on the stage.
 - **Online and website parts** (remove-online-parts): Accounts, sharing, cloud variables, website pages, telemetry and empty tutorials are gone from the app
 - **Old project formats and export types** (old-formats-and-targets): Conversions for TurboWarp projects and old extensions, and the NW.js and WebView export types nobody could choose, are gone
+- **Lists of the original sprites and sounds** (leftovers-search): Four large lists nothing had used for a long time, and the code that loaded from PenguinMod's online library, are gone
 
 ## Security measures
 
