@@ -4,12 +4,12 @@
 |---|---|---|
 | Full feature rethinking | rethinks | 24 |
 | New features | features | 45 |
-| Bugfixes | bugfixes | 142 |
+| Bugfixes | bugfixes | 144 |
 | Optimizations | optimizations | 69 |
 | QOL improvements | qol | 49 |
-| Cleanups | cleanups | 48 |
+| Cleanups | cleanups | 49 |
 | Security measures | security | 13 |
-| all improvements | total | 390 |
+| all improvements | total | 393 |
 
 Big numbers behind single entries (for the trailer): about 200 extensions, more than 170 duplicate blocks and 35 languages removed; more than 1,500 extension blocks called directly.
 
@@ -247,6 +247,8 @@ In brackets: a plain number is the section (`docs/SECTIONS.md`), `S<n>` the entr
 - **Updates into the wrong folder** (S5): The old updater did not find the installed app.
 - **Failed updates** (S5): Ended without a message or stayed stuck on the screen.
 - **Closed question window froze the editor** (S234): Closing it without an answer blocked everything.
+- **Settings leaking into the next project** (settings-in-project-json): Opening a project without settings of its own kept smooth movement and turbo mode of the project opened before it.
+- **Unsaved changes after only looking at settings** (settings-in-project-json): Closing the settings window marked the project as changed even when nothing was changed.
 
 ## Optimizations
 
@@ -422,6 +424,7 @@ In brackets: a plain number is the section (`docs/SECTIONS.md`), `S<n>` the entr
 - **One set of small helpers** (306): Fonts, lists, encoding and names.
 - **One set of symbols** (443): Doubled pictures merged.
 - **One player for exported games** (458): Instead of two versions.
+- **Project settings without hidden notes** (settings-in-project-json): Settings and category order are stored as proper entries of the project file instead of hidden notes on the stage.
 
 ## Security measures
 

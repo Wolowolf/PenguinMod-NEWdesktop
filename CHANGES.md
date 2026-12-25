@@ -15,11 +15,11 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 527 — Exports: editor data stripped, project settings kept in protected games (2026-12-25)
-- Asked: roadmap idea "Strip comments and editor metadata from protected exports".
-- Found: mostly done already (sections 405, 406, 503: no blocks, no comments). But section 406 also dropped the comment that stores the project's settings: protected games (the default) ran at 30 fps, without smoothing, 480x360 and without the gamepad mapping, whatever the project said.
-- Changed (section 507, Packager): every export keeps only the settings and gamepad lines; notes around them, block folds and sprite folder colours are left out; "tw stuck" comments work in games. To reverse: revert the Packager commit.
-- Verified: editor = plain game = protected game (settings and results) with a project unlike every default; before the change the protected one differed · Not verified: a real gamepad, desktop (exe) exports
+### Session 528 — Project settings in project.json instead of a comment (2026-12-25)
+- Asked: step 1 of 5 of "remove TurboWarp / PenguinMod / Scratch leftovers".
+- Changed (section 508, VM, GUI, Packager): settings are "settings" in project.json; the palette order was in a second hidden comment, now "categoryOrder". Gamepad and "tw stuck" comments, the clone / misc limits / dangerous optimisation switches and their dead branches are gone; exports drop every comment. To reverse: revert the three commits.
+- Bugs fixed: a project without own settings kept smooth movement and turbo of the project before it; the packager's turbo choice was overruled by the project; closing the settings window always marked the project as changed.
+- Verified: settings unlike every default are the same in the editor, after save and reload, in a normal and a protected game; 227 of 229 projects compile to the same code (the other 2 explained); all block tests equal · Not verified: a real gamepad
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
