@@ -15,14 +15,12 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 525 — Sprite names replaced too in protected exports (2026-12-24)
-- Asked: roadmap idea "Rename sprites, costumes, sounds, backdrops and broadcasts in protected exports", with every lookup still working and no change to names players see or the project calculates with.
-- Changed (section 506, Packager b189c2b): `docs/SECTIONS-details.md`. To reverse: revert that commit.
-- Notes checked: section 406 already replaced costumes, backdrops, sounds and broadcasts; only sprite names were missing. 406 had 5 faults (messages differing only in upper/lower case, two computed names, a "message" block showing the new name, a typed text equal to a new name): all fixed.
-- Verified: 24 test projects made for this and 218 bench projects, editor against protected: no difference caused by the renaming; 2 real packaged HTML games with and without protection play the same · Not verified: Windows, Android, Mac, Linux games, Safari, Firefox
-- Now replaced in at least one place: sprites in 213 of 252 projects (before 0), costumes 239, sounds 22, broadcasts 50.
-- New extension blocks that take or answer a name need a line in `NAME_SLOTS` / `NAME_ANSWERS` (`docs/EXTENSION-INTEGRATION.md`).
-- Result after build: assumed working
+### Session 526 — Why a Windows game sometimes "did not open its page" (2026-12-25)
+- Asked: find and fix the reason for the oddity of Sessions 523 and 524 (1 of 16 and 1 of 37 starts).
+- Cause: the test scripts, not the games. A stopped game can take several seconds to end on a busy PC, the script waited only 0.8 s. The next game ran, but its debug port was still taken, so the script could not see its page.
+- Changed (test folder only, no app change): `Stop-PMPrograms` in `hidden-desktop.ps1` waits until the program is gone and the port free; used by the five game and release start scripts and `run-local-test.ps1`. New `bench\game-start-check.ps1`. `pack-game.mjs` no longer stops when a file in `saved\` disappears while it looks.
+- Verified: 8 failed starts provoked, all with the old game still there; same load after the fix 60 of 60 opened; 24 of 24 opened with a port of their own while the last game was still ending · Not verified: `rel-start.ps1`, `game-variant.ps1`, `pkgwin-check.ps1` were only checked for syntax
+- Result after build: nothing to build
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
 

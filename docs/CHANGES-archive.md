@@ -3,6 +3,15 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 526 — Why a Windows game sometimes "did not open its page" (2026-12-25)
+- Asked: find and fix the reason for the oddity of Sessions 523 and 524 (1 of 16 and 1 of 37 starts of a Windows game showed no page).
+- Cause: `game-start.ps1` stopped the last game and waited a fixed 0.8 s. On a busy PC the stopped Electron processes stay longer (up to 6.5 s measured after the fix, once over 30 s before it) and keep port 9334. The new game then logs "bind() returned an error" and "Cannot start http server for devtools", runs normally (its page process is there), but nothing can look into it: "no page". Players have no debug port, so they are not affected.
+- Provoked: three copies of a game started again and again, each left open 0.7-2.2 s, while the test app packed games: 8 starts without a page, before every one of them 5 to 14 old processes and the port still held. Without the time left open (75 starts, 3 copies) it did not happen.
+- The game itself: 24 of 24 starts opened with a new port each and no waiting, 23 of them while the last game was still ending.
+- Fix (test folder, not in the repo): `Stop-PMPrograms <folder> <port>` in `hidden-desktop.ps1` stops by folder instead of by program name (a stranger's "project.exe" is left alone), waits for the processes and the port, and says what is left after 60 s. Used by `game-start.ps1`, `game-probe.ps1`, `game-variant.ps1`, `rel-start.ps1`, `pkgwin-check.ps1`, `run-local-test.ps1`; it replaces six copies of the stopping code.
+- After the fix under the same load: 22 of 22, 22 of 22 and 16 of 16 (`game-start.ps1`) opened; `run-local-test.ps1 -LaunchOnly -Debug` three times, `game-probe.ps1` once. `rel-start.ps1`, `game-variant.ps1`, `pkgwin-check.ps1`: syntax only.
+- Also fixed: `pack-game.mjs` stopped with ENOENT when a file in `saved\` was renamed between listing and reading it (seen once under load).
+
 ### Session 525 — Sprite names replaced too in protected exports (2026-12-24)
 - Asked: roadmap idea "Rename sprites, costumes, sounds, backdrops and broadcasts in protected exports": extend the renaming to them, behaviour identical, proof editor = protected game; names that players see or that calculations depend on must stay.
 - Changed (section 506, Packager b189c2b): see `docs/SECTIONS-details.md`. To reverse: revert that commit.
