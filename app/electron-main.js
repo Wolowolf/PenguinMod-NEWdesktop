@@ -852,6 +852,8 @@ function setupProtocol() {
           fileUrl.hash = url.hash;
           return net.fetch(fileUrl.href);
         }
+        // an address of the app itself never goes to the internet
+        return new Response("Not found", { status: 404 });
       }
       if (isUpstreamUrl(request.url)) {
         return new Response("Blocked: this app does not contact this server.", { status: 403 });

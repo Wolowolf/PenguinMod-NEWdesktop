@@ -500,3 +500,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 508 project settings and palette order as entries of project.json instead of stage comments; dead limit switches removed (VM, GUI, Packager)
 - 509 bounce off sprite / tilemap / camera edge / x y by hitbox, direction mirrored on the surface; move to camera side (VM, Render, Blocks, GUI)
 - 510 online parts removed: cloud variables, accounts, sharing, website pages, tutorials; "Credits" in the settings menu (GUI, VM, Render, Packager)
+- 511 old formats (TurboWarp reporters, Better Comments, jwUnite), NW.js / WebView Mac targets and website files removed (VM, Packager)

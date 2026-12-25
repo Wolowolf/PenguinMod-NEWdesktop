@@ -3,6 +3,13 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 531 (section 511): old formats and unused export types removed
+- Step 3 of 5 of the leftovers request. Checked first: nothing in the editor, blocks or extensions offers the names "is compiled?", "is penguinmod?", "is turbowarp?" (only a test project of ours used one), so all went, also from the packager's list of names to keep. runtime.origin was read only by the conversion itself.
+- Asset host: a project never lacks files when the editor saved it properly; when it did (a file removed by hand), the packager tried asset-cdn.penguinmod.com, blocked by the app, up to 4 times per file and then failed. Now the app itself answers 404 at once and the game is made; the first try showed that the game then stopped with "Asset is not in zip", also fixed (normal and protected).
+- Extension check: no extension reads runtime.origin or the patcher; jwUnite and SPcomments blocks exist in no shipped extension, so none can break.
+- Proof: ui-smoke 19 of 19; normal and protected HTML game = editor (export-strip-check, cloud-name-test.sb3); game with a missing picture starts with "?" (normal, protected); Windows .exe game starts, 30 / 75 / 250 steps per second; packager unit tests: 2 of the 5 failing files fixed, the others failed before; verify-compiler s511: regress 0 verdicts changed (timer on and off), block-eq 466 blocks identical in every mode; against s510 only the MIDI import from a missing address differs (its text now starts with "Not found" instead of "Blocked"), besides the known run-to-run noise.
+- Not tested: Linux and Mac Electron targets (not offered yet).
+
 ### Session 530 (section 510): online and website parts removed
 - Step 2 of 5 of the leftovers request (exception: five tweaks in one conversation). Removed, checked for readers first: see details 510. Notes that were wrong: no username block exists in the VM (only CloudLink's own names), so all username state went; the username window was only reachable from unused parts; tw-project-meta-fetcher never fetched; canSave / canShare / canRemix were always false, so the online saver and its messages never ran.
 - Also removed: tests that opened the deleted player page with Selenium (they could not run), Sentry crash reporting, the 1,850 texts nothing named.

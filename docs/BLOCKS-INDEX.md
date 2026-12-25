@@ -23,7 +23,7 @@ control_case | is (CONDITION) ‖ {stack} ‖ | stack | built by code in dist/ve
 control_case_next | is (CONDITION) , also run next | stack | built by code in dist/vertical.js
 control_continueLoop | continue loop <repeat> | cap | built by code in dist/vertical.js
 control_create_clone_of | create clone of (CLONE_OPTION) | stack | dist/vertical.js Msg.CONTROL_CREATECLONEOF
-control_create_clone_of_menu | [CLONE_OPTION: myself (list made by code)] | reporter round | built by code in dist/vertical.js
+control_create_clone_of_menu | [CLONE_OPTION: myself ¦ Sprite2 (list made by code)] | reporter round | built by code in dist/vertical.js
 control_delete_clones_of | delete clones of (CLONE_OPTION) | stack | built by code in dist/vertical.js
 control_delete_this_clone | delete this clone | cap | dist/vertical.js Msg.CONTROL_DELETETHISCLONE
 control_error | failure message | reporter round | built by code in dist/vertical.js
@@ -48,12 +48,12 @@ control_repeat | repeat (TIMES) ‖ {stack} ‖ <repeat> | stack | dist/vertical
 control_repeat_until | repeat until (CONDITION) ‖ {stack} ‖ <repeat> | stack | dist/vertical.js Msg.CONTROL_REPEATUNTIL
 control_repeatForSeconds | repeat for (TIMES) seconds ‖ {stack} ‖ <repeat> | stack | built by code in dist/vertical.js
 control_run_as_sprite | as (RUN_AS_OPTION) do ‖ {stack} ‖ | stack | built by code in dist/vertical.js
-control_run_as_sprite_menu | [RUN_AS_OPTION: Stage (list made by code)] | reporter round | built by code in dist/vertical.js
+control_run_as_sprite_menu | [RUN_AS_OPTION: Stage ¦ Sprite2 (list made by code)] | reporter round | built by code in dist/vertical.js
 control_start_as_clone | when I start as clone | hat | dist/vertical.js Msg.CONTROL_STARTASCLONE
 control_stop | stop [STOP_OPTION: all ¦ this script ¦ other scripts in sprite (list made by code)] | cap (changes with its mutation) | built by code in dist/vertical.js
 control_stop#other-state | stop [STOP_OPTION: all ¦ this script ¦ other scripts in sprite (list made by code)] | stack | same block after its extra button / mutation is used (3 parts, or a custom block with inputs)
 control_stop_sprite | stop (STOP_OPTION) | stack | built by code in dist/vertical.js
-control_stop_sprite_menu | [STOP_OPTION: Stage (list made by code)] | reporter round | built by code in dist/vertical.js
+control_stop_sprite_menu | [STOP_OPTION: Stage ¦ Sprite2 (list made by code)] | reporter round | built by code in dist/vertical.js
 control_switch | check (CONDITION) ‖ {stack} ‖ | stack | built by code in dist/vertical.js
 control_switch_default | check (CONDITION) ‖ {stack} ‖ otherwise ‖ {stack} ‖ | stack | built by code in dist/vertical.js
 control_throw_error | fail with message (ERROR) | cap | built by code in dist/vertical.js
@@ -116,16 +116,16 @@ looks_backdrops | [BACKDROP: backdrop1 ¦ next backdrop ¦ previous backdrop ¦ 
 looks_changeeffectby | change [EFFECT: color ¦ fisheye ¦ whirl ¦ pixelate ¦ mosaic ¦ brightness ¦ ghost ¦ saturation ¦ red ¦ green ¦ blue ¦ opaque ¦ horizontal shear ¦ vertical shear ¦ repeat X ¦ repeat Y] effect by (CHANGE) | stack | dist/vertical.js Msg.LOOKS_CHANGEEFFECTBY/SOUND_CHANGEEFFECTBY
 looks_changesizeby | change size by (CHANGE) | stack | dist/vertical.js Msg.LOOKS_CHANGESIZEBY
 looks_changeStretch | change stretch by x (X) y (Y) | stack | built by code in dist/vertical.js
-looks_changeVisibilityOfSprite_menu | [VISIBLE_OPTION: this sprite (list made by code)] | reporter round | built by code in dist/vertical.js
+looks_changeVisibilityOfSprite_menu | [VISIBLE_OPTION: this sprite ¦ Sprite2 (list made by code)] | reporter round | built by code in dist/vertical.js
 looks_changeVisibilityOfSpriteHide | hide (VISIBLE_OPTION) | stack | built by code in dist/vertical.js
 looks_changeVisibilityOfSpriteShow | show (VISIBLE_OPTION) | stack | built by code in dist/vertical.js
 looks_cleargraphiceffects | clear graphic effects | stack | dist/vertical.js Msg.LOOKS_CLEARGRAPHICEFFECTS
-looks_costume | [COSTUME: costume1 ¦ next costume ¦ previous costume ¦ random costume (list made by code)] | reporter round | built by code in dist/vertical.js
+looks_costume | [COSTUME: dot ¦ dot2 ¦ picture ¦ 7 ¦ 7 2 ¦ picture2 ¦ 7 3 ¦ next costume ¦ previous costume ¦ random costume (list made by code)] | reporter round | built by code in dist/vertical.js
 looks_costumenumbername | costume [NUMBER_NAME: # ¦ name] | reporter round | dist/vertical.js Msg.LOOKS_COSTUMENUMBERNAME
 looks_getEffectValue | [EFFECT: color ¦ fisheye ¦ whirl ¦ pixelate ¦ mosaic ¦ brightness ¦ ghost ¦ saturation ¦ red ¦ green ¦ blue ¦ opaque ¦ horizontal shear ¦ vertical shear ¦ repeat X ¦ repeat Y] effect | reporter round | built by code in dist/vertical.js
 looks_getinputofcostume | [INPUT: width ¦ height ¦ rotation center x ¦ rotation center y ¦ drawing mode ¦ file format] of (COSTUME) | reporter round | dist/vertical.js Msg.OPERATORS_MATHOP/SENSING_OF
 looks_getOtherSpriteVisible | (VISIBLE_OPTION) shown | reporter hexagon | built by code in dist/vertical.js
-looks_getOtherSpriteVisible_menu | [VISIBLE_OPTION: this sprite (list made by code)] | reporter round | built by code in dist/vertical.js
+looks_getOtherSpriteVisible_menu | [VISIBLE_OPTION: this sprite ¦ Sprite2 (list made by code)] | reporter round | built by code in dist/vertical.js
 looks_getSpriteVisible | shown | reporter hexagon | built by code in dist/vertical.js
 looks_goforwardbackwardlayers | go [FORWARD_BACKWARD: forward ¦ backward] (NUM) layers | stack | dist/vertical.js Msg.LOOKS_GOFORWARDBACKWARDLAYERS
 looks_goTargetLayer | go [FORWARD_BACKWARD: in front of ¦ behind] (VISIBLE_OPTION) | stack | built by code in dist/vertical.js
@@ -156,13 +156,13 @@ math_positive_number | [NUM] | reporter round | built by code in dist/vertical.j
 math_whole_number | [NUM] | reporter round | built by code in dist/vertical.js
 
 ### motion (26)
-motion_bounceoff_menu | [SPRITE: mouse-pointer (list made by code)] | reporter round | built by code in dist/vertical.js
+motion_bounceoff_menu | [SPRITE: mouse-pointer ¦ Sprite2 (list made by code)] | reporter round | built by code in dist/vertical.js
 motion_changebyxy | change by x (DX) y (DY) | stack | built by code in dist/vertical.js
 motion_changexby | change x by (DX) | stack | dist/vertical.js Msg.MOTION_CHANGEXBY
 motion_changeyby | change y by (DY) | stack | dist/vertical.js Msg.MOTION_CHANGEYBY
 motion_direction | direction | reporter round | dist/vertical.js Msg.MOTION_DIRECTION/SENSING_OF_DIRECTION
 motion_goto | go to (TO) | stack | dist/vertical.js Msg.MOTION_GOTO
-motion_goto_menu | [TO: random position ¦ mouse-pointer (list made by code)] | reporter round | built by code in dist/vertical.js
+motion_goto_menu | [TO: random position ¦ mouse-pointer ¦ Sprite2 (list made by code)] | reporter round | built by code in dist/vertical.js
 motion_gotoxy | go to x (X) y (Y) | stack | dist/vertical.js Msg.MOTION_GOTOXY
 motion_ifonedgebounce | bounce off camera edge | stack | dist/vertical.js Msg.MOTION_IFONEDGEBOUNCE
 motion_ifonspritebounce | bounce off (SPRITE) | stack | built by code in dist/vertical.js
@@ -171,7 +171,7 @@ motion_move_sprite_to_scene_side | move to camera [ALIGNMENT: ↙ ¦ ↓ ¦ ↘ 
 motion_movesteps | move (STEPS) steps | stack | dist/vertical.js Msg.MOTION_MOVESTEPS
 motion_pointindirection | point in direction (DIRECTION) | stack | dist/vertical.js Msg.MOTION_POINTINDIRECTION
 motion_pointtowards | point towards (TOWARDS) | stack | dist/vertical.js Msg.MOTION_POINTTOWARDS
-motion_pointtowards_menu | [TOWARDS: mouse-pointer ¦ random direction (list made by code)] | reporter round | built by code in dist/vertical.js
+motion_pointtowards_menu | [TOWARDS: mouse-pointer ¦ random direction ¦ Sprite2 (list made by code)] | reporter round | built by code in dist/vertical.js
 motion_pointtowardsxy | point towards x (X) y (Y) | stack | built by code in dist/vertical.js
 motion_setrotationstyle | set rotation style [STYLE: ↔ ¦ ↕ ¦ look at ¦ ⊘ ¦ ↻] | stack | dist/vertical.js Msg.MOTION_SETROTATIONSTYLE
 motion_setx | set x to (X) | stack | dist/vertical.js Msg.MOTION_SETX
@@ -279,14 +279,14 @@ sensing_deltatime | delta time | reporter round | dist/vertical.js Msg.SENSING_D
 sensing_directionTo | direction to (x2) (y2) from (x1) (y1) | reporter round | built by code in dist/vertical.js
 sensing_distanceto | distance to (DISTANCETOMENU) | reporter round | dist/vertical.js Msg.SENSING_DISTANCETO
 sensing_distanceTo | distance from (x1) (y1) to (x2) (y2) | reporter round | built by code in dist/vertical.js
-sensing_distancetomenu | [DISTANCETOMENU: mouse-pointer (list made by code)] | reporter round | built by code in dist/vertical.js
+sensing_distancetomenu | [DISTANCETOMENU: mouse-pointer ¦ Sprite2 (list made by code)] | reporter round | built by code in dist/vertical.js
 sensing_fingerdown | finger (FINGER_OPTION) down | reporter hexagon | built by code in dist/vertical.js
 sensing_fingeroptions | [FINGER_OPTION: 1 ¦ 2 ¦ 3 ¦ 4 ¦ 5] | reporter round | built by code in dist/vertical.js
 sensing_fingertapped | finger (FINGER_OPTION) tapped | reporter hexagon | built by code in dist/vertical.js
 sensing_fingerx | finger (FINGER_OPTION) x | reporter round | built by code in dist/vertical.js
 sensing_fingery | finger (FINGER_OPTION) y | reporter round | built by code in dist/vertical.js
 sensing_fps | fps | reporter round | dist/vertical.js Msg.SENSING_FPS
-sensing_fulltouchingobjectmenu | [FULLTOUCHINGOBJECTMENU: mouse-pointer ¦ edge ¦ this sprite (list made by code)] | reporter round | built by code in dist/vertical.js
+sensing_fulltouchingobjectmenu | [FULLTOUCHINGOBJECTMENU: mouse-pointer ¦ edge ¦ this sprite ¦ Sprite2 (list made by code)] | reporter round | built by code in dist/vertical.js
 sensing_getclipboard | clipboard item | reporter round | dist/vertical.js Msg.SENSING_CLIPBOARDITEM
 sensing_getdragmode | draggable | reporter hexagon | dist/vertical.js Msg.SENSING_SETDRAGMODE_DRAGGABLE
 sensing_getoperatingsystem | operating system | reporter round | built by code in dist/vertical.js
@@ -308,10 +308,10 @@ sensing_mousex | mouse x | reporter round | dist/vertical.js Msg.SENSING_MOUSEX
 sensing_mousey | mouse y | reporter round | dist/vertical.js Msg.SENSING_MOUSEY
 sensing_objecttouchingclonesprite | (FULLTOUCHINGOBJECTMENU) touching clone of (SPRITETOUCHINGOBJECTMENU) | reporter hexagon | built by code in dist/vertical.js
 sensing_objecttouchingobject | (FULLTOUCHINGOBJECTMENU) touching (SPRITETOUCHINGOBJECTMENU) | reporter hexagon | built by code in dist/vertical.js
-sensing_of | [PROPERTY: backdrop # ¦ backdrop name ¦ volume ¦ my variable (list made by code)] of (OBJECT) | reporter round | dist/vertical.js Msg.OPERATORS_MATHOP/SENSING_OF
-sensing_of_object_menu | [OBJECT: Stage (list made by code)] | reporter round | built by code in dist/vertical.js
+sensing_of | [PROPERTY: backdrop # ¦ backdrop name ¦ volume ¦ after ¦ ans ¦ b1 ¦ b2 ¦ b3 ¦ fired ¦ in0 ¦ in1 ¦ in2 ¦ in3 ¦ in4 ¦ in5 ¦ in6 ¦ in7 ¦ in8 ¦ in9 ¦ in10 ¦ in11 ¦ in12 ¦ in13 ¦ in14 ¦ in15 ¦ in16 ¦ in17 ¦ in18 ¦ in19 ¦ in20 ¦ in21 ¦ in22 ¦ in23 ¦ in24 ¦ in25 ¦ in26 ¦ in27 ¦ in28 ¦ in29 ¦ in30 (list made by code)] of (OBJECT) | reporter round | dist/vertical.js Msg.OPERATORS_MATHOP/SENSING_OF
+sensing_of_object_menu | [OBJECT: Stage ¦ Sprite2 (list made by code)] | reporter round | built by code in dist/vertical.js
 sensing_resettimer | reset timer | stack | dist/vertical.js Msg.SENSING_RESETTIMER
-sensing_set_of | set [PROPERTY: backdrop ¦ volume ¦ my variable (list made by code)] of (OBJECT) to (VALUE) | stack | built by code in dist/vertical.js
+sensing_set_of | set [PROPERTY: backdrop ¦ volume ¦ after ¦ ans ¦ b1 ¦ b2 ¦ b3 ¦ fired ¦ in0 ¦ in1 ¦ in2 ¦ in3 ¦ in4 ¦ in5 ¦ in6 ¦ in7 ¦ in8 ¦ in9 ¦ in10 ¦ in11 ¦ in12 ¦ in13 ¦ in14 ¦ in15 ¦ in16 ¦ in17 ¦ in18 ¦ in19 ¦ in20 ¦ in21 ¦ in22 ¦ in23 ¦ in24 ¦ in25 ¦ in26 ¦ in27 ¦ in28 ¦ in29 ¦ in30 ¦ in31 (list made by code)] of (OBJECT) to (VALUE) | stack | built by code in dist/vertical.js
 sensing_setclipboard | copy (ITEM) to clipboard | stack | dist/vertical.js Msg.SENSING_ADDTOCLIPBOARD
 sensing_setdragmode | set drag mode [DRAG_MODE: draggable ¦ not draggable] | stack | dist/vertical.js Msg.SENSING_SETDRAGMODE
 sensing_sethitbox | hitbox [HITBOX: on ¦ off] | stack | dist/vertical.js Msg.SENSING_SETHITBOX
@@ -320,8 +320,8 @@ sensing_thing_is_number | (TEXT1) is number | reporter hexagon | built by code i
 sensing_thing_is_text | (TEXT1) is text | reporter hexagon | built by code in dist/vertical.js
 sensing_timer | timer | reporter round | dist/vertical.js Msg.EVENT_WHENGREATERTHAN_TIMER/SENSING_TIMER
 sensing_touchingobject | touching (TOUCHINGOBJECTMENU) | reporter hexagon | dist/vertical.js Msg.SENSING_TOUCHINGOBJECT
-sensing_touchingobjectmenu | [TOUCHINGOBJECTMENU: mouse-pointer ¦ edge (list made by code)] | reporter round | built by code in dist/vertical.js
-sensing_touchingobjectmenusprites | [SPRITETOUCHINGOBJECTMENU: this sprite (list made by code)] | reporter round | built by code in dist/vertical.js
+sensing_touchingobjectmenu | [TOUCHINGOBJECTMENU: mouse-pointer ¦ edge ¦ Sprite2 (list made by code)] | reporter round | built by code in dist/vertical.js
+sensing_touchingobjectmenusprites | [SPRITETOUCHINGOBJECTMENU: this sprite ¦ Sprite2 (list made by code)] | reporter round | built by code in dist/vertical.js
 sensing_touchingrect | touching rectangle x1 (X1) y1 (Y1) x2 (X2) y2 (Y2) | reporter hexagon | dist/vertical.js Msg.SENSING_TOUCHINGRECT
 sensing_touchingxy | touching x (X) y (Y) | reporter hexagon | dist/vertical.js Msg.SENSING_TOUCHINGXY
 
@@ -340,7 +340,7 @@ sound_playuntildone | play sound (SOUND_MENU) and wait | stack | dist/vertical.j
 sound_set_stop_fadeout_to | set fade out to (VALUE) seconds on (SOUND_MENU) | stack | built by code in dist/vertical.js
 sound_seteffectto | set [EFFECT: pitch ¦ pan left/right] effect to (VALUE) | stack | dist/vertical.js Msg.LOOKS_SETEFFECTTO/SOUND_SETEFFECTO
 sound_setvolumeto | set volume to (VOLUME) % | stack | dist/vertical.js Msg.SOUND_SETVOLUMETO
-sound_sounds_menu | [SOUND_MENU: Squawk ¦ record... (list made by code)] | reporter round | built by code in dist/vertical.js
+sound_sounds_menu | [SOUND_MENU: sound ¦ abc ¦ abc2 ¦ sound2 ¦ abc3 ¦ record... (list made by code)] | reporter round | built by code in dist/vertical.js
 sound_stop | stop sound (SOUND_MENU) | stack | built by code in dist/vertical.js
 sound_stopallsounds | stop all sounds | stack | dist/vertical.js Msg.SOUND_STOPALLSOUNDS
 sound_volume | volume | reporter round | dist/vertical.js Msg.SENSING_OF_VOLUME/SOUND_VOLUME
