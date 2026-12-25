@@ -3,6 +3,18 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 530 (section 510): online and website parts removed
+- Step 2 of 5 of the leftovers request (exception: five tweaks in one conversation). Removed, checked for readers first: see details 510. Notes that were wrong: no username block exists in the VM (only CloudLink's own names), so all username state went; the username window was only reachable from unused parts; tw-project-meta-fetcher never fetched; canSave / canShare / canRemix were always false, so the online saver and its messages never ran.
+- Also removed: tests that opened the deleted player page with Selenium (they could not run), Sentry crash reporting, the 1,850 texts nothing named.
+- Tutorials: decks were empty and nothing opened the library; removed with their reducer.
+- The first load came from the router of tw-state-manager (setProjectId 0); now project-fetcher asks for the new project itself. The address no longer changes with full screen.
+- Bug found: with ?project_url= (Explorer) pmNewProject was set too, so a file without own settings opened at 60 FPS, 1920x1080. Shown by reading the old condition (FETCHING_NEW_DEFAULT, id 0); after the change a file without settings opens with 30 FPS, 480x360.
+- Bug found: the credits page (not linked) loaded 201 pictures from blocked or remote sites; now names only, GitHub links.
+- Shared: page theme of addon settings and credits in pm-page-theme.js.
+- Extension check: could reach extensions through isCloud / ioDevices.cloud / createVariable; only SPscenes, timers and Monitors+ used them, adapted; block-eq compared every extension.
+- Proof: ui-smoke 19 of 19; a "☁ high score" slider in a normal and a protected HTML game sets the variable; export-strip-check same settings in editor, reload, normal, protected; verify-compiler s510: regress 0 verdicts changed (timer on and off), block-eq 1,374 page jobs, 472 blocks identical in every mode, one differs (canvas effects "set border", which also differed between runs of the same code in s508 and s512). The comparison with older references differs only where section 509 added a tile map block and so shifted the test inputs of the blocks after it.
+- Not tested: Windows exe game (no packager or engine start change), other languages' menus by eye.
+
 ### Session 529 — Bounce off sprites, tile maps and the camera's edge (2026-12-25)
 - Asked: roadmap idea 46 "Bounce by hitbox": replace "if on edge, bounce", "if touching sprite, bounce", "if touching x y, bounce", "move to stage side".
 - Wrong or incomplete in the idea: the edge bounce already worked through the camera since section 427; the sprite and x y bounces used a touching point and the hitbox's box, never the stage edge; only "move to stage" used the fixed stage.
