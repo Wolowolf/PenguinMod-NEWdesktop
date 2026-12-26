@@ -15,10 +15,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 536 (section 516): commands snap by their top edge, reporters are easy to replace (2026-12-26)
-- Asked: with three screenshots: a long list level with the top of a C block was marked inside or below it; a reporter with inputs could hardly be replaced by another.
-- Changed: `src/lib/pm-drop-target.js` — a command goes to the gap nearest its own top edge, wherever it is held; a reporter is replaced by aiming at its words or either end, or at the command's text when no input is free. Reverse: revert the section 516 commit.
-- Verified: 72 of 72 real mouse drags land right, all three screenshots rebuilt, undo / redo, custom blocks · Not verified: touch screens.
+### Session 537 (section 517): "set canvas border" no longer resizes the stage picture (2026-12-26)
+- Asked: find and fix the cause of the known issues with "set canvas border" (its page test differed between any two runs).
+- Changed: `src/containers/stage.jsx` — the picture's size follows the stage's box, not the canvas inside its border; `theshovelcanvaseffects.js` — a negative width counts as 0; test tool `page-eq-page.js` — every job starts with cleared canvas effects and picture size. Reverse: revert the two section 517 commits.
+- Verified: picture size stays the same with any border, render size kept, full screen and stage size changes still followed; page test 3 modes the same, two runs the same · Not verified: the full page test of every extension, a packaged game.
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)

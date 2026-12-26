@@ -3,6 +3,16 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 537 (section 517): "set canvas border" no longer resizes the stage picture (2026-12-26)
+- Asked: find and fix the cause of the known issues with "set canvas border" (its page test differed between any two runs).
+- Cause: the canvas is laid out border-box, so a border shrinks its content box. The stage's ResizeObserver (section 412) watched that content box and resized the WebGL picture after the next layout. Measured before: 5 px border 672x378 -> 658x364 a frame later (unchanged right after the block); "set canvas render size" 100x100, then a 20 px border: 616x322. So the page test's picture depended on whether a layout came before the snapshot. Second cause, in the test tool: its reset put back only the style attribute, not the extension's own values or the picture size (1x1 after "set canvas render size"), which leaked into the next jobs.
+- Changed: `src/containers/stage.jsx` watches the stage's box; `theshovelcanvaseffects.js` width at least 0 (before: -5 kept the old 20 px border on screen); `bench\page-eq-page.js` reset clears the canvas effects and restores the picture size.
+- Effect: with a border the full-size picture is scaled into the space inside it (up to now it was drawn again at the smaller size in the editor), as packaged games already do by their code (`scaffolding.js` relayout); nothing is resized when a border is animated.
+- Extensions: only the time and reason of a stage picture resize changed, no block can stop working.
+- Verified: 5 / 0-19 animated (0 resizes in 40 frames) / 20 dotted / -5 / 1000 / text width: picture size unchanged; render size 100x100 kept; stage size 400x300 and back, full screen and back followed; screenshot; eslint; block-eq auto s537 new vs old and vs s535 0 differ; page test 7 blocks the same in new, guarded, old; second run with Simple 3D and SPsoundWaves after it: 69 blocks the same in every mode, the 20 Canvas Effects jobs the same as in the first run, no 1x1 pictures in the others. Against s535ref-page all 20 jobs differ (that run was after 52 other extensions and with the old reset).
+- Not verified: the full page test of every extension, a packaged game. The next full page test differs from older references where canvas effects used to leak.
+- Result after build: assumed working
+
 ### Session 536 (section 516): commands snap by their top edge, reporters are easy to replace (2026-12-26)
 - Asked: with three screenshots after section 514: a long list level with the block inside a repeat was marked under the repeat; one level with the top of a forever was marked inside it; a reporter held at its far left could not replace a sum by aiming at the sum's start.
 - Cause: section 514 used the cursor's height for commands, so a block held low counted half a row or more too low; a reporter was only replaced when it had no free input that fits.
