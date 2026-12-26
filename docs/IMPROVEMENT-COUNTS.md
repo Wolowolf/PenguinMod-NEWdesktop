@@ -4,12 +4,12 @@
 |---|---|---|
 | Full feature rethinking | rethinks | 26 |
 | New features | features | 46 |
-| Bugfixes | bugfixes | 151 |
+| Bugfixes | bugfixes | 152 |
 | Optimizations | optimizations | 70 |
-| QOL improvements | qol | 51 |
+| QOL improvements | qol | 52 |
 | Cleanups | cleanups | 52 |
 | Security measures | security | 13 |
-| all improvements | total | 409 |
+| all improvements | total | 411 |
 
 Big numbers behind single entries (for the trailer): about 200 extensions, more than 170 duplicate blocks and 35 languages removed; more than 1,500 extension blocks called directly.
 
@@ -259,6 +259,7 @@ In brackets: a plain number is the section (`docs/SECTIONS.md`), `S<n>` the entr
 - **Canvas border changed the stage picture** (canvas-border-fix): "Set canvas border" resized the picture a moment later and undid "set canvas render size".
 - **Negative canvas border width** (canvas-border-fix): It left the old border on screen; now it means no border.
 - **Tooltip error on icons** (drop-small-zoom): Moving the mouse over the trash can icon in the code area no longer causes a hidden error.
+- **Pen+ list of shaders** (menu-action-entries): the block that lists all shaders gives an empty list when there are none, instead of a shader called "none yet"
 
 ## Optimizations
 
@@ -386,6 +387,7 @@ In brackets: a plain number is the section (`docs/SECTIONS.md`), `S<n>` the entr
 - **Extension blocks without a repeated icon** (417): Shorter blocks.
 - **The app is called 2D Cure** (name-2d-cure): New name in the app, its windows, shortcuts, installer, packager and exported games; installed copies update to it by themselves
 - **Menus open by hovering** (flyout-menus-hover): Menus in blocks open under the mouse, use the whole screen height and only show a search bar when they are too long.
+- **Block menus list only real choices** (menu-action-entries): No "rename", "delete" or "record..." among the names; "New message" and hints of empty menus are bold and underlined
 
 ## Cleanups
 

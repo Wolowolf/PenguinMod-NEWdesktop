@@ -3,6 +3,15 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 545 — block menus without action entries (section 525) (2026-12-27)
+- Asked: which menu entries are no real choice; then keep only "New message" and the texts of empty menus, and make them stand out by being bold and underlined.
+- Reading: "New message" is emphasized too; the example names "walk", "list" and "parameter name" count as texts of empty menus. All menu entries were already bold (700), so these use 800, the heaviest cut of the app's font.
+- Changed: see section 525 in `docs/SECTIONS-details.md`.
+- Verified in the test app: `bench\menu-actions.mjs` (new) all ok: variable, list, for each, sound and timer menus hold only names, "New message" emphasized and still opens its prompt, 11 empty extension menus show their hint emphasized, rename and delete in the right-click menu of variable, list and timer. Equality test of the 7 changed extensions against the same tests on the code without the change (label s525ctl): 612 jobs, only Pen+'s list of all shaders differs (5 jobs, the intended fix); page test 454 jobs, 0 differ. `auto` was limited with ONLY to these extensions, because the change in `extension-manager.js` only touches how the editor shows menu items.
+- Not verified: display scales other than 140 %.
+- Bug fixed: Pen+'s list of all shaders answered ["none yet"] when there were none (the menu text leaked into the block), now [] like its list of render textures.
+- Result after build: assumed working
+
 ### Session 544 (section 524): block menus open by hovering (2026-12-26)
 - Asked: menus in blocks open on hover and close at once on leaving (not when going to the list), a click closes until the next click or visit; hovering a menu in the palette no longer closes the palette; lists open all the way down, or all the way up when there is more room; scrollbar only when still too long; search bar only with the scrollbar, as wide as the longest item and as high as an item; half the padding.
 - Reading: "flyout block menus" = the menus of blocks everywhere (code area and palette), as "flyout menu" was used in Session 409. "All the way up" stops under the window's title bar (window buttons, dragging the window). Menu bar and right-click menus keep 8 px.
