@@ -4,12 +4,12 @@
 |---|---|---|
 | Full feature rethinking | rethinks | 26 |
 | New features | features | 46 |
-| Bugfixes | bugfixes | 148 |
+| Bugfixes | bugfixes | 150 |
 | Optimizations | optimizations | 70 |
 | QOL improvements | qol | 50 |
 | Cleanups | cleanups | 52 |
 | Security measures | security | 13 |
-| all improvements | total | 405 |
+| all improvements | total | 407 |
 
 Big numbers behind single entries (for the trailer): about 200 extensions, more than 170 duplicate blocks and 35 languages removed; more than 1,500 extension blocks called directly.
 
@@ -256,6 +256,8 @@ In brackets: a plain number is the section (`docs/SECTIONS.md`), `S<n>` the entr
 - **Projects opened from Explorer keep their speed and size** (remove-online-parts): A project without own settings opened by double click ran at 60 FPS in 1920x1080; it now keeps its own
 - **Games with a missing picture start** (old-formats-and-targets): A game whose project lacked a picture or sound file stopped with an error page; the picture now shows as a question mark, as in the editor
 - **Image toasts show a picture from the start** (leftovers-search): The block's default picture came from a website the app blocks; it now uses the built-in example picture
+- **Canvas border changed the stage picture** (canvas-border-fix): "Set canvas border" resized the picture a moment later and undid "set canvas render size".
+- **Negative canvas border width** (canvas-border-fix): It left the old border on screen; now it means no border.
 
 ## Optimizations
 
