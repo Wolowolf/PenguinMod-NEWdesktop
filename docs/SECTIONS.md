@@ -507,3 +507,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 515 compiled scripts without their own copy, comments and unused helpers: projects compile about twice as fast (VM, Packager)
 - 516 commands snap by their own top edge wherever held; reporters replaced by aiming at their words or ends (GUI)
 - 517 a canvas border no longer resizes the stage picture or undoes the render size; negative width = 0 (GUI, VM)
+- 518 reporters go only into the input under the cursor, else replace the reporter there; end blocks replace end blocks (GUI)
