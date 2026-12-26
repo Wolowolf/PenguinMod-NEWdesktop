@@ -586,3 +586,11 @@ How many ticks `stepThreads` may run between two reads of its clock. **Turbo mod
 - Only looptick is clearly above the noise in ScratchBench (whole runs of one limit differ by up to 4%).
 - Turning heavy at a third of the frame (2.1 ms per round), worst: limit 1 26.3, 8 26.6, 16 32.0, 32 62.2, 64 115.0 ms.
 - At 60 FPS (work time 12.5 ms, 2.1 ms per round, turning heavy at 85%), median / worst: limit 1 14.0 / 14.8, 8 19.5 / 24.5, 64 55.1 / 103.2 ms.
+
+## Compiled scripts without what only people need (Session 535, section 515)
+
+- **Compiling every script** (outside the app, Electron 44, warp timer on, old and new engine in turn, 3 runs of 4 loads each; first load / fourth load): saga (1,325 scripts) 222 to 240 → 103 to 105 ms / 182 to 186 → 71 to 78 ms, about 2.2 to 2.5 times as fast; ScratchBench (85 long scripts) 153 to 158 → 145 to 156 ms / 84 to 91 → 78 to 80 ms, near the spread.
+- **Text handed to the JavaScript engine:** saga 8.5 → 1.8 MB, ScratchBench 0.87 → 0.57 MB.
+- **Running scripts:** 37 ScratchBench tests, old against new, 2 runs each: 1.00 times (geometric mean), every checksum the same.
+- **Where it came from** (saga): the copy of the script for the console 1.2 MB, comments and indentation 1.4 MB, helpers the script does not use the rest (the biggest part: `get` was found in "target", so every script carried it).
+- **Tried and dropped (same session):** `var` instead of `let` / `const` in compiled scripts 1.00 (timer on) and 1.01 times (off); a hand-written number search in lists: same answers, no faster; `--max-inlined-bytecode-size-cumulative=4000`: 1.01 to 1.02 times overall, list_search 1.3, app_ast 0.79 to 0.89; 2000: unreliable numbers.

@@ -15,11 +15,12 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 534 (section 514): a dragged block lands where the cursor points (2026-12-26)
-- Asked: better placing of blocks (wrong input chosen, odd gaps); then "Build it with the bar".
-- Changed: new `src/lib/pm-drop-target.js` replaces the block library's search by the block's corner. Reporters: input under the cursor. Commands: upper / lower half of the block under the cursor. A bar or outline on top marks the target; no ghost block, nothing moves while aiming. Addon "Extend wrapped C blocks" removed. Reverse: revert the three section 514 commits.
-- Verified: 58 of 58 real mouse drags land right, undo / redo, palette delete, cancelled drag, custom blocks, My Blocks+, line thickness equal at 5 display scales x 3 zooms · Not verified: touch screens; how it feels in long use.
-- Result after build: assumed working
+### Session 535 (section 515): leaner compiled scripts (2026-12-26)
+- Asked: compiled code need not be readable, only fast: can anything be improved? Then "Build the clean-up".
+- Changed: compiled scripts no longer hold a copy of themselves, comments, indentation or helper functions they do not use; 8 dead helpers removed (VM); the packager's own cutter removed (Packager). Reverse: revert the pull request.
+- Verified: saga (1,325 scripts) compiles in about 105 instead of 230 ms at first load, code text 8.5 → 1.8 MB; scripts run as fast as before; block answers, regression projects, random programs, an HTML export and protected scripts the same; a crashing script still shows its error and its code · Not verified: a Windows export (same scripts).
+- Studied, not worth it: `docs/BENCH-BASELINE.md` "Compiled scripts without what only people need".
+Result after build: assumed working.
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
 
