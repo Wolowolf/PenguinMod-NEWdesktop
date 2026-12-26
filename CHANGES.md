@@ -15,12 +15,11 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 535 (section 515): leaner compiled scripts (2026-12-26)
-- Asked: compiled code need not be readable, only fast: can anything be improved? Then "Build the clean-up".
-- Changed: compiled scripts no longer hold a copy of themselves, comments, indentation or helper functions they do not use; 8 dead helpers removed (VM); the packager's own cutter removed (Packager). Reverse: revert the pull request.
-- Verified: saga (1,325 scripts) compiles in about 105 instead of 230 ms at first load, code text 8.5 → 1.8 MB; scripts run as fast as before; block answers, regression projects, random programs, an HTML export and protected scripts the same; a crashing script still shows its error and its code · Not verified: a Windows export (same scripts).
-- Studied, not worth it: `docs/BENCH-BASELINE.md` "Compiled scripts without what only people need".
-Result after build: assumed working.
+### Session 536 (section 516): commands snap by their top edge, reporters are easy to replace (2026-12-26)
+- Asked: with three screenshots: a long list level with the top of a C block was marked inside or below it; a reporter with inputs could hardly be replaced by another.
+- Changed: `src/lib/pm-drop-target.js` — a command goes to the gap nearest its own top edge, wherever it is held; a reporter is replaced by aiming at its words or either end, or at the command's text when no input is free. Reverse: revert the section 516 commit.
+- Verified: 72 of 72 real mouse drags land right, all three screenshots rebuilt, undo / redo, custom blocks · Not verified: touch screens.
+- Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
 

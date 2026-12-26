@@ -505,3 +505,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 513 last leftovers: original library lists, PenguinMod library loading, website scripts, WebView Mac source removed (GUI, VM, Packager)
 - 514 a dragged block lands where the cursor points; bar or outline over everything instead of ghost blocks (GUI, Blocks, VM)
 - 515 compiled scripts without their own copy, comments and unused helpers: projects compile about twice as fast (VM, Packager)
+- 516 commands snap by their own top edge wherever held; reporters replaced by aiming at their words or ends (GUI)

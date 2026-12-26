@@ -3,6 +3,14 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 536 (section 516): commands snap by their top edge, reporters are easy to replace (2026-12-26)
+- Asked: with three screenshots after section 514: a long list level with the block inside a repeat was marked under the repeat; one level with the top of a forever was marked inside it; a reporter held at its far left could not replace a sum by aiming at the sum's start.
+- Cause: section 514 used the cursor's height for commands, so a block held low counted half a row or more too low; a reporter was only replaced when it had no free input that fits.
+- Changed: see section 516 in `docs/SECTIONS-details.md`. First try, the middle of the dragged block's top row, still marked the inside of the forever in the second screenshot (the middle is half a row below the edge); the top edge itself is the nearest gap. Stickiness 3 to 2 px, because at a small zoom 3 px was almost half of half a row.
+- Verified in the test app: `bench\drop-check.mjs` 72 of 72, now also a long list on and in C blocks held at 10, 50 and 95 % of its first block, a sum replaced by its start, end, sign and from the command's word, its first input still reachable; up and down differ on 16 of 82 px (stickiness only); undo, redo, palette, cancelled drag, define block, custom blocks with My Blocks+.
+- Not verified: touch screens.
+- Result after build: assumed working
+
 ### Session 535 (section 515): leaner compiled scripts (2026-12-26)
 - Asked: the compiled JavaScript need not be readable, it must be fast: can anything be improved? Study first, then "Build the clean-up".
 - Study: `docs/BENCH-BASELINE.md` "Compiled scripts without what only people need". The generated code itself gains nothing from `var`, a hand-written number search or a higher inlining limit. The editor and packager builds are translated for browsers of 2018 (`.browserslistrc`: Chrome 70, Safari 12, Edge 18); the slow translated forms are rare in per-frame code (read, not measured).
