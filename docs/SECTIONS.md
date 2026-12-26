@@ -509,3 +509,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 517 a canvas border no longer resizes the stage picture or undoes the render size; negative width = 0 (GUI, VM)
 - 518 reporters go only into the input under the cursor, else replace the reporter there; end blocks replace end blocks (GUI)
 - 519 drop stickiness at most a tenth of a row (small zooms); no tooltip error on icons (GUI, Blocks)
+- 520 forgiving margins around inputs and reporters, mark holds on, box around a replaced end block, lazy drop search (GUI)

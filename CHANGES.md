@@ -15,10 +15,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 539 (section 519): exact drops at small zooms, tooltip error (2026-12-26)
-- Asked: run all drags at the smallest, a middle and the largest zoom; then fix both things that showed up.
-- Changed: the 2 pixel anti-flicker margin is at most a tenth of a row; the mouse on an icon without a tooltip (trash can) gives no error. Reverse: revert the two section 519 commits.
-- Verified: all drags right at zoom 0.36 (81), 0.71 (85), 1.43 (82), 2.86 (81), no page errors · Not verified: touch screens.
+### Session 540 (section 520): forgiving margins for reporters, box around a replaced end block, lazy search (2026-12-26)
+- Asked: placing reporters felt too precise: bigger margins and a mark that holds on; the whole line counts only when the dragged reporter covers an input or its margin; plain rectangle around a replaced end block; check only what is needed.
+- Changed: `src/lib/pm-drop-target.js`. Reverse: revert the section 520 commit.
+- Verified: 90 real mouse drags land right, also at the smallest and at double zoom; search 0.8 → 0.01 ms with 9000 blocks; undo / redo, custom blocks · Not verified: touch screens.
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
