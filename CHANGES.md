@@ -15,11 +15,11 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 545 — block menus without action entries (section 525) (2026-12-27)
-- Asked: of the menu entries that are no real choice keep only "New message" and the texts of empty menus, bold and underlined.
-- Changed: Blocks, VM (7 extensions' menus), GUI (section 525). Rename/delete stay in the palette's right-click menu, recording in the Sounds tab. Bug fixed: Pen+'s list of all shaders said ["none yet"] without shaders, now []. Reverse: revert the three section 525 commits.
-- Verified: `bench\menu-actions.mjs` all ok, equality test of the 7 extensions · Not verified: display scales other than 140 %.
-- Result after build: assumed working
+### Session 546 — shorter CLAUDE.md, same rules (2026-12-27)
+- Asked: make the always-loaded rules smaller while keeping every rule: first reword and group, then move rarely needed details to docs.
+- Changed: `CLAUDE.md` 27.4 → 19.2 KB; `docs/PROCEDURES.md` new parts "Finish file", "Local test details", "npm packages"; `docs/EXTENSION-RISKS.md` (name of the rule). New rule: new rules at most 200 characters, details in `docs/`. Reverse: revert this commit.
+- Verified: every old rule matched to its new text, no named docs heading missing · Not verified: how well the shorter version is followed in a real tweak.
+- Result after build: n/a, .md only, no build
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
 
