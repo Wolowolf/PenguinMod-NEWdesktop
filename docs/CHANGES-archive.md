@@ -3,6 +3,14 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 542 (section 522): a reporter goes into an input it covers (2026-12-26)
+- Asked: change rule 4 for reporters ("otherwise: nothing is marked") to "if the reporter covers any part of an input".
+- Reading: only free inputs count, the one closest to the cursor wins, inputs it does not fit are skipped, and the cursor may be beside the script. A cursor directly on an input that does not fit still marks nothing.
+- Changed: see section 522 in `docs/SECTIONS-details.md`.
+- Verified in the test app: `bench\drop-check.mjs` 103 of 103 at the usual zoom, 97 of 97 at 0.357, 100 of 100 at 1.429, all of the drags possible at 2.857 (some spots are outside the window there); no page errors; search with 9000 blocks in 300 scripts 0.01 to 0.03 ms.
+- Not verified: touch screens.
+- Result after build: assumed working
+
 ### Session 541 (section 521): a hat dropped on a hat replaces it (2026-12-26)
 - Asked: hats replaceable just like end blocks, square outline but with the top of the hat's shape.
 - Changed: see section 521 in `docs/SECTIONS-details.md`. Decisions: a hat without blocks below it is not replaced (nothing would connect, like an end block with nothing above it); a hat script that ends with an end block marks nothing on a hat; a dragged hat with blocks puts those blocks above the old script's blocks; define blocks count as hats.
