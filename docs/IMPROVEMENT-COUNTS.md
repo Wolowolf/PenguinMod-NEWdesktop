@@ -2,14 +2,14 @@
 
 | On screen | Name in `== counts` | Total |
 |---|---|---|
-| Full feature rethinking | rethinks | 25 |
+| Full feature rethinking | rethinks | 26 |
 | New features | features | 46 |
 | Bugfixes | bugfixes | 148 |
 | Optimizations | optimizations | 69 |
 | QOL improvements | qol | 50 |
 | Cleanups | cleanups | 52 |
 | Security measures | security | 13 |
-| all improvements | total | 403 |
+| all improvements | total | 404 |
 
 Big numbers behind single entries (for the trailer): about 200 extensions, more than 170 duplicate blocks and 35 languages removed; more than 1,500 extension blocks called directly.
 
@@ -55,6 +55,7 @@ In brackets: a plain number is the section (`docs/SECTIONS.md`), `S<n>` the entr
 - **Own project format** (326): Projects are .2DC files that open with a double click.
 - **Editor-only app with its own updates** (S5): A pure editor without a home page, which updates itself.
 - **Bouncing by hitbox** (bounce-by-hitbox): Sprites bounce off other sprites, tile maps, slopes and the camera's edge at the right angle, anywhere in a big world.
+- **Placing blocks** (drop-by-cursor): A dragged block lands exactly where the cursor points, marked by a bright line, and nothing moves while you aim.
 
 ## New features
 

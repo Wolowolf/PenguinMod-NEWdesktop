@@ -101,7 +101,7 @@ event_broadcast | broadcast (BROADCAST_INPUT) | stack | dist/vertical.js Msg.EVE
 event_broadcast_menu | ? | reporter round | built by code in dist/vertical.js
 event_broadcastandwait | broadcast (BROADCAST_INPUT) and wait | stack | dist/vertical.js Msg.EVENT_BROADCASTANDWAIT
 event_whenanything | when (ANYTHING) | hat | dist/vertical.js Msg.EVENT_WHENANYTHING
-event_whenbackdropswitchesto | when backdrop switches to [BACKDROP: c (list made by code)] | hat | dist/vertical.js Msg.EVENT_WHENBACKDROPSWITCHESTO
+event_whenbackdropswitchesto | when backdrop switches to [BACKDROP: backdrop1 (list made by code)] | hat | dist/vertical.js Msg.EVENT_WHENBACKDROPSWITCHESTO
 event_whenbroadcastreceived | when I receive ? | hat | dist/vertical.js Msg.EVENT_WHENBROADCASTRECEIVED
 event_whenflagclicked | when <blue-flag> clicked | hat | dist/vertical.js Msg.EVENT_WHENFLAGCLICKED
 event_whengreaterthan | when [WHENGREATERTHANMENU: volume heard ¦ timer] > (VALUE) | hat | dist/vertical.js Msg.EVENT_WHENGREATERTHAN
@@ -112,7 +112,7 @@ event_whenthisspriteclicked | when this sprite clicked | hat | dist/vertical.js 
 
 ### looks (36)
 looks_backdropnumbername | backdrop [NUMBER_NAME: # ¦ name] | reporter round | dist/vertical.js Msg.LOOKS_BACKDROPNUMBERNAME
-looks_backdrops | [BACKDROP: c ¦ next backdrop ¦ previous backdrop ¦ random backdrop (list made by code)] | reporter round | built by code in dist/vertical.js
+looks_backdrops | [BACKDROP: backdrop1 ¦ next backdrop ¦ previous backdrop ¦ random backdrop (list made by code)] | reporter round | built by code in dist/vertical.js
 looks_changeeffectby | change [EFFECT: color ¦ fisheye ¦ whirl ¦ pixelate ¦ mosaic ¦ brightness ¦ ghost ¦ saturation ¦ red ¦ green ¦ blue ¦ opaque ¦ horizontal shear ¦ vertical shear ¦ repeat X ¦ repeat Y] effect by (CHANGE) | stack | dist/vertical.js Msg.LOOKS_CHANGEEFFECTBY/SOUND_CHANGEEFFECTBY
 looks_changesizeby | change size by (CHANGE) | stack | dist/vertical.js Msg.LOOKS_CHANGESIZEBY
 looks_changeStretch | change stretch by x (X) y (Y) | stack | built by code in dist/vertical.js
@@ -120,7 +120,7 @@ looks_changeVisibilityOfSprite_menu | [VISIBLE_OPTION: this sprite (list made by
 looks_changeVisibilityOfSpriteHide | hide (VISIBLE_OPTION) | stack | built by code in dist/vertical.js
 looks_changeVisibilityOfSpriteShow | show (VISIBLE_OPTION) | stack | built by code in dist/vertical.js
 looks_cleargraphiceffects | clear graphic effects | stack | dist/vertical.js Msg.LOOKS_CLEARGRAPHICEFFECTS
-looks_costume | [COSTUME: c ¦ next costume ¦ previous costume ¦ random costume (list made by code)] | reporter round | built by code in dist/vertical.js
+looks_costume | [COSTUME: costume1 ¦ next costume ¦ previous costume ¦ random costume (list made by code)] | reporter round | built by code in dist/vertical.js
 looks_costumenumbername | costume [NUMBER_NAME: # ¦ name] | reporter round | dist/vertical.js Msg.LOOKS_COSTUMENUMBERNAME
 looks_getEffectValue | [EFFECT: color ¦ fisheye ¦ whirl ¦ pixelate ¦ mosaic ¦ brightness ¦ ghost ¦ saturation ¦ red ¦ green ¦ blue ¦ opaque ¦ horizontal shear ¦ vertical shear ¦ repeat X ¦ repeat Y] effect | reporter round | built by code in dist/vertical.js
 looks_getinputofcostume | [INPUT: width ¦ height ¦ rotation center x ¦ rotation center y ¦ drawing mode ¦ file format] of (COSTUME) | reporter round | dist/vertical.js Msg.OPERATORS_MATHOP/SENSING_OF
@@ -308,10 +308,10 @@ sensing_mousex | mouse x | reporter round | dist/vertical.js Msg.SENSING_MOUSEX
 sensing_mousey | mouse y | reporter round | dist/vertical.js Msg.SENSING_MOUSEY
 sensing_objecttouchingclonesprite | (FULLTOUCHINGOBJECTMENU) touching clone of (SPRITETOUCHINGOBJECTMENU) | reporter hexagon | built by code in dist/vertical.js
 sensing_objecttouchingobject | (FULLTOUCHINGOBJECTMENU) touching (SPRITETOUCHINGOBJECTMENU) | reporter hexagon | built by code in dist/vertical.js
-sensing_of | [PROPERTY: backdrop # ¦ backdrop name ¦ volume ¦ clones ¦ n ¦ posx (list made by code)] of (OBJECT) | reporter round | dist/vertical.js Msg.OPERATORS_MATHOP/SENSING_OF
+sensing_of | [PROPERTY: backdrop # ¦ backdrop name ¦ volume ¦ my variable (list made by code)] of (OBJECT) | reporter round | dist/vertical.js Msg.OPERATORS_MATHOP/SENSING_OF
 sensing_of_object_menu | [OBJECT: Stage (list made by code)] | reporter round | built by code in dist/vertical.js
 sensing_resettimer | reset timer | stack | dist/vertical.js Msg.SENSING_RESETTIMER
-sensing_set_of | set [PROPERTY: backdrop ¦ volume ¦ clones ¦ n ¦ posx (list made by code)] of (OBJECT) to (VALUE) | stack | built by code in dist/vertical.js
+sensing_set_of | set [PROPERTY: backdrop ¦ volume ¦ my variable (list made by code)] of (OBJECT) to (VALUE) | stack | built by code in dist/vertical.js
 sensing_setclipboard | copy (ITEM) to clipboard | stack | dist/vertical.js Msg.SENSING_ADDTOCLIPBOARD
 sensing_setdragmode | set drag mode [DRAG_MODE: draggable ¦ not draggable] | stack | dist/vertical.js Msg.SENSING_SETDRAGMODE
 sensing_sethitbox | hitbox [HITBOX: on ¦ off] | stack | dist/vertical.js Msg.SENSING_SETHITBOX
@@ -340,7 +340,7 @@ sound_playuntildone | play sound (SOUND_MENU) and wait | stack | dist/vertical.j
 sound_set_stop_fadeout_to | set fade out to (VALUE) seconds on (SOUND_MENU) | stack | built by code in dist/vertical.js
 sound_seteffectto | set [EFFECT: pitch ¦ pan left/right] effect to (VALUE) | stack | dist/vertical.js Msg.LOOKS_SETEFFECTTO/SOUND_SETEFFECTO
 sound_setvolumeto | set volume to (VOLUME) % | stack | dist/vertical.js Msg.SOUND_SETVOLUMETO
-sound_sounds_menu | [SOUND_MENU: ¦ record... (list made by code)] | reporter round | built by code in dist/vertical.js
+sound_sounds_menu | [SOUND_MENU: Squawk ¦ record... (list made by code)] | reporter round | built by code in dist/vertical.js
 sound_stop | stop sound (SOUND_MENU) | stack | built by code in dist/vertical.js
 sound_stopallsounds | stop all sounds | stack | dist/vertical.js Msg.SOUND_STOPALLSOUNDS
 sound_volume | volume | reporter round | dist/vertical.js Msg.SENSING_OF_VOLUME/SOUND_VOLUME
@@ -2298,14 +2298,14 @@ swapID | swap layers of ID [TARGET] with ID [ORDER] | command | VM src/extension
 reset | reset special layers | command | VM src/extensions/SPlayering.js:79
 
 ## SPmbpCST — Custom Blocks Plus (8)
-menu:procedureParamMenu | <list made by code: method "getProcedureParamMenu"> | menu | VM src/extensions/SPmbpCST.js:1683
-(button) | Make a Block+ | button hidden | VM src/extensions/SPmbpCST.js:1631
-(button) | Remove This Extension | button hidden | VM src/extensions/SPmbpCST.js:1637
-setParam | set [PARAM] to [VALUE] ⟨menus: PARAM→procedureParamMenu⟩ | command hidden | VM src/extensions/SPmbpCST.js:1643
-currentValue | value of [PARAM] ⟨menus: PARAM→procedureParamMenu⟩ | reporter hidden | VM src/extensions/SPmbpCST.js:1654
-stopCallerScript | stop caller script | command hidden | VM src/extensions/SPmbpCST.js:1666
-(xml) | <xml palette: blocks procedures_return, text> | xml hidden | VM src/extensions/SPmbpCST.js:1674
-(xml) | <xml palette: blocks (built by code)> | xml hidden | VM src/extensions/SPmbpCST.js:1680
+menu:procedureParamMenu | <list made by code: method "getProcedureParamMenu"> | menu | VM src/extensions/SPmbpCST.js:1667
+(button) | Make a Block+ | button hidden | VM src/extensions/SPmbpCST.js:1615
+(button) | Remove This Extension | button hidden | VM src/extensions/SPmbpCST.js:1621
+setParam | set [PARAM] to [VALUE] ⟨menus: PARAM→procedureParamMenu⟩ | command hidden | VM src/extensions/SPmbpCST.js:1627
+currentValue | value of [PARAM] ⟨menus: PARAM→procedureParamMenu⟩ | reporter hidden | VM src/extensions/SPmbpCST.js:1638
+stopCallerScript | stop caller script | command hidden | VM src/extensions/SPmbpCST.js:1650
+(xml) | <xml palette: blocks procedures_return, text> | xml hidden | VM src/extensions/SPmbpCST.js:1658
+(xml) | <xml palette: blocks (built by code)> | xml hidden | VM src/extensions/SPmbpCST.js:1664
 
 ## SPpartEngine — Particles (38)
 menu:TARGETS | <list made by code: method "getTargets"> | menu | VM src/extensions/SPpartEngine.js:939
