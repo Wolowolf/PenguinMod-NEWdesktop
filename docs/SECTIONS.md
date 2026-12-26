@@ -503,3 +503,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 511 old formats (TurboWarp reporters, Better Comments, jwUnite), NW.js / WebView Mac targets and website files removed (VM, Packager)
 - 512 new name "2D Cure" everywhere users see it; own address https://app.invalid; old installs update to it (app, GUI, VM, Packager)
 - 513 last leftovers: original library lists, PenguinMod library loading, website scripts, WebView Mac source removed (GUI, VM, Packager)
+- 514 a dragged block lands where the cursor points; bar or outline over everything instead of ghost blocks (GUI, Blocks, VM)

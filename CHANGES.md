@@ -15,13 +15,11 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 533 (section 513): last leftovers and the documents
-- Step 5 of 5 of the leftovers request (sections 508, 510-513). Removed what the last search found: lists of the original sprites and sounds, loading from PenguinMod's online library, website scripts, npm instructions, the WebView Mac source, a Discord mention in the crash message.
-- Fixed: the image toast block's default picture came from a blocked website.
-- CLAUDE.md, STATE.md (new bullet "Name"), PROCEDURES.md say 2D Cure, https://app.invalid and the new file names.
-- Stays on purpose: STATE.md "Name (section 512)".
-- Open: drop win-unpacked.zip, OLD_EXE and adoptNewName when no copy installed as "PenguinMod Desktop" is left.
-Result after build: assumed working.
+### Session 534 (section 514): a dragged block lands where the cursor points (2026-12-26)
+- Asked: better placing of blocks (wrong input chosen, odd gaps); then "Build it with the bar".
+- Changed: new `src/lib/pm-drop-target.js` replaces the block library's search by the block's corner. Reporters: input under the cursor. Commands: upper / lower half of the block under the cursor. A bar or outline on top marks the target; no ghost block, nothing moves while aiming. Addon "Extend wrapped C blocks" removed. Reverse: revert the three section 514 commits.
+- Verified: 58 of 58 real mouse drags land right, undo / redo, palette delete, cancelled drag, custom blocks, My Blocks+, line thickness equal at 5 display scales x 3 zooms · Not verified: touch screens; how it feels in long use.
+- Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
 
