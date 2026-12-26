@@ -3,6 +3,14 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 539 (section 519): exact drops at small zooms, tooltip error (2026-12-26)
+- Asked: why only several zooms were tested; run the full drag set at the smallest, a middle and the largest zoom; fix both things found.
+- Found: at zoom 0.36 a row is 7 screen pixels high, so 2 pixels of stickiness were over half of a half-row: 4 drags went to the neighbour target (right once the current target was forgotten before the last position). 2 more aimed half a pixel inside an input: the page gets whole mouse pixels, so the cursor was really outside; the test now aims at whole pixels when ZOOM is set. Tooltip: "Cannot read properties of undefined (reading 'tooltip')" from Tooltip.onMouseOver_ (18 to 32 times per run at zoom 2.86) when the mouse is on the trash can icon: its loop had no end for an element without a tooltip.
+- Changed: see section 519 in `docs/SECTIONS-details.md`.
+- Verified: `drop-check.mjs` 81 of 81 at 0.357, 82 of 82 at 1.429, 81 of 81 at 2.857, 85 of 85 at the normal zoom; no page errors in any run. Skipped: "a bit further beside an input" at 0.357 (no such spot, x and y are 8 px apart), "left end on an input" at 2.857 (window too narrow).
+- Not verified: touch screens.
+- Result after build: assumed working
+
 ### Session 538 (section 518): simple rules for reporters, end blocks replace end blocks again (2026-12-26)
 - Asked: why end blocks no longer replace one another (left out in section 514 because the bar only meant "into this gap"); bring it back with an outline; and for reporters: an input must be covered by the cursor, with a small margin left and right, and a reporter is replaced only when the cursor is over a part of it without an input, no start / end rules.
 - Changed: see section 518 in `docs/SECTIONS-details.md`. Decisions: inside a reporter that can be replaced the margin does not apply (its ends are only a few pixels wide and mean the reporter); a covered input that does not fit marks nothing; a command's text and the dragged reporter's left end mark nothing any more. An empty forever still wraps an end block, on both halves.

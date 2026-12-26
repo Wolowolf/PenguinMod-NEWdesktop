@@ -4,12 +4,12 @@
 |---|---|---|
 | Full feature rethinking | rethinks | 26 |
 | New features | features | 46 |
-| Bugfixes | bugfixes | 150 |
+| Bugfixes | bugfixes | 151 |
 | Optimizations | optimizations | 70 |
 | QOL improvements | qol | 50 |
 | Cleanups | cleanups | 52 |
 | Security measures | security | 13 |
-| all improvements | total | 407 |
+| all improvements | total | 408 |
 
 Big numbers behind single entries (for the trailer): about 200 extensions, more than 170 duplicate blocks and 35 languages removed; more than 1,500 extension blocks called directly.
 
@@ -258,6 +258,7 @@ In brackets: a plain number is the section (`docs/SECTIONS.md`), `S<n>` the entr
 - **Image toasts show a picture from the start** (leftovers-search): The block's default picture came from a website the app blocks; it now uses the built-in example picture
 - **Canvas border changed the stage picture** (canvas-border-fix): "Set canvas border" resized the picture a moment later and undid "set canvas render size".
 - **Negative canvas border width** (canvas-border-fix): It left the old border on screen; now it means no border.
+- **Tooltip error on icons** (drop-small-zoom): Moving the mouse over the trash can icon in the code area no longer causes a hidden error.
 
 ## Optimizations
 

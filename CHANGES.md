@@ -15,10 +15,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 538 (section 518): simple rules for reporters, end blocks replace end blocks again (2026-12-26)
-- Asked: end blocks replace one another again; an input must be covered by the cursor (small margin left and right); a reporter is replaced when the cursor is over a part of it without an input, no start / end rules.
-- Changed: `src/lib/pm-drop-target.js`. The old end block gets an outline and ends up loose beside the script. Reverse: revert the section 518 commit.
-- Verified: 85 real mouse drags land right, undo / redo, custom blocks · Not verified: touch screens.
+### Session 539 (section 519): exact drops at small zooms, tooltip error (2026-12-26)
+- Asked: run all drags at the smallest, a middle and the largest zoom; then fix both things that showed up.
+- Changed: the 2 pixel anti-flicker margin is at most a tenth of a row; the mouse on an icon without a tooltip (trash can) gives no error. Reverse: revert the two section 519 commits.
+- Verified: all drags right at zoom 0.36 (81), 0.71 (85), 1.43 (82), 2.86 (81), no page errors · Not verified: touch screens.
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
