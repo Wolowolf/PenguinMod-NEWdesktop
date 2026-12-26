@@ -1,6 +1,6 @@
 # EXTENSION-RISKS.md — which extensions a change could disturb
 
-Used by the CLAUDE.md "Extensions" rule: Grep the area (heading) or the extension's name, then decide whether to test. A name here means the extension's code reaches into that part of the engine, and how; it does not mean it will break. Names in code style are extension IDs = file names in the VM's `src/extensions/` (section 483: one folder, no galleries); a name that is not there belongs to an extension removed since.
+Used by the CLAUDE.md "Extension check" rule: Grep the area (heading) or the extension's name, then decide whether to test. A name here means the extension's code reaches into that part of the engine, and how; it does not mean it will break. Names in code style are extension IDs = file names in the VM's `src/extensions/` (section 483: one folder, no galleries); a name that is not there belongs to an extension removed since.
 
 **How this was made (Session 62, 2026-10-10; Session 66, 2026-10-11, Sessions 67–68, 2026-10-11, removed extensions taken out; Session 85, 2026-10-15, web-page-only extensions removed; Session 90, 2026-10-16, 9 extensions using services without permission removed;
   Session 105, 2026-10-20, Custom Styles and Close Control (removed in Session 104) taken out), only extensions still present (124; since section 105 these are the only ones that can load, see `docs/EXTENSION-INTEGRATION.md`):** the full list is the registry in the VM's `extension-manager.js` (85 since section 483).

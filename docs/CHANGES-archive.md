@@ -3,6 +3,14 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 546 — shorter CLAUDE.md, same rules (2026-12-27)
+- Asked: make the always-loaded rules smaller while keeping every rule: first reword and group, then move rarely needed details to docs.
+- Changed: `CLAUDE.md` 27,373 → 19,211 bytes. "Working with me" is grouped (talking to me, scope, quality, interface and blocks, tests); the main section names are unchanged; `T\` stands for the test folder's path. Repetitions, reasons and history left out. Moved to `docs/PROCEDURES.md`: "Finish file" (format of each part), "Local test details" (what the scripts do, hidden mode, cdp.mjs details, known test artifacts), "npm packages". All interface rules stay loaded. New rule: new rules at most 200 characters, details in `docs/`. The stray carriage return that made git treat `CLAUDE.md` as binary is gone. `docs/EXTENSION-RISKS.md` names the rule "Extension check". Reverse: revert this commit.
+- Verified: a by-hand map of every old line to its new or moved text, with a script reporting none without a match; a script list of vanished commands and words (only rewordings, reasons, examples); every docs heading named in `CLAUDE.md` exists.
+- Not verified: how well the shorter version is followed in a real tweak.
+- To do: the Codex migration prompt (v3, in Downloads) describes the old file and needs an update.
+- Result after build: n/a, .md only, no build
+
 ### Session 545 — block menus without action entries (section 525) (2026-12-27)
 - Asked: which menu entries are no real choice; then keep only "New message" and the texts of empty menus, and make them stand out by being bold and underlined.
 - Reading: "New message" is emphasized too; the example names "walk", "list" and "parameter name" count as texts of empty menus. All menu entries were already bold (700), so these use 800, the heaviest cut of the app's font.
