@@ -15,10 +15,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 543 (section 523): the cursor's own line goes first (2026-12-26)
-- Asked: a boolean held over the "10" of a for each block replaced the reporter in the block below instead: the margin above that reporter (section 520) was checked before the cursor's own line.
-- Changed: `src/lib/pm-drop-target.js`. Reverse: revert the section 523 commit.
-- Verified: 108 real mouse drags land right, also at the smallest and at double zoom (except places outside the window there); undo / redo, custom blocks · Not verified: touch screens.
+### Session 544 (section 524): block menus open by hovering (2026-12-26)
+- Asked: menus in blocks open on hover and close on leaving (a click closes too), the palette stays open meanwhile, lists use the whole screen height down or up, search bar only with a scrollbar and as big as an item, half the padding.
+- Changed: `src/lib/pm-menu-hover.js` (new), addons editor-searchable-dropdowns and hide-flyout, `pm-theme-uses.css`. Reverse: revert the section 524 commit.
+- Verified: `bench\menu-hover.mjs` (real mouse events, also touch taps) all ok, 108 block drags land right · Not verified: a real touch screen, real display scales other than 140 %.
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)

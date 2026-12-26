@@ -3,6 +3,15 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 544 (section 524): block menus open by hovering (2026-12-26)
+- Asked: menus in blocks open on hover and close at once on leaving (not when going to the list), a click closes until the next click or visit; hovering a menu in the palette no longer closes the palette; lists open all the way down, or all the way up when there is more room; scrollbar only when still too long; search bar only with the scrollbar, as wide as the longest item and as high as an item; half the padding.
+- Reading: "flyout block menus" = the menus of blocks everywhere (code area and palette), as "flyout menu" was used in Session 409. "All the way up" stops under the window's title bar (window buttons, dragging the window). Menu bar and right-click menus keep 8 px.
+- Changed: see section 524 in `docs/SECTIONS-details.md`.
+- Verified in the test app with real mouse events (`bench\menu-hover.mjs`, new): open, stay on the list, close beside it, click / second click / coming back, choosing, Escape, dragging a block by its menu, up and down placement, long lists (74 keys) on both sides, search bar equal to an item in width and height, searching keeps the list's place, typing in a number elsewhere keeps the keyboard, angle picker and right-click menu are not replaced, touch taps, 25 fast visits, leaving the window, palette stays / closes, scrolling under a resting mouse opens nothing, no page errors. `bench\drop-check.mjs` 108 of 108 (before the last change, which only moved the list by less than a pixel). List and search bar outlines 1 screen pixel on every side at 140 % (list also at code zooms 0.93 and 1.17).
+- Not verified: a real touch screen; other display scales (the emulated ones only resample the 140 % layout, so they show blur that says nothing).
+- Extensions: menu lists that an extension works out are now also asked for by hovering, not only by clicking; no values or calculations change.
+- Result after build: assumed working
+
 ### Session 543 (section 523): the cursor's own line goes first (2026-12-26)
 - Asked: why a boolean did not go into the "10" of a for each block; then: build the fix.
 - Cause, measured in the test app: with the cursor on the lowest 6 to 8 pixels of the for each line the margin of the long reporter in the block below won, because margins were checked before the line rule.

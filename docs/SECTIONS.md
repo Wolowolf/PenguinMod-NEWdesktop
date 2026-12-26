@@ -513,3 +513,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 521 a hat dropped on a hat replaces it, outlined with the hat's top (GUI)
 - 522 a reporter also goes into a free input it covers any part of when the cursor points at nothing (GUI)
 - 523 a dragged reporter goes into the cursor's own line before the margin of a line above or below (GUI)
+- 524 block menus open by hovering, use the whole screen height, search bar only with a scrollbar, half padding; palette stays open (GUI)
