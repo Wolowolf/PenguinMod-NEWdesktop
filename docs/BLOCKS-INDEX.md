@@ -308,10 +308,10 @@ sensing_mousex | mouse x | reporter round | dist/vertical.js Msg.SENSING_MOUSEX
 sensing_mousey | mouse y | reporter round | dist/vertical.js Msg.SENSING_MOUSEY
 sensing_objecttouchingclonesprite | (FULLTOUCHINGOBJECTMENU) touching clone of (SPRITETOUCHINGOBJECTMENU) | reporter hexagon | built by code in dist/vertical.js
 sensing_objecttouchingobject | (FULLTOUCHINGOBJECTMENU) touching (SPRITETOUCHINGOBJECTMENU) | reporter hexagon | built by code in dist/vertical.js
-sensing_of | [PROPERTY: backdrop # ¦ backdrop name ¦ volume ¦ i ¦ my variable (list made by code)] of (OBJECT) | reporter round | dist/vertical.js Msg.OPERATORS_MATHOP/SENSING_OF
+sensing_of | [PROPERTY: backdrop # ¦ backdrop name ¦ volume ¦ my variable (list made by code)] of (OBJECT) | reporter round | dist/vertical.js Msg.OPERATORS_MATHOP/SENSING_OF
 sensing_of_object_menu | [OBJECT: Stage (list made by code)] | reporter round | built by code in dist/vertical.js
 sensing_resettimer | reset timer | stack | dist/vertical.js Msg.SENSING_RESETTIMER
-sensing_set_of | set [PROPERTY: backdrop ¦ volume ¦ i ¦ my variable (list made by code)] of (OBJECT) to (VALUE) | stack | built by code in dist/vertical.js
+sensing_set_of | set [PROPERTY: backdrop ¦ volume ¦ my variable (list made by code)] of (OBJECT) to (VALUE) | stack | built by code in dist/vertical.js
 sensing_setclipboard | copy (ITEM) to clipboard | stack | dist/vertical.js Msg.SENSING_ADDTOCLIPBOARD
 sensing_setdragmode | set drag mode [DRAG_MODE: draggable ¦ not draggable] | stack | dist/vertical.js Msg.SENSING_SETDRAGMODE
 sensing_sethitbox | hitbox [HITBOX: on ¦ off] | stack | dist/vertical.js Msg.SENSING_SETHITBOX
