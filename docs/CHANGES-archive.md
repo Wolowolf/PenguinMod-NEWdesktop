@@ -3,6 +3,14 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 543 (section 523): the cursor's own line goes first (2026-12-26)
+- Asked: why a boolean did not go into the "10" of a for each block; then: build the fix.
+- Cause, measured in the test app: with the cursor on the lowest 6 to 8 pixels of the for each line the margin of the long reporter in the block below won, because margins were checked before the line rule.
+- Changed: see section 523 in `docs/SECTIONS-details.md`.
+- Verified in the test app: the same sweep now marks the "10" down to the line's edge (from both directions, cursor 6, 20 and 40 px right of it); `bench\drop-check.mjs` 108 of 108. At zoom 0.357 one new test first aimed into the next line (offset now follows the zoom, right); at zoom 2 two targets lie outside the window, both right at zoom 1.2. Undo, redo, palette, cancelled drag, custom blocks with My Blocks+; no page errors.
+- Not verified: touch screens.
+- Result after build: assumed working
+
 ### Session 542 (section 522): a reporter goes into an input it covers (2026-12-26)
 - Asked: change rule 4 for reporters ("otherwise: nothing is marked") to "if the reporter covers any part of an input".
 - Reading: only free inputs count, the one closest to the cursor wins, inputs it does not fit are skipped, and the cursor may be beside the script. A cursor directly on an input that does not fit still marks nothing.

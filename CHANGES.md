@@ -15,10 +15,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 542 (section 522): a reporter goes into an input it covers (2026-12-26)
-- Asked: the last reporter rule "otherwise nothing is marked" becomes "if the reporter covers any part of an input".
-- Changed: `src/lib/pm-drop-target.js`. Closest covered free input to the cursor; filled inputs are still replaced only by pointing (or on the same line, section 520). Reverse: revert the section 522 commit.
-- Verified: 103 real mouse drags land right, also at 3 more zooms (except places that do not exist or fit there) · Not verified: touch screens.
+### Session 543 (section 523): the cursor's own line goes first (2026-12-26)
+- Asked: a boolean held over the "10" of a for each block replaced the reporter in the block below instead: the margin above that reporter (section 520) was checked before the cursor's own line.
+- Changed: `src/lib/pm-drop-target.js`. Reverse: revert the section 523 commit.
+- Verified: 108 real mouse drags land right, also at the smallest and at double zoom (except places outside the window there); undo / redo, custom blocks · Not verified: touch screens.
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
