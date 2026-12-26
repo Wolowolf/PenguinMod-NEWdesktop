@@ -15,10 +15,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 540 (section 520): forgiving margins for reporters, box around a replaced end block, lazy search (2026-12-26)
-- Asked: placing reporters felt too precise: bigger margins and a mark that holds on; the whole line counts only when the dragged reporter covers an input or its margin; plain rectangle around a replaced end block; check only what is needed.
-- Changed: `src/lib/pm-drop-target.js`. Reverse: revert the section 520 commit.
-- Verified: 90 real mouse drags land right, also at the smallest and at double zoom; search 0.8 → 0.01 ms with 9000 blocks; undo / redo, custom blocks · Not verified: touch screens.
+### Session 541 (section 521): a hat dropped on a hat replaces it (2026-12-26)
+- Asked: hats replaceable just like end blocks, square outline with the top of the hat's shape.
+- Changed: `src/lib/pm-drop-target.js`. The blocks below stay where they are, the old hat ends up loose above them. Reverse: revert the section 521 commit.
+- Verified: 98 real mouse drags land right (also at the smallest and at double zoom), undo / redo, outline equally thick on all straight sides · Not verified: touch screens.
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)

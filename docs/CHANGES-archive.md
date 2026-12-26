@@ -3,6 +3,13 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 541 (section 521): a hat dropped on a hat replaces it (2026-12-26)
+- Asked: hats replaceable just like end blocks, square outline but with the top of the hat's shape.
+- Changed: see section 521 in `docs/SECTIONS-details.md`. Decisions: a hat without blocks below it is not replaced (nothing would connect, like an end block with nothing above it); a hat script that ends with an end block marks nothing on a hat; a dragged hat with blocks puts those blocks above the old script's blocks; define blocks count as hats.
+- Verified in the test app: `bench\drop-check.mjs` 98 of 98, 92 of 92 at zoom 0.357, 94 of 94 at zoom 2 (places that do not exist there skipped); undo and redo restore both hats' places; left, right and bottom line equally thick at 5 display scales x 3 zooms; no page errors.
+- Not verified: touch screens.
+- Result after build: assumed working
+
 ### Session 540 (section 520): forgiving margins for reporters, box around a replaced end block, lazy search (2026-12-26)
 - Asked: the outline of an end block that will be replaced should be a plain rectangle; placing reporters felt too precise after section 518. Chosen from four proposals: bigger margins on all sides and a mark that holds on; instead of "the whole line counts": only when the dragged reporter still covers an input or its margin by any amount; and the search optimised so that only what is needed is checked when it is needed.
 - Changed: see section 520 in `docs/SECTIONS-details.md`. Reading of the line rule: the cursor is on the block's line, and among the inputs the dragged reporter touches the one closest to the cursor counts. Margins can reach a few pixels into the block above or below; the closest input wins. For a forever the box is as wide as the blocks inside it.
