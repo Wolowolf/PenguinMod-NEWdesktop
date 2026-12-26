@@ -15,10 +15,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 537 (section 517): "set canvas border" no longer resizes the stage picture (2026-12-26)
-- Asked: find and fix the cause of the known issues with "set canvas border" (its page test differed between any two runs).
-- Changed: `src/containers/stage.jsx` — the picture's size follows the stage's box, not the canvas inside its border; `theshovelcanvaseffects.js` — a negative width counts as 0; test tool `page-eq-page.js` — every job starts with cleared canvas effects and picture size. Reverse: revert the two section 517 commits.
-- Verified: picture size stays the same with any border, render size kept, full screen and stage size changes still followed; page test 3 modes the same, two runs the same · Not verified: the full page test of every extension, a packaged game.
+### Session 538 (section 518): simple rules for reporters, end blocks replace end blocks again (2026-12-26)
+- Asked: end blocks replace one another again; an input must be covered by the cursor (small margin left and right); a reporter is replaced when the cursor is over a part of it without an input, no start / end rules.
+- Changed: `src/lib/pm-drop-target.js`. The old end block gets an outline and ends up loose beside the script. Reverse: revert the section 518 commit.
+- Verified: 85 real mouse drags land right, undo / redo, custom blocks · Not verified: touch screens.
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
