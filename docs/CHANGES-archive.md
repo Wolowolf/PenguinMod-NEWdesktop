@@ -3,6 +3,19 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 535 (section 515): leaner compiled scripts (2026-12-26)
+- Asked: the compiled JavaScript need not be readable, it must be fast: can anything be improved? Study first, then "Build the clean-up".
+- Study: `docs/BENCH-BASELINE.md` "Compiled scripts without what only people need". The generated code itself gains nothing from `var`, a hand-written number search or a higher inlining limit. The editor and packager builds are translated for browsers of 2018 (`.browserslistrc`: Chrome 70, Safari 12, Edge 18); the slow translated forms are rare in per-frame code (read, not measured).
+- Changed: see section 515 in `docs/SECTIONS-details.md`. The helper selection was not in the first proposal: measuring showed that unused helpers were the largest part of the text.
+- Correction: the study's answer said that unprotected exports still carry the script copy; they did not, `stripSelfLog` cut it there too.
+- Shared: one function chooses helpers for scripts and for calculations done while compiling.
+- Verified: unit test `tw_jsexecute.js` (194 helpers alone and together; same syntax tree without comments); every script of 156 projects that load outside the app, warp timer on and off (4,910 texts): no name used that is not declared; fuzz test 3 times 8,000 programs (seed base1, random, base1 with the warp timer on): nothing new; 112 regression projects, warp timer on and off: 0 verdicts changed; `block-eq.mjs auto s535`: the previous engine built again and run at the same window size: 3,501 jobs, 0 differences; page test 1,374 jobs, the same but for Canvas Effects setBorder and the chains after it (the known canvas-size flake); `pkg-check.mjs`: 83 answers of 24 extensions the same in the HTML game; `protect-study.mjs --table` on projects 5, 18, 26: same as untouched; a "throw error" block: error, block and clone flag reported as before, the console shows the function's code, the script ends; the export's table has no console.log.
+- Speed: 37 ScratchBench tests 1.00 times, checksums the same.
+- Extension check: extensions' own compiler code reaches helpers by name as before (whole words); none of the 7 extensions with such code uses a removed helper.
+- Bug found: `parseJSONSafe` was not valid JavaScript, so any script whose code contained that word could not compile; removed.
+- Not verified: a Windows export (it carries the same scripts).
+- Result after build: assumed working
+
 ### Session 534 (section 514): a dragged block lands where the cursor points (2026-12-26)
 - Asked: placing blocks has many oddities (a reporter dropped with the cursor on the second input went into the first, odd gaps between commands): study it, propose an intuitive system; then "Build it with the bar".
 - Before (measured): the block's own corner or left end chose the nearest connection within 48 units (over two rows at the test app's block size). `x position` held by its middle and dropped on y of "go to x y" went into x. A command moved down and up past 4 blocks got different gaps at the same spot, up to two rows apart (a new gap had to be 20 units closer, and the ghost block moved the gaps).

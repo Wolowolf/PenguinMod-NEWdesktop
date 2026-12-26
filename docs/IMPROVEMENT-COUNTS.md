@@ -5,11 +5,11 @@
 | Full feature rethinking | rethinks | 26 |
 | New features | features | 46 |
 | Bugfixes | bugfixes | 148 |
-| Optimizations | optimizations | 69 |
+| Optimizations | optimizations | 70 |
 | QOL improvements | qol | 50 |
 | Cleanups | cleanups | 52 |
 | Security measures | security | 13 |
-| all improvements | total | 404 |
+| all improvements | total | 405 |
 
 Big numbers behind single entries (for the trailer): about 200 extensions, more than 170 duplicate blocks and 35 languages removed; more than 1,500 extension blocks called directly.
 
@@ -328,6 +328,7 @@ In brackets: a plain number is the section (`docs/SECTIONS.md`), `S<n>` the entr
 - **Exported games ready to run** (games-ship-compiled): Exports carry finished code instead of blocks: big games open about twice as fast and files are smaller.
 - **Smaller sounds in exported games** (opus-sounds): Sounds are packed much smaller when a game is exported: a game with 30 sounds shrinks from 12.7 to 4.5 MB.
 - **Faster start of protected games** (aes-gcm-exports): Costumes and sounds are decrypted by the browser itself: a game with 2,400 of them loads in about 0.8 instead of 2.2 seconds.
+- **Leaner compiled scripts** (lean-compiled-scripts): Scripts no longer carry a copy of themselves, comments and unused helper code: a big project compiles about twice as fast.
 
 ## QOL improvements
 
