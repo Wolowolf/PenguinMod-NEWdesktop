@@ -15,10 +15,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 548 — block menus extend from their field (2026-12-27)
-- Asked: lists always at the block's text size, no triangle with a single entry (same field size), list starting with the chosen entry instead of showing it twice.
-- Changed: section 527 (GUI). A menu with a single entry does not open either. Reverse: revert the section commit and repin.
-- Verified: hidden app, `bench\menu-extend.mjs` (new) and `menu-hover.mjs` all ok; 5 zooms, real display scales 100, 125, 140, 150, 200 %. Not verified: a menu whose entries are pictures.
+### Session 549 — cheaper script starts on a broadcast (2026-12-27)
+- Asked: roadmap idea "Cheaper script starts on a broadcast": measure, then build all four steps.
+- Changed: section 528 (VM). Reverse: revert the section commit and repin.
+- Verified: sched_pingpong 620 → 839 runs/ms (MistWarp 894 → 877), other scheduler tests within noise; `bench\broadcast-start-check.mjs` (new): 16,515 random starts identical to the general way; block-eq: 0 differences. Not verified: broadcasts while the project is paused (they keep the old way).
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
