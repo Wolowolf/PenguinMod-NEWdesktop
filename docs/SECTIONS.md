@@ -518,3 +518,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 526 Notifications use the chosen toast type and show literal title and message, Camera zoom has a set/change menu (VM, GUI)
 - 527 block menu lists extend from their field at its text size, no triangle or list when there is only one entry (GUI)
 - 528 broadcasts start their receivers directly, with the matching scripts remembered per message (VM)
+- 529 scripts of new clones enter the thread map only when it is read (VM)
