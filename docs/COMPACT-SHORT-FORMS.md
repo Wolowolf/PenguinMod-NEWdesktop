@@ -119,7 +119,7 @@ No reporter starts with "get" since section 473.
 - **scratch3_pen**: setPenColorToColor: set pen color to [COLOR] · setPenColorParamTo: set pen [COLOR_PARAM] to [VALUE] · setPenSizeTo: set pen size to [SIZE] · setPrintFont: set print font to [FONT] · setPrintFontSize: set print font size to [SIZE] · setPrintFontColor: set print font color to [COLOR] · setPrintFontStrokeColor: set print stroke color to [COLOR] · setPrintFontStrokeWidth: set print stroke width to [WIDTH] · setPrintFontWeight: set print font weight to [WEIGHT]
 - **pm_operatorsExpansion**: setReplacer: set replacer [REPLACER] to [TEXT]
 - **jg_tailgating**: savePositionsBehindSprite: set max saved positions behind [NAME] to [MAX]
-- **pm_camera**: setXpos: set camera x to [X] · setYpos: set camera y to [Y] · setSize: set camera zoom to [ZOOM] %
+- **pm_camera**: setXpos: set camera x to [X] · setYpos: set camera y to [Y] · zoom (set): [OP] camera zoom to [ZOOM] %
 - **pm_tilemap**: setTileset: set tileset of [MAP] to [COSTUME] tiles [WIDTH] by [HEIGHT] · setTile: set tile at column [COLUMN] row [ROW] of [MAP] to [TILE] · setTurn: set turn of tile at column [COLUMN] row [ROW] of [MAP] to [TURN] · setPosition: set position of [MAP] to x [X] y [Y] · setSize: set size of [MAP] to [SIZE] % · setEffect: set [EFFECT] effect of [MAP] to [VALUE] · setDrawing: set drawing of [MAP] to [STYLE] · setScrollSpeed: set camera scroll speed of [MAP] to [SPEED] %
 - **pm_animation**: setFrame: set animation frame to [FRAME] · setSpeed: set animation speed to [SPEED] % · setFps: set fps of animation [NAME] to [FPS] · setMode: set animation [NAME] to [MODE] · setFrameLength: set length of frame [FRAME] of animation [NAME] to [LENGTH] frames
 - **pm_sprite_tree**: setParent: set parent to [PARENT] · setLocal: set local [PART] to [VALUE]
@@ -169,7 +169,7 @@ No reporter starts with "get" since section 473.
 ### change [X] by [V] → X += V (could read as a sum) (27) — **No**
 - **core**: looks_changeStretch: change stretch by x [X] y [Y] · looks_changeeffectby: change [EFFECT] effect by [CHANGE] · looks_changesizeby: change size by [CHANGE] · motion_changebyxy: change by x [DX] y [DY] · motion_changexby: change x by [DX] · motion_changeyby: change y by [DY] · sound_changeeffectby: change [EFFECT] effect by [VALUE] · sound_changevolumeby: change volume by [VOLUME]
 - **scratch3_pen**: changePenColorParamBy: change pen [COLOR_PARAM] by [VALUE] · changePenSizeBy: change pen size by [SIZE]
-- **pm_camera**: changeXpos: change camera x by [X] · changeYpos: change camera y by [Y] · changeSize: change camera zoom by [ZOOM] %
+- **pm_camera**: changeXpos: change camera x by [X] · changeYpos: change camera y by [Y] · zoom (change): [OP] camera zoom by [ZOOM] %
 - **pm_tilemap**: changePosition: change position of [MAP] by x [X] y [Y] · changeEffect: change [EFFECT] effect of [MAP] by [VALUE]
 - **Iris Text**: changeCharPos: change character [INDEX] position by x [X] y [Y] · changeCharRotation: change character [INDEX] rotation by [DEG] degrees · changeCharacterMaskPosition: change character [START] to [END] mask position by x [X] y [Y]
 - **Lighting**: changeLightProp: change [PROP] of light [ID] by [VAL]
