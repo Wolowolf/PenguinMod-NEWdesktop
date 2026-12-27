@@ -3,6 +3,15 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 548 — block menus extend from their field (2026-12-27)
+- Asked: lists always at the block's text size, no triangle with a single entry (same field size), list starting with the chosen entry instead of showing it twice.
+- Changed: section 527 (GUI), see `docs/SECTIONS-details.md`. Reverse: revert the section commit and repin.
+- Readings: a menu with nothing else to choose does not open at all (the field already is the whole list), so hints of empty menus show only in the field. When the list opens upwards, the chosen entry stays on the field, at the bottom.
+- Verified in the hidden test app with real mouse events: `bench\menu-extend.mjs` (new) all ok at zooms 0.5, 0.75, 0.93, 1.6, 3 and real display scales 1, 1.25, 1.4, 1.5, 2: head on the field, one width, whole screen pixels, same text size and row height, scrollbar only with the search bar, chosen entry once, click / drag through the head, choosing, arrow keys and Enter, zoom closes, right edge. `looks_changeVisibilityOfSprite_menu`: one sprite no triangle, after duplicating the sprite it appeared by itself, width 78.83 both times. `menu-hover.mjs` all ok (also touch, palette, long lists). Refresh of 1500 blocks (3000 with menus): about 4 ms.
+- Test notes: `menu-hover.mjs` and `menu-actions.mjs` adapted (field box, hidden chosen row). `menu-actions.mjs`: "right-click in the palette" found an empty palette in this run; the same check by hand after opening Variables was right. Extension check: only how lists are shown changed. No block-eq run (no VM or Render change).
+- Not verified: a menu whose entries are pictures.
+- Result after build: assumed working
+
 ### Session 547 — toast types and camera zoom (2026-12-27)
 - Asked and changed: section 526 (VM 291695b, GUI 4cdca1d). Only the zoom pair merged. Reverse: revert these commits and repin.
 - Before: error with title Title and message Body was grey (26,26,26) and displayed just Title. Image version was red and loaded its picture but showed a literal ampersand as &amp;. Plain command hardcoded origin and passed message under an unused key. Shared _showToast passes raw strings to textContent / img.src with the existing canFetch check.
