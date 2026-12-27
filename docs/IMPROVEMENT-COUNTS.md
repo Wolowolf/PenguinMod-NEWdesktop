@@ -5,11 +5,11 @@
 | Full feature rethinking | rethinks | 26 |
 | New features | features | 46 |
 | Bugfixes | bugfixes | 155 |
-| Optimizations | optimizations | 71 |
+| Optimizations | optimizations | 72 |
 | QOL improvements | qol | 54 |
 | Cleanups | cleanups | 53 |
 | Security measures | security | 13 |
-| all improvements | total | 418 |
+| all improvements | total | 419 |
 
 Big numbers behind single entries (for the trailer): about 200 extensions, more than 170 duplicate blocks and 35 languages removed; more than 1,500 extension blocks called directly.
 
@@ -337,6 +337,7 @@ In brackets: a plain number is the section (`docs/SECTIONS.md`), `S<n>` the entr
 - **Faster start of protected games** (aes-gcm-exports): Costumes and sounds are decrypted by the browser itself: a game with 2,400 of them loads in about 0.8 instead of 2.2 seconds.
 - **Leaner compiled scripts** (lean-compiled-scripts): Scripts no longer carry a copy of themselves, comments and unused helper code: a big project compiles about twice as fast.
 - **Receivers remembered per message** (cheaper-broadcast-starts): Sending a broadcast is about a third faster: its scripts are found once, not on every send.
+- **Cheaper clone starts** (cheaper-clone-thread-starts): Making and deleting many clones is about a tenth faster: their scripts are registered only when something looks for them.
 
 ## QOL improvements
 

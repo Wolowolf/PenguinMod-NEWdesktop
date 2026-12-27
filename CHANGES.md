@@ -15,10 +15,11 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 549 — cheaper script starts on a broadcast (2026-12-27)
-- Asked: roadmap idea "Cheaper script starts on a broadcast": measure, then build all four steps.
-- Changed: section 528 (VM). Reverse: revert the section commit and repin.
-- Verified: sched_pingpong 620 → 839 runs/ms (MistWarp 894 → 877), other scheduler tests within noise; `bench\broadcast-start-check.mjs` (new): 16,515 random starts identical to the general way; block-eq: 0 differences. Not verified: broadcasts while the project is paused (they keep the old way).
+### Session 550 — cheaper script starts on new clones (2026-12-27)
+- Asked: roadmap idea "Cheaper thread starts on new clones": measure, then build the second version and ship it.
+- Changed: section 529 (VM). Reverse: revert the section commit and repin.
+- Verified: sched_clonechurn 249 → 273 runs/ms (MistWarp 250), other scheduler tests within noise; `bench\thread-map-wait-check.mjs` (new): the thread map always equal to one kept the old way, with clones made and deleted, scripts restarted and changing sprite; block-eq: 0 differences. Not verified: gains in real projects (only the scheduler tests were measured).
+- Bug fixed on the way: `engine-contacts.json` still listed a contact Pen+ no longer has (its test failed).
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
