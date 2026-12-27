@@ -15,10 +15,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 547 — toast types and camera zoom (2026-12-27)
-- Asked: verify both toast commands and merge only the camera zoom commands.
-- Changed: section 526 (VM, GUI). Plain toasts use the chosen type and show both lines. Both commands keep literal text. One zoom command with set/change, to/by and default 100/10. Reverse: revert both section commits and repin.
-- Verified: hidden app, five colours with and without images, compiled zoom during play including empty and text, menu defaults and undo, equality and block index. Not verified: separate game export.
+### Session 548 — block menus extend from their field (2026-12-27)
+- Asked: lists always at the block's text size, no triangle with a single entry (same field size), list starting with the chosen entry instead of showing it twice.
+- Changed: section 527 (GUI). A menu with a single entry does not open either. Reverse: revert the section commit and repin.
+- Verified: hidden app, `bench\menu-extend.mjs` (new) and `menu-hover.mjs` all ok; 5 zooms, real display scales 100, 125, 140, 150, 200 %. Not verified: a menu whose entries are pictures.
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)

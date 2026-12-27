@@ -516,3 +516,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 524 block menus open by hovering, use the whole screen height, search bar only with a scrollbar, half padding; palette stays open (GUI)
 - 525 block menus without rename, delete and "record..."; "New message" and empty-menu hints bold and underlined (Blocks, VM, GUI)
 - 526 Notifications use the chosen toast type and show literal title and message, Camera zoom has a set/change menu (VM, GUI)
+- 527 block menu lists extend from their field at its text size, no triangle or list when there is only one entry (GUI)

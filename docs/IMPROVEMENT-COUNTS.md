@@ -6,10 +6,10 @@
 | New features | features | 46 |
 | Bugfixes | bugfixes | 155 |
 | Optimizations | optimizations | 70 |
-| QOL improvements | qol | 53 |
+| QOL improvements | qol | 54 |
 | Cleanups | cleanups | 53 |
 | Security measures | security | 13 |
-| all improvements | total | 416 |
+| all improvements | total | 417 |
 
 Big numbers behind single entries (for the trailer): about 200 extensions, more than 170 duplicate blocks and 35 languages removed; more than 1,500 extension blocks called directly.
 
@@ -392,6 +392,7 @@ In brackets: a plain number is the section (`docs/SECTIONS.md`), `S<n>` the entr
 - **Menus open by hovering** (flyout-menus-hover): Menus in blocks open under the mouse, use the whole screen height and only show a search bar when they are too long.
 - **Block menus list only real choices** (menu-action-entries): No "rename", "delete" or "record..." among the names; "New message" and hints of empty menus are bold and underlined
 - **Camera zoom menu** (toast-type-camera-zoom): Set or change the zoom with one block. The wording and default number follow the choice.
+- **Block menus grow out of their field** (dropdown-extends-field): The list starts with the chosen entry in place, at the block's text size at every zoom; the triangle only shows when there is something else to choose
 
 ## Cleanups
 
