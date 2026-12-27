@@ -353,7 +353,7 @@ Columns 1–6 are the steps (✓ done · ○ to do · — not needed), 7 the "Pl
 | Tween | `jgTween` | 8 (1) | ✓ | ✓ | — | ✓ | — | — | P scr,spr,thr,var · R — · W — · T any1 | threads, hidden state |
 | Tailgating | `jgTailgating` | 5 (0) | ✓ | ✓ | — | — | — | — | P spr,own-spr · R st · W — · T — | frame loop, clones |
 | Proto | `jwProto` | 8 (5) | ✓ | ✓ | — | ✓ | — | ✓ | P — · R — · W — · T any2 | compiler |
-| Camera | `pmCamera` | 18 (0) | ✓ | ✓ | — | — | — | — | P cam,in,spr,sprs · R cs · W — · T any4 | overridden, stage size |
+| Camera | `pmCamera` | 17 (0) | ✓ | ✓ | — | — | — | — | P cam,in,spr,sprs · R cs · W — · T any4 | overridden, stage size |
 | Tilemaps (`pmTilemap`, sections 419, 424, 425, 426) | `pmTilemap` | 44 (0) | ✓ | ✓ | — | — | — | — | P ren,own · R st · W — · T any5 | drawing, camera, collision |
 | Rays (`pmRays`, section 420) | `pmRays` | 4 (0) | ✓ | ✓ | — | — | — | — | P — · R st · W — · T any1 | collision (rays through `RenderWebGL.pmRaycast`, fixed casters cast through the camera since section 427) |
 | Pathfinding (`pmPathfinding`, section 421) | `pmPathfinding` | 12 (0) | ✓ | ✓ | — | — | — | — | P own · R st · W — · T any3 | none (reads Tilemaps' maps: `layer.usedArea`, `layer.tileAt`, `layer.isSolid` since section 425) |

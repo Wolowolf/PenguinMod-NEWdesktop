@@ -15,11 +15,11 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 546 — shorter CLAUDE.md, same rules (2026-12-27)
-- Asked: make the always-loaded rules smaller while keeping every rule: first reword and group, then move rarely needed details to docs.
-- Changed: `CLAUDE.md` 27.4 → 19.2 KB; `docs/PROCEDURES.md` new parts "Finish file", "Local test details", "npm packages"; `docs/EXTENSION-RISKS.md` (name of the rule). New rule: new rules at most 200 characters, details in `docs/`. Reverse: revert this commit.
-- Verified: every old rule matched to its new text, no named docs heading missing · Not verified: how well the shorter version is followed in a real tweak.
-- Result after build: n/a, .md only, no build
+### Session 547 — toast types and camera zoom (2026-12-27)
+- Asked: verify both toast commands and merge only the camera zoom commands.
+- Changed: section 526 (VM, GUI). Plain toasts use the chosen type and show both lines. Both commands keep literal text. One zoom command with set/change, to/by and default 100/10. Reverse: revert both section commits and repin.
+- Verified: hidden app, five colours with and without images, compiled zoom during play including empty and text, menu defaults and undo, equality and block index. Not verified: separate game export.
+- Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
 

@@ -340,12 +340,12 @@ sound_playuntildone | play sound (SOUND_MENU) and wait | stack | dist/vertical.j
 sound_set_stop_fadeout_to | set fade out to (VALUE) seconds on (SOUND_MENU) | stack | built by code in dist/vertical.js
 sound_seteffectto | set [EFFECT: pitch ¦ pan left/right] effect to (VALUE) | stack | dist/vertical.js Msg.LOOKS_SETEFFECTTO/SOUND_SETEFFECTO
 sound_setvolumeto | set volume to (VOLUME) % | stack | dist/vertical.js Msg.SOUND_SETVOLUMETO
-sound_sounds_menu | [SOUND_MENU: ¦ record... (list made by code)] | reporter round | built by code in dist/vertical.js
+sound_sounds_menu | [SOUND_MENU: (list made by code)] | reporter round | built by code in dist/vertical.js
 sound_stop | stop sound (SOUND_MENU) | stack | built by code in dist/vertical.js
 sound_stopallsounds | stop all sounds | stack | dist/vertical.js Msg.SOUND_STOPALLSOUNDS
 sound_volume | volume | reporter round | dist/vertical.js Msg.SENSING_OF_VOLUME/SOUND_VOLUME
 
-## Other editor texts (Blockly.Msg, 177): dialogs, buttons, palette labels, context menus, category names
+## Other editor texts (Blockly.Msg, 176): dialogs, buttons, palette labels, context menus, category names
 
 Msg.ADD_COMMENT | Add Comment | text | dist/vertical.js
 Msg.BROADCAST_MODAL_TITLE | New Message | text | dist/vertical.js
@@ -518,7 +518,6 @@ Msg.SENSING_USERNAME | username | text | dist/vertical.js
 Msg.SHOW_PROCEDURE_DEFINITION | Go to definition | text | dist/vertical.js
 Msg.SOUND_EFFECTS_PAN | pan left/right | text | dist/vertical.js
 Msg.SOUND_EFFECTS_PITCH | pitch | text | dist/vertical.js
-Msg.SOUND_RECORD | record... | text | dist/vertical.js
 Msg.UNDO | Undo | text | dist/vertical.js
 Msg.VARIABLE_ALREADY_EXISTS | A variable named "%1" already exists. | text | dist/vertical.js
 Msg.VARIABLE_ALREADY_EXISTS_FOR_ANOTHER_TYPE | A variable named "%1" already exists for another variable of type "%2". | text | dist/vertical.js
@@ -721,8 +720,9 @@ placeholderReporter | ... | reporter | VM src/extensions/jw_proto/index.js:135
 placeholderBoolean | ... | boolean | VM src/extensions/jw_proto/index.js:146
 
 ## pmCamera — Camera (20)
-menu:targets | myself ¦ backdrop | menu | VM src/extensions/pm_camera/index.js:147
-menu:modes | fixed to screen (=screen) ¦ part of world (=world) | menu | VM src/extensions/pm_camera/index.js:151
+menu:zoomOperation | set ¦ change | menu | VM src/extensions/pm_camera/index.js:144
+menu:targets | myself ¦ backdrop | menu | VM src/extensions/pm_camera/index.js:148
+menu:modes | fixed to screen (=screen) ¦ part of world (=world) | menu | VM src/extensions/pm_camera/index.js:152
 moveSteps | move camera [STEPS] steps | command | VM src/extensions/pm_camera/index.js:29
 turnRight | turn camera [DIRECTION] [DEGREES] degrees | command | VM src/extensions/pm_camera/index.js:35
 turnLeft | turn camera [DIRECTION] [DEGREES] degrees | command | VM src/extensions/pm_camera/index.js:44
@@ -731,16 +731,15 @@ changeXpos | change camera x by [X] | command | VM src/extensions/pm_camera/inde
 setXpos | set camera x to [X] | command | VM src/extensions/pm_camera/index.js:65
 changeYpos | change camera y by [Y] | command | VM src/extensions/pm_camera/index.js:71
 setYpos | set camera y to [Y] | command | VM src/extensions/pm_camera/index.js:77
-setSize | set camera zoom to [ZOOM] % | command | VM src/extensions/pm_camera/index.js:84
-changeSize | change camera zoom by [ZOOM] % | command | VM src/extensions/pm_camera/index.js:90
-pointTowards | point camera in direction [DIRECTION] | command | VM src/extensions/pm_camera/index.js:96
-pointTowardsPoint | point camera towards x [X] y [Y] | command | VM src/extensions/pm_camera/index.js:102
-xPosition | camera x | reporter | VM src/extensions/pm_camera/index.js:109
-yPosition | camera y | reporter | VM src/extensions/pm_camera/index.js:114
-getSize | camera zoom | reporter | VM src/extensions/pm_camera/index.js:119
-direction | camera direction | reporter | VM src/extensions/pm_camera/index.js:124
-setFixed | make [TARGET] [MODE] ⟨menus: TARGET→targets, MODE→modes⟩ | command | VM src/extensions/pm_camera/index.js:130
-isFixed | [TARGET] fixed to screen ⟨menus: TARGET→targets⟩ | boolean | VM src/extensions/pm_camera/index.js:139
+zoom | [OP] camera zoom to [ZOOM] % ⟨menus: OP→zoomOperation⟩ | command | VM src/extensions/pm_camera/index.js:84
+pointTowards | point camera in direction [DIRECTION] | command | VM src/extensions/pm_camera/index.js:93
+pointTowardsPoint | point camera towards x [X] y [Y] | command | VM src/extensions/pm_camera/index.js:99
+xPosition | camera x | reporter | VM src/extensions/pm_camera/index.js:106
+yPosition | camera y | reporter | VM src/extensions/pm_camera/index.js:111
+getSize | camera zoom | reporter | VM src/extensions/pm_camera/index.js:116
+direction | camera direction | reporter | VM src/extensions/pm_camera/index.js:121
+setFixed | make [TARGET] [MODE] ⟨menus: TARGET→targets, MODE→modes⟩ | command | VM src/extensions/pm_camera/index.js:127
+isFixed | [TARGET] fixed to screen ⟨menus: TARGET→targets⟩ | boolean | VM src/extensions/pm_camera/index.js:136
 
 ## pmTilemap — Tilemaps (60)
 menu:costumes | <list made by code: method "getCostumeMenu"> | menu | VM src/extensions/pm_tilemap/index.js:399
@@ -2566,22 +2565,22 @@ renderscale | set canvas render size to width [X] height [Y] | command | VM src/
 setrendermode | set canvas resize rendering mode [EFFECT] ⟨menus: EFFECT→RENDERMODE⟩ | command | VM src/extensions/theshovelcanvaseffects.js:205
 
 ## toastnotifs — Notifications (16)
-menu:positions | top-left ¦ top-center ¦ top-right ¦ center-left ¦ center-center ¦ center-right ¦ bottom-left ¦ bottom-center ¦ bottom-right | menu | VM src/extensions/toastnotifs.js:390
-menu:types | origin ¦ success ¦ error ¦ warning ¦ info | menu | VM src/extensions/toastnotifs.js:404
-menu:styleProperties | background color (=--toast-bg) ¦ text color (=--toast-color) ¦ font size (=--toast-font-size) ¦ border radius (=--toast-border-radius) ¦ padding (=--toast-padding) ¦ shadow (=--toast-shadow) ¦ duration (ms) (=--toast-duration) ¦ minimum width (=--toast-min-width) ¦ maximum width (=--toast-max-width) ¦ z-index (deprecated) (=--toast-z-index) ¦ margin (=--toast-margin) ¦ sound URL (=soundUrl) | menu | VM src/extensions/toastnotifs.js:408
-menu:enabledMenu | true ¦ false | menu | VM src/extensions/toastnotifs.js:460
-(label) | Toasts | label | VM src/extensions/toastnotifs.js:246
-showToastNew | show [TYPE] toast with title [TITLE] message [MESSAGE] at [POSITION] ⟨menus: TYPE→types, POSITION→positions⟩ | command | VM src/extensions/toastnotifs.js:250
-showImageToast | show [TYPE] toast with image [IMAGE] title [TITLE] message [MESSAGE] at [POSITION] ⟨menus: TYPE→types, POSITION→positions⟩ | command | VM src/extensions/toastnotifs.js:275
-setCustomStyle | set toast style [STYLE] to [VALUE] ⟨menus: STYLE→styleProperties⟩ | command | VM src/extensions/toastnotifs.js:304
-setTypeStyle | set [TYPE] toast background to [BG] and text color to [COLOR] ⟨menus: TYPE→types⟩ | command | VM src/extensions/toastnotifs.js:319
-resetStyles | reset all toast styles | command | VM src/extensions/toastnotifs.js:336
-setSoundEnabled | set toast sounds [ENABLED] ⟨menus: ENABLED→enabledMenu⟩ | command | VM src/extensions/toastnotifs.js:341
-(label) | System notifications | label | VM src/extensions/toastnotifs.js:353
-showSystemNotification | show system notification with title [TITLE] message [MESSAGE] | command | VM src/extensions/toastnotifs.js:357
-closeSystemNotification | close system notification | command | VM src/extensions/toastnotifs.js:372
-requestPermission | ask for notification permission | command | VM src/extensions/toastnotifs.js:377
-hasPermission | system notifications allowed | boolean | VM src/extensions/toastnotifs.js:382
+menu:positions | top-left ¦ top-center ¦ top-right ¦ center-left ¦ center-center ¦ center-right ¦ bottom-left ¦ bottom-center ¦ bottom-right | menu | VM src/extensions/toastnotifs.js:381
+menu:types | origin ¦ success ¦ error ¦ warning ¦ info | menu | VM src/extensions/toastnotifs.js:395
+menu:styleProperties | background color (=--toast-bg) ¦ text color (=--toast-color) ¦ font size (=--toast-font-size) ¦ border radius (=--toast-border-radius) ¦ padding (=--toast-padding) ¦ shadow (=--toast-shadow) ¦ duration (ms) (=--toast-duration) ¦ minimum width (=--toast-min-width) ¦ maximum width (=--toast-max-width) ¦ z-index (deprecated) (=--toast-z-index) ¦ margin (=--toast-margin) ¦ sound URL (=soundUrl) | menu | VM src/extensions/toastnotifs.js:399
+menu:enabledMenu | true ¦ false | menu | VM src/extensions/toastnotifs.js:451
+(label) | Toasts | label | VM src/extensions/toastnotifs.js:237
+showToastNew | show [TYPE] toast with title [TITLE] message [MESSAGE] at [POSITION] ⟨menus: TYPE→types, POSITION→positions⟩ | command | VM src/extensions/toastnotifs.js:241
+showImageToast | show [TYPE] toast with image [IMAGE] title [TITLE] message [MESSAGE] at [POSITION] ⟨menus: TYPE→types, POSITION→positions⟩ | command | VM src/extensions/toastnotifs.js:266
+setCustomStyle | set toast style [STYLE] to [VALUE] ⟨menus: STYLE→styleProperties⟩ | command | VM src/extensions/toastnotifs.js:295
+setTypeStyle | set [TYPE] toast background to [BG] and text color to [COLOR] ⟨menus: TYPE→types⟩ | command | VM src/extensions/toastnotifs.js:310
+resetStyles | reset all toast styles | command | VM src/extensions/toastnotifs.js:327
+setSoundEnabled | set toast sounds [ENABLED] ⟨menus: ENABLED→enabledMenu⟩ | command | VM src/extensions/toastnotifs.js:332
+(label) | System notifications | label | VM src/extensions/toastnotifs.js:344
+showSystemNotification | show system notification with title [TITLE] message [MESSAGE] | command | VM src/extensions/toastnotifs.js:348
+closeSystemNotification | close system notification | command | VM src/extensions/toastnotifs.js:363
+requestPermission | ask for notification permission | command | VM src/extensions/toastnotifs.js:368
+hasPermission | system notifications allowed | boolean | VM src/extensions/toastnotifs.js:373
 
 ## truefantomnetwork — Network (22)
 menu:content_type | (1) text (=1) ¦ (2) json (=2) ¦ (3) multipart form (=3) | menu | VM src/extensions/truefantomnetwork.js:419
