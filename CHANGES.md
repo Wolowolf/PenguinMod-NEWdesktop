@@ -15,11 +15,11 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 550 — cheaper script starts on new clones (2026-12-27)
-- Asked: roadmap idea "Cheaper thread starts on new clones": measure, then build the second version and ship it.
-- Changed: section 529 (VM). Reverse: revert the section commit and repin.
-- Verified: sched_clonechurn 249 → 273 runs/ms (MistWarp 250), other scheduler tests within noise; `bench\thread-map-wait-check.mjs` (new): the thread map always equal to one kept the old way, with clones made and deleted, scripts restarted and changing sprite; block-eq: 0 differences. Not verified: gains in real projects (only the scheduler tests were measured).
-- Bug fixed on the way: `engine-contacts.json` still listed a contact Pen+ no longer has (its test failed).
+### Session 551 — round inputs (2026-12-31)
+- Asked: empty round inputs with normal empty behavior, grey ranges, nearest accepted typed values, short red ⓘ warnings only for proven invalid reporter results.
+- Changed: section 530 (GUI). Reverse by reverting the GUI commit and repinning.
+- Verified: hidden editor with 85 extensions. Copied 500 block types with 900 editable round inputs blank and 16 menus preserved, also 807 editable inputs on stage. 143 ordinary hints tested with typed and reporter inputs, 6 note fields separately. Hover showed “0-100 | 120 lowered to 100”.
+- Limits: conservative proof subset. Project-dependent limits, open bounds without a nearest number and unclassified cases stay blank. No runtime or exporter edits.
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)

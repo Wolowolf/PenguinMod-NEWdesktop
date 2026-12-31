@@ -3,13 +3,13 @@
 | On screen | Name in `== counts` | Total |
 |---|---|---|
 | Full feature rethinking | rethinks | 26 |
-| New features | features | 46 |
+| New features | features | 47 |
 | Bugfixes | bugfixes | 155 |
 | Optimizations | optimizations | 72 |
 | QOL improvements | qol | 54 |
 | Cleanups | cleanups | 53 |
 | Security measures | security | 13 |
-| all improvements | total | 419 |
+| all improvements | total | 420 |
 
 Big numbers behind single entries (for the trailer): about 200 extensions, more than 170 duplicate blocks and 35 languages removed; more than 1,500 extension blocks called directly.
 
@@ -105,6 +105,7 @@ In brackets: a plain number is the section (`docs/SECTIONS.md`), `S<n>` the entr
 - **Frame time blocks** (371): The time since the last frame and the frames per second as ready values.
 - **Note about slow scripts** (502): Names the sprite whose script takes very long, with a button that shows the script.
 - **Credits page in the app** (remove-online-parts): Settings menu > Credits lists everyone whose work is in the app
+- **Round input guidance** (round-inputs): New number inputs start empty, show known limits and flag reporters that are sure to give an invalid number.
 
 ## Bugfixes
 
