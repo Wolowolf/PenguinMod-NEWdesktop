@@ -15,11 +15,11 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 551 — round inputs (2026-12-31)
-- Asked: empty round inputs with normal empty behavior, grey ranges, nearest accepted typed values, short red ⓘ warnings only for proven invalid reporter results.
-- Changed: section 530 (GUI). Reverse by reverting the GUI commit and repinning.
-- Verified: hidden editor with 85 extensions. Copied 500 block types with 900 editable round inputs blank and 16 menus preserved, also 807 editable inputs on stage. 143 ordinary hints tested with typed and reporter inputs, 6 note fields separately. Hover showed “0-100 | 120 lowered to 100”.
-- Limits: conservative proof subset. Project-dependent limits, open bounds without a nearest number and unclassified cases stay blank. No runtime or exporter edits.
+### Session 552 — dynamic limits and input guidance (2026-12-31)
+- Asked: fixed, certain dependent and runtime-only ranges. Update on changes. Blank square fields, example hints, constant condition checks and instant red-on-black warnings. Quiet empty loose blocks.
+- Changed: section 531 (GUI). Reverse by reverting the GUI change and repinning.
+- Verified: hidden editor with 85 extensions. 1,675 copied editable inputs and 19 added via + blank. Connected and disconnected hats, tested tooltip appearance and cleanup, checked 100 list additions batched into one redraw of the inspected hint. No idle polling.
+- Limits: selected formats and provable conditions. Unrecognised expressions can stay unmarked. Live hints reflect current editor state.
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)

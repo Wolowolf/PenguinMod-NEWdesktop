@@ -3,13 +3,13 @@
 | On screen | Name in `== counts` | Total |
 |---|---|---|
 | Full feature rethinking | rethinks | 26 |
-| New features | features | 47 |
+| New features | features | 50 |
 | Bugfixes | bugfixes | 155 |
 | Optimizations | optimizations | 72 |
 | QOL improvements | qol | 54 |
 | Cleanups | cleanups | 53 |
 | Security measures | security | 13 |
-| all improvements | total | 420 |
+| all improvements | total | 423 |
 
 Big numbers behind single entries (for the trailer): about 200 extensions, more than 170 duplicate blocks and 35 languages removed; more than 1,500 extension blocks called directly.
 
@@ -106,6 +106,9 @@ In brackets: a plain number is the section (`docs/SECTIONS.md`), `S<n>` the entr
 - **Note about slow scripts** (502): Names the sprite whose script takes very long, with a button that shows the script.
 - **Credits page in the app** (remove-online-parts): Settings menu > Credits lists everyone whose work is in the app
 - **Round input guidance** (round-inputs): New number inputs start empty, show known limits and flag reporters that are sure to give an invalid number.
+- **Live input limits** (dynamic-input-limits): Input hints follow other values and project changes without correcting values that could be valid later.
+- **Square input guidance** (dynamic-input-limits): New text fields start blank and supported formats show examples and explain invalid entries.
+- **Constant condition warnings** (dynamic-input-limits): See when a condition is guaranteed to be true or false.
 
 ## Bugfixes
 
