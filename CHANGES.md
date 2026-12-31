@@ -15,12 +15,11 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 552 — dynamic limits and input guidance (2026-12-31)
-- Asked: fixed, certain dependent and runtime-only ranges. Update on changes. Blank square fields, example hints, constant condition checks and instant red-on-black warnings. Quiet empty loose blocks.
-- Changed: section 531 (GUI). Reverse by reverting the GUI change and repinning.
-- Verified: hidden editor with 85 extensions. 1,675 copied editable inputs and 19 added via + blank. Connected and disconnected hats, tested tooltip appearance and cleanup, checked 100 list additions batched into one redraw of the inspected hint. No idle polling.
-- Limits: selected formats and provable conditions. Unrecognised expressions can stay unmarked. Live hints reflect current editor state.
-- Result after build: assumed working
+### Session 553 — Codex queue checks (2026-12-31)
+- Asked: schedule local Codex checks according to queue position with one shared checkout.
+- Changed: CLAUDE.md and docs/PROCEDURES.md. First place tries immediately. The other intervals are 20, 40, 60, 80 and at most 90 minutes. Revert this documentation change to reverse it.
+- Verified: removed the approved leftover ticket, started the docs tweak, and checked the interval table. A live scheduled handoff is pending the first queued Codex tweak.
+- Result: documentation only.
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
 

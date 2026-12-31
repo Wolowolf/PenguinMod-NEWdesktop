@@ -60,7 +60,9 @@ Tests
 ## Workflow (one tweak per conversation, in this folder, no worktrees)
 `node T\tweak.mjs` (`start`, `finish`, `ship`, `fork`; usage at its top) does the git/gh steps and stops at the first error with `STOPPED: <why>`. If it stops or is missing: `docs/PROCEDURES.md` "Shipping by hand".
 1. `tweak.mjs start <name>` first, before reading anything: queues, pulls `main`, makes branch `tweak/<name>`, prints `CHANGES.md`.
-   - `STOPPED: not your turn`: run `tweak.mjs start <name> --wait` with `run_in_background`, tell me in one line what it waits for and end the turn; it starts the tweak by itself and its end wakes you. Never wait any other way (wake-ups, timers, scheduled tasks, polling); touch nothing in the folder until it prints `on tweak/<name>`.
+   - Claude Code: on `STOPPED: not your turn`, run `tweak.mjs start <name> --wait` in the background, tell me what it waits for and end the turn. Its completion wakes you.
+   - Codex: use `start` without `--wait`. On `STOPPED: not your turn`, follow "Codex queue checks" in `docs/PROCEDURES.md`.
+   - Touch nothing in the folder until `start` prints `on tweak/<name>`.
    - After an interruption (usage limit, restart, "continue") run the same command again: it keeps its place. `queue` shows the line; `unqueue <name>` removes an abandoned tweak, only when I ask.
    - Never commit to `main` directly, except `.md`-only changes I ask for.
 2. Make the change. Editor changes (GUI, VM, Render, …) go into my forks' checkouts, not this repo: "Editor changes" below.

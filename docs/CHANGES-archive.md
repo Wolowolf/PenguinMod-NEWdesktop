@@ -3,6 +3,12 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 553 — Codex queue checks (2026-12-31)
+- Asked: schedule local Codex checks according to queue position with one shared checkout.
+- Changed: CLAUDE.md and docs/PROCEDURES.md. First place tries immediately. The other intervals are 20, 40, 60, 80 and at most 90 minutes. Revert this documentation change to reverse it.
+- Verified: removed the approved leftover ticket, started the docs tweak, and checked the interval table. A live scheduled handoff is pending the first queued Codex tweak.
+- Result: documentation only.
+
 ### Session 552 — dynamic limits and input guidance (2026-12-31)
 - Section 531 (GUI ba2e2ca). The user requested all changes in this branch together. No VM, compiler or packager edits. The editor and packager built locally in development mode.
 - Fixed ranges still correct edits. Certain dependent limits include literal text length and known min/max. Runtime values can change before a script reaches them, so use display-only hints for list indices, variable text length and bounds, costume and animation counts, relative ghost, brightness, volume, pitch, pan and pen changes. Keep menu choices, pickers and list keywords. Empty square examples are only presentation. Dynamic fields use shared change subscriptions removed on disposal or after typing. No timer. List hints use pmGetValue so reading a length does not disable lookup tables. In-place engine list changes use the monitor dirty signal and replacement arrays are observed separately. Out-of-band raw changes without a normal engine signal can be missed.
