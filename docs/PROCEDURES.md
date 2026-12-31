@@ -9,6 +9,23 @@ Commit, push, `gh pr create`, `gh pr merge --merge` (signed in as Wolowolf; if `
 - No global git identity: commit with `git -c user.name=Wolowolf -c user.email=98824418+Wolowolf@users.noreply.github.com commit …` and end the message with the Co-Authored-By line.
 - Fork commits by hand: commit, `git -C <checkout> push https://github.com/Wolowolf/<name>.git HEAD:refs/heads/desktop`, edit `upstream.json` (commit and `"branch": "desktop"`).
 
+## Codex queue checks
+
+Run `node C:\Users\elias\Documents\PenguinMod-test\tweak.mjs start <name>` at once. If it says `STOPPED: not your turn`, run `node C:\Users\elias\Documents\PenguinMod-test\tweak.mjs queue` and find the exact `tweak/<name>` in the numbered list. Count the active tweak as part of the list. A ticket's age or `wait is NOT running` message only describes the helper's background waiter.
+
+| Place | Next action |
+| --- | --- |
+| 1st | Try `start <name>` immediately |
+| 2nd | Check in 20 minutes |
+| 3rd | Check in 40 minutes |
+| 4th | Check in 60 minutes |
+| 5th | Check in 80 minutes |
+| 6th or later | Check in 90 minutes |
+
+While waiting, use one local scheduled task in the same Codex chat, with the shared checkout. On each wake-up, read the queue again and apply the table to the current position. Change the task's next check if the interval changed. Check a fresh list if the command has just cleared a merged ticket ahead of yours.
+
+When `start` prints `on tweak/<name>`, stop the checks and continue the tweak. If your ticket disappears, stop the checks. If `start` is blocked at the head for a reason other than queue position, stop and tell me what blocked it. If a local scheduled task is unavailable in that chat, tell me what it is waiting for and end the turn. Continue with the same `start <name>` command when I say `continue`.
+
 ## Finish file (`tweak.mjs finish <file>`)
 Lines before the first `== ` line are added to every commit message (the Co-Authored-By line). All parts are optional except `counts` and `ship`; they run in this order. `{<upstream.json key>}` becomes that fork commit's short hash in every part.
 - `== fork <upstream.json key>` (once per changed checkout): commit message `Section <n>: <title>`, empty line, what it does + "To reverse: git revert this commit." Commits everything in that checkout, pushes it to the fork's `desktop` (created by that push if the fork has none yet) and puts the commit and `"branch": "desktop"` into `upstream.json`.
