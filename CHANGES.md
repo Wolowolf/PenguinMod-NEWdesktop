@@ -15,10 +15,10 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 554 — playback and mute symbols (2027-01-01)
-- Asked: make the three stage playback buttons equal squares, use the existing mute symbol with readable contrast and check where those symbols are reused and what else differs.
-- Changed: section 532. Shared the editor's playback and mute drawings and matched the launch and playback controls in exports. Corrected the recording microphone's ink and shared seven duplicate interface drawings. Revert the two section 532 commits and restore the old pins to reverse.
-- Verified: hidden production build, stage and fullscreen controls at 140% scale and 93% zoom, Play/Pause/Resume/Stop and Ctrl/Cmd mute, shared mute drawing in light and black themes (7.02:1 and 4.89:1), the sound editor and simulated recording, and a real HTML export's launch, pause and resume. The microphone badge measures 7.46:1. The audit also found different fullscreen symbols in exported games and the editor.
+### Session 555 — playback drawing sizes (2027-01-01)
+- Asked: why Pause measured 22 pixels high while Stop measured 20, and whether their clickable areas were already equal.
+- Changed: section 533 sizes the drawings themselves. Play, Pause, Resume and Stop each fill the same 16 by 16 bounds, in the shared editor icons and exported games. Revert the two section 533 commits and restore the old pins to reverse.
+- Verified: the running and paused editor and a newly exported HTML game report identical bounds for all four symbols. At 140% scale, screenshots measure Pause and Stop both at 22 by 22 screen pixels. At 93% zoom on the same display scale, both are 22 by 21.
 - Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)

@@ -120,7 +120,7 @@ looks_changeVisibilityOfSprite_menu | [VISIBLE_OPTION: this sprite (list made by
 looks_changeVisibilityOfSpriteHide | hide (VISIBLE_OPTION) | stack | built by code in dist/vertical.js
 looks_changeVisibilityOfSpriteShow | show (VISIBLE_OPTION) | stack | built by code in dist/vertical.js
 looks_cleargraphiceffects | clear graphic effects | stack | dist/vertical.js Msg.LOOKS_CLEARGRAPHICEFFECTS
-looks_costume | [COSTUME: costume1 ¦ next costume ¦ previous costume ¦ random costume (list made by code)] | reporter round | built by code in dist/vertical.js
+looks_costume | [COSTUME: dot ¦ next costume ¦ previous costume ¦ random costume (list made by code)] | reporter round | built by code in dist/vertical.js
 looks_costumenumbername | costume [NUMBER_NAME: # ¦ name] | reporter round | dist/vertical.js Msg.LOOKS_COSTUMENUMBERNAME
 looks_getEffectValue | [EFFECT: color ¦ fisheye ¦ whirl ¦ pixelate ¦ mosaic ¦ brightness ¦ ghost ¦ saturation ¦ red ¦ green ¦ blue ¦ opaque ¦ horizontal shear ¦ vertical shear ¦ repeat X ¦ repeat Y] effect | reporter round | built by code in dist/vertical.js
 looks_getinputofcostume | [INPUT: width ¦ height ¦ rotation center x ¦ rotation center y ¦ drawing mode ¦ file format] of (COSTUME) | reporter round | dist/vertical.js Msg.OPERATORS_MATHOP/SENSING_OF
@@ -308,10 +308,10 @@ sensing_mousex | mouse x | reporter round | dist/vertical.js Msg.SENSING_MOUSEX
 sensing_mousey | mouse y | reporter round | dist/vertical.js Msg.SENSING_MOUSEY
 sensing_objecttouchingclonesprite | (FULLTOUCHINGOBJECTMENU) touching clone of (SPRITETOUCHINGOBJECTMENU) | reporter hexagon | built by code in dist/vertical.js
 sensing_objecttouchingobject | (FULLTOUCHINGOBJECTMENU) touching (SPRITETOUCHINGOBJECTMENU) | reporter hexagon | built by code in dist/vertical.js
-sensing_of | [PROPERTY: (list made by code)] of (OBJECT) | reporter round | dist/vertical.js Msg.OPERATORS_MATHOP/SENSING_OF
+sensing_of | [PROPERTY: backdrop # ¦ backdrop name ¦ volume ¦ frames (list made by code)] of (OBJECT) | reporter round | dist/vertical.js Msg.OPERATORS_MATHOP/SENSING_OF
 sensing_of_object_menu | [OBJECT: Stage (list made by code)] | reporter round | built by code in dist/vertical.js
 sensing_resettimer | reset timer | stack | dist/vertical.js Msg.SENSING_RESETTIMER
-sensing_set_of | set [PROPERTY: (list made by code)] of (OBJECT) to (VALUE) | stack | built by code in dist/vertical.js
+sensing_set_of | set [PROPERTY: backdrop ¦ volume ¦ frames (list made by code)] of (OBJECT) to (VALUE) | stack | built by code in dist/vertical.js
 sensing_setclipboard | copy (ITEM) to clipboard | stack | dist/vertical.js Msg.SENSING_ADDTOCLIPBOARD
 sensing_setdragmode | set drag mode [DRAG_MODE: draggable ¦ not draggable] | stack | dist/vertical.js Msg.SENSING_SETDRAGMODE
 sensing_sethitbox | hitbox [HITBOX: on ¦ off] | stack | dist/vertical.js Msg.SENSING_SETHITBOX
@@ -340,7 +340,7 @@ sound_playuntildone | play sound (SOUND_MENU) and wait | stack | dist/vertical.j
 sound_set_stop_fadeout_to | set fade out to (VALUE) seconds on (SOUND_MENU) | stack | built by code in dist/vertical.js
 sound_seteffectto | set [EFFECT: pitch ¦ pan left/right] effect to (VALUE) | stack | dist/vertical.js Msg.LOOKS_SETEFFECTTO/SOUND_SETEFFECTO
 sound_setvolumeto | set volume to (VOLUME) % | stack | dist/vertical.js Msg.SOUND_SETVOLUMETO
-sound_sounds_menu | [SOUND_MENU: Squawk (list made by code)] | reporter round | built by code in dist/vertical.js
+sound_sounds_menu | [SOUND_MENU: (list made by code)] | reporter round | built by code in dist/vertical.js
 sound_stop | stop sound (SOUND_MENU) | stack | built by code in dist/vertical.js
 sound_stopallsounds | stop all sounds | stack | dist/vertical.js Msg.SOUND_STOPALLSOUNDS
 sound_volume | volume | reporter round | dist/vertical.js Msg.SENSING_OF_VOLUME/SOUND_VOLUME

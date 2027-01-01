@@ -522,3 +522,4 @@ One short line per section (at most 160 characters), newest last; `tweak.mjs fin
 - 530 Blank round inputs, range hints, automatic corrections and short warnings on provably invalid reporters (GUI)
 - 531 Live input limits, blank square fields with format examples and instant warnings for invalid formats and constant conditions (GUI)
 - 532 Equal square playback buttons, shared Play/Pause/Resume/Stop and mute icons, stronger microphone contrast (GUI, Packager)
+- 533 Play, Pause, Resume and Stop drawings use the same square bounds in the editor and exports (GUI, Packager)
