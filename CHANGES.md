@@ -15,11 +15,11 @@ Printed by `tweak.mjs start`; kept short on purpose. Grep-only: `docs/STATE.md` 
 
 ## Last session (written by `tweak.mjs finish`; the full entry is at the top of the archive)
 
-### Session 553 — Codex queue checks (2026-12-31)
-- Asked: schedule local Codex checks according to queue position with one shared checkout.
-- Changed: CLAUDE.md and docs/PROCEDURES.md. First place tries immediately. The other intervals are 20, 40, 60, 80 and at most 90 minutes. Revert this documentation change to reverse it.
-- Verified: removed the approved leftover ticket, started the docs tweak, and checked the interval table. A live scheduled handoff is pending the first queued Codex tweak.
-- Result: documentation only.
+### Session 554 — playback and mute symbols (2027-01-01)
+- Asked: make the three stage playback buttons equal squares, use the existing mute symbol with readable contrast and check where those symbols are reused and what else differs.
+- Changed: section 532. Shared the editor's playback and mute drawings and matched the launch and playback controls in exports. Corrected the recording microphone's ink and shared seven duplicate interface drawings. Revert the two section 532 commits and restore the old pins to reverse.
+- Verified: hidden production build, stage and fullscreen controls at 140% scale and 93% zoom, Play/Pause/Resume/Stop and Ctrl/Cmd mute, shared mute drawing in light and black themes (7.02:1 and 4.89:1), the sound editor and simulated recording, and a real HTML export's launch, pause and resume. The microphone badge measures 7.46:1. The audit also found different fullscreen symbols in exported games and the editor.
+- Result after build: assumed working
 
 ## Template (this short entry: at most 1500 characters; the full proof goes into the archive entry)
 

@@ -4,12 +4,12 @@
 |---|---|---|
 | Full feature rethinking | rethinks | 26 |
 | New features | features | 50 |
-| Bugfixes | bugfixes | 155 |
+| Bugfixes | bugfixes | 156 |
 | Optimizations | optimizations | 72 |
-| QOL improvements | qol | 54 |
-| Cleanups | cleanups | 53 |
+| QOL improvements | qol | 55 |
+| Cleanups | cleanups | 54 |
 | Security measures | security | 13 |
-| all improvements | total | 423 |
+| all improvements | total | 426 |
 
 Big numbers behind single entries (for the trailer): about 200 extensions, more than 170 duplicate blocks and 35 languages removed; more than 1,500 extension blocks called directly.
 
@@ -267,6 +267,7 @@ In brackets: a plain number is the section (`docs/SECTIONS.md`), `S<n>` the entr
 - **Toast type** (toast-type-camera-zoom): Plain notifications use the colour selected in the type menu.
 - **Missing toast message** (toast-type-camera-zoom): Plain notifications show both the title and the message.
 - **Special characters in notifications** (toast-type-camera-zoom): With or without a picture, toasts show characters such as & as typed.
+- **Readable project mute indicator** (playback-icon-consistency): The crossed-out speaker matches the sprite tile and follows the editor theme.
 
 ## Optimizations
 
@@ -399,6 +400,7 @@ In brackets: a plain number is the section (`docs/SECTIONS.md`), `S<n>` the entr
 - **Block menus list only real choices** (menu-action-entries): No "rename", "delete" or "record..." among the names; "New message" and hints of empty menus are bold and underlined
 - **Camera zoom menu** (toast-type-camera-zoom): Set or change the zoom with one block. The wording and default number follow the choice.
 - **Block menus grow out of their field** (dropdown-extends-field): The list starts with the chosen entry in place, at the block's text size at every zoom; the triangle only shows when there is something else to choose
+- **Matching playback symbols** (playback-icon-consistency): Play, Pause, Resume and Stop match across the stage, sound tools and exported games. The stage controls are equally sized squares.
 
 ## Cleanups
 
@@ -455,6 +457,7 @@ In brackets: a plain number is the section (`docs/SECTIONS.md`), `S<n>` the entr
 - **Old project formats and export types** (old-formats-and-targets): Conversions for TurboWarp projects and old extensions, and the NW.js and WebView export types nobody could choose, are gone
 - **Lists of the original sprites and sounds** (leftovers-search): Four large lists nothing had used for a long time, and the code that loaded from PenguinMod's online library, are gone
 - **Shared toast inputs** (toast-type-camera-zoom): Both notification blocks handle the type, title, message and position in one place.
+- **Shared interface drawings** (playback-icon-consistency): The editor reuses the same drawings for matching controls and tools.
 
 ## Security measures
 
