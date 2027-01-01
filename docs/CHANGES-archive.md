@@ -3,6 +3,13 @@
 > Not read by default: Grep it (e.g. `Session 7`, `updater`, `reverse`). Facts describe the state when written; `docs/STATE.md` and `docs/SECTIONS.md` win where they differ. `tweak.mjs finish` puts every session’s full entry on top of the change log (since Session 262; `/CHANGES.md` keeps only a short copy of the last one). The old sandbox notes, baseline project facts, early known-issue list and the Linux-builds recipe were deleted in Session 80 (they are in git history).
 
 ## Change log (newest first)
+### Session 555 — playback drawing sizes (2027-01-01)
+- Asked: why the visible Pause icon was 22 pixels high while Stop was 20, and whether the hit areas were already equal.
+- Cause: the hit areas had matching declared styles before section 532. Section 532 measured those areas. The Pause artwork was 16 SVG units high and Stop artwork was 14.
+- Changed: Play, Pause, Resume and Stop each have bounds x=2, y=2, width=16, height=16 in the common 20 by 20 viewBox. The stage, launch overlay, sound tools and recorder use the shared editor drawings. Exported games carry the same proportions in their playback controls.
+- Verified: the production local build launched on the hidden desktop. Measured the active Play/Pause/Stop and paused Play/Resume/Stop SVG bounds from the assets loaded in the editor. Counted the painted Pause and Stop pixels in the screenshots. Both were 22 by 22 at 140% screen scale, and both were 22 by 21 at 93% zoom on that scale. The triangles have partially covered pixels at their diagonal edges. Exported and opened an HTML game and checked all four SVG bounds, including the launch Play drawing, and switched Pause and Resume with clicks. Revert the two fork commits and the wrapper pins to reverse the app change.
+- Result after build: assumed working
+
 ### Session 554 — playback and mute symbols (2027-01-01)
 - Asked: equal square Play, Pause and Stop controls above the stage, the existing mute symbol with the right contrast, and a search for other symbol oddities across the app and for reused playback drawings.
 - Changed: shared 2 rem sizing from stage-menu-height; Play, Pause, Resume and Stop use one square drawing area. Idle Play and Stop and the mute indicator use Ink. Running Play, Pause/Resume and Stop use the existing go, pause and stop colours on Frame. The launch overlay uses Controls for its square face and go on that face. Recording Stop uses the existing stop status colour on Panels. The microphone is fixed black on pink to identify recording, improving contrast from 2.81:1 to 7.46:1.
